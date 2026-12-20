@@ -124,6 +124,42 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .hero-art{animation:heroFloat 9s ease-in-out infinite;will-change:transform}
 @media(prefers-reduced-motion:reduce){.hero-art{animation:none}}
+/* ============================================================
+   [FIX 2026-12-20] Header matched to CroJungle's actual CSS
+   (fetched live): stage pad clamp(24px,2.5vw,54px), card 95%
+   max-1900 r35 no border, nav font clamp(13px,1.05vw,16px),
+   bar 34em x 4em r1.4em, top = stage-pad - 19px, logo .95em,
+   CTA .82em uppercase pad 1.085em/1.35em r.7em, toggle 2.6em
+   r.55em. Hero height 110vh per Aman.
+   ============================================================ */
+:root{--stage:clamp(24px,2.5vw,54px)}
+body{padding:var(--stage) 0}
+.hero{width:95%;max-width:1900px;margin-inline:auto;border:0;border-radius:35px;
+  height:110vh;min-height:640px;display:flex;flex-direction:column}
+.hero-in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 0 64px;max-width:44%}
+.hero-art{top:10px;bottom:0;height:calc(100% - 10px);width:62%;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%);mask-image:linear-gradient(to right,transparent,#000 7%)}
+.hdr .pill{font-size:clamp(13px,1.05vw,16px);top:calc(var(--stage) - 19px);
+  width:min(34em,calc(100vw - 32px));height:4em;border-radius:1.4em;background:#080429;
+  padding:0 .75em 0 1.3em;gap:.45em;box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.hdr .pill .logo{height:1.3em}
+.hdr .pill .right{gap:.45em}
+.hdr .pill .btn{font-size:.82em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:1.085em 1.35em;border-radius:.7em;line-height:1}
+.hdr .pill .burger{width:2.6em;height:2.6em;border-radius:.55em;background:#1c1447}
+.hdr .pill .burger span,.hdr .pill .burger span::before,.hdr .pill .burger span::after{width:1.05em;height:1.5px}
+.hdr .pill .burger span::before{top:-5px}.hdr .pill .burger span::after{top:5px}
+.hdr .nav{top:calc(var(--stage) + 52px);width:min(34em,calc(100vw - 32px));font-size:clamp(13px,1.05vw,16px);background:#080429;border-radius:1.4em}
+@media(max-width:900px){.hdr .notch{display:none}}
+@media(max-width:760px){
+ body{padding:16px 0}
+ .hero{width:calc(100% - 32px);height:auto;min-height:0;border-radius:28px}
+ .hdr .pill{top:16px;width:calc(100vw - 44px);height:4em;padding-left:1em}
+ .hdr .pill .logo{height:1.15em}
+ .hdr .pill .btn{padding:.94em 1.1em;font-size:.78em}
+ .hdr .nav{top:84px;width:calc(100vw - 44px)}
+ .hero-in{padding:30px 0 20px;max-width:100%}
+ .hero-art{top:auto;height:auto;width:calc(100% + 36px)}
+}
 </style>
 </head>
 <body>
