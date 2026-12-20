@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/flintsyntax-symbol-colour.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    FOUNDATION ONLY — one local HTML file, as Aman asked 2026-12-20:
@@ -22,7 +22,7 @@
    for visual comparison — replace before anything goes live.
    ============================================================ */
 :root{--blue:#1b4dff;--blue-d:#1238c9;--ink:#0b1020;--text:#4b5563;--muted:#6b7280;--tint:#e8eeff;--line:#e6ebf8;--card:#f7f9ff;--white:#fff;--r:20px;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  --page-bg:#030927; /* [CHANGE] our midnight background */}
+  --page-bg:#1d2a63; /* [CHANGE] our midnight background */}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--text);font-size:15px;line-height:1.6;
@@ -182,26 +182,87 @@ body{padding:var(--stage) 0}
  .hdr .nav{top:84px;width:calc(100vw - 32px)}
  .hero-in{padding-top:64px}
 }
+
+/* [HEADER PERFECT 2026-12-20] CroJungle TwoStepNav system, fetched live:
+   page bg lifted to deep indigo #1d2a63 (their #312252) so near-black pill
+   #04061a (their #080429) is DISTINCT; menu = bar itself expands
+   500px->760px, bottom grid-rows 0->1fr .75s delay .25, overlay blur,
+   big uppercase links, toggle 2 bars -> X. Hero geometry untouched. */
+.navbg{position:fixed;inset:0;z-index:48;background:rgba(4,5,10,.55);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.625,.05,0,1),visibility .5s}
+body.nav-open .navbg{opacity:1;visibility:visible}
+.hdr .pill{flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;
+  background:#04061a;border:1px solid rgba(141,159,247,.22);border-radius:20px;padding:0;
+  box-shadow:0 10px 34px rgba(4,6,26,.35);overflow:hidden;
+  transition:width .75s cubic-bezier(.625,.05,0,1) .2s}
+body.nav-open .hdr .pill{width:min(760px,calc(100vw - 56px));transition:width .5s cubic-bezier(.625,.05,0,1) 0s}
+.pill-top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 10px 0 24px;flex:none}
+.hdr .pill .logo{height:27px}
+.pill-line{height:1px;background:rgba(255,255,255,.14);margin:0 8px;opacity:0;transition:opacity .5s}
+body.nav-open .pill-line{opacity:1;transition-delay:.1s}
+.pill-bottom{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.625,.05,0,1) 0s}
+body.nav-open .pill-bottom{grid-template-rows:1fr;transition:grid-template-rows .75s cubic-bezier(.625,.05,0,1) .25s}
+.pill-bottom-in{overflow:hidden;min-height:0}
+.pill-menu{display:flex;gap:24px;padding:24px;opacity:0;transform:translateY(32px);transition:all .5s cubic-bezier(.625,.05,0,1) 0s}
+body.nav-open .pill-menu{opacity:1;transform:none;transition:all .75s cubic-bezier(.625,.05,0,1) .5s}
+.pill-links{flex:1;list-style:none}
+.pill-links a{display:block;padding:4px 0;color:#fff}
+.pill-links .eye{display:block;font-size:13px;font-weight:500;opacity:.65;line-height:1.2}
+.pill-links .big{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-size:46px;font-weight:600;
+  text-transform:uppercase;line-height:1.04;letter-spacing:.005em;transition:color .3s}
+.pill-links a:hover .big,.pill-links a:hover .eye{color:#8e7dfc;opacity:1}
+.pill-visual{flex:0 0 38%;display:flex;flex-direction:column;gap:16px}
+.pill-visual img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:12px}
+.pill-small{display:flex;flex-wrap:wrap;gap:6px 18px}
+.pill-small a{color:rgba(255,255,255,.75);font-size:13.5px;font-weight:500}
+.pill-small a:hover{color:#8e7dfc}
+.hdr .pill .burger{background:#1a2456;position:relative}
+.hdr .pill .burger:hover{background:#24337a}
+.hdr .pill .burger span{width:24px;height:2px;transition:transform .5s cubic-bezier(.625,.05,0,1),background .2s;transform:translateY(-4px)}
+.hdr .pill .burger span::before{display:none}
+.hdr .pill .burger span::after{width:24px;height:2px;top:8px;transition:transform .5s cubic-bezier(.625,.05,0,1),background .2s}
+body.nav-open .hdr .pill .burger span{transform:translateY(0) rotate(45deg);background:#8e7dfc}
+body.nav-open .hdr .pill .burger span::after{transform:translateY(-8px) rotate(-90deg);background:#8e7dfc}
+.hdr .nav{display:none!important}
+@media(max-width:760px){
+ .pill-top{height:60px;padding-left:18px}.hdr .pill .logo{height:23px}
+ body.nav-open .hdr .pill{width:calc(100vw - 32px)}
+ .pill-menu{padding:20px}.pill-visual{display:none}.pill-links .big{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){.hdr .pill,.pill-bottom,.pill-menu,.navbg{transition:none}}
 </style>
 </head>
 <body>
 <!-- Hero section lifted from NovaWave index.html: <section class="sec hero home"> -->
 <section class="sec hero home">
   <header class="hdr">
-    <!-- notch: CroJungle union geometry (792x67 path, shown 760x56), fill = page background -->
     <svg class="notch" viewBox="0 0 792 67" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M792 0V0.0166016C791.668 0.006407 791.335 0 791 0C773.327 0 759 14.3269 759 32C759 32.3346 759.007 32.6679 759.018 33H759V24C759 47.7482 739.748 67 716 67H75.4023C51.6541 67 32.4024 47.7482 32.4023 24V27.2959H32.3848C32.3948 27.0213 32.4023 26.7454 32.4023 26.4688C32.4021 11.8504 18.3343 0 0.981445 0C0.653087 3.76285e-06 0.325932 0.00524337 0 0.0136719V0H792Z" fill="#030927"/>
+      <path d="M792 0V0.0166016C791.668 0.006407 791.335 0 791 0C773.327 0 759 14.3269 759 32C759 32.3346 759.007 32.6679 759.018 33H759V24C759 47.7482 739.748 67 716 67H75.4023C51.6541 67 32.4024 47.7482 32.4023 24V27.2959H32.3848C32.3948 27.0213 32.4023 26.7454 32.4023 26.4688C32.4021 11.8504 18.3343 0 0.981445 0C0.653087 3.76285e-06 0.325932 0.00524337 0 0.0136719V0H792Z" fill="#1d2a63"/>
     </svg>
+    <div class="navbg" data-nav-close></div>
     <div class="pill">
-      <a href="#" aria-label="FlintSyntax home"><img class="logo" src="assets/logo-on-dark.svg" alt="FlintSyntax"></a>
-      <div class="right">
-        <a class="btn" href="#">Let's Talk</a>
-        <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+      <div class="pill-top">
+        <a href="#" aria-label="FlintSyntax home"><img class="logo" src="assets/logo-on-dark.svg" alt="FlintSyntax"></a>
+        <div class="right">
+          <a class="btn" href="#">Let's Talk</a>
+          <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+        </div>
       </div>
+      <div class="pill-line"></div>
+      <div class="pill-bottom"><div class="pill-bottom-in"><div class="pill-menu">
+        <ul class="pill-links">
+          <li><a href="#"><span class="eye">Start here</span><span class="big">Home</span></a></li>
+          <li><a href="#"><span class="eye">What we build</span><span class="big">Services</span></a></li>
+          <li><a href="#"><span class="eye">Selected projects</span><span class="big">Work</span></a></li>
+          <li><a href="#"><span class="eye">Who we are</span><span class="big">About</span></a></li>
+          <li><a href="#"><span class="eye">Say hello</span><span class="big">Contact</span></a></li>
+        </ul>
+        <div class="pill-visual">
+          <img src="assets/hero-home.png" alt="">
+          <div class="pill-small"><a href="#">Blog</a><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">GitHub</a></div>
+        </div>
+      </div></div></div>
     </div>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#" class="on">Home</a><a href="#">About</a><a href="#">Services</a><a href="#">Work</a><a href="#">Blog</a><a href="#">Contact</a>
-    </nav>
   </header>
   <div class="hero-in">
     <span class="tag">Software · AI Agents · Automation</span>
@@ -220,10 +281,13 @@ body{padding:var(--stage) 0}
   <img class="hero-art" src="assets/hero-home.png" alt="Abstract blue glass panels">
 </section>
 <script>
-/* mobile nav — lifted from NovaWave js/main.js */
 document.addEventListener('DOMContentLoaded',()=>{
-  const b=document.querySelector('.burger'),n=document.querySelector('.nav');
-  if(b&&n)b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  const b=document.querySelector('.burger');
+  const set=o=>{document.body.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o)};
+  b.addEventListener('click',()=>set(!document.body.classList.contains('nav-open')));
+  document.querySelector('[data-nav-close]').addEventListener('click',()=>set(false));
+  document.querySelectorAll('.pill-menu a,.pill-top .btn').forEach(a=>a.addEventListener('click',()=>set(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 });
 </script>
 </body>
