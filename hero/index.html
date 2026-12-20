@@ -302,6 +302,18 @@ body.logo-scrolled .logo-flip{width:48px}
 .hdr .pill .btn{height:38px;padding:0 18px;display:inline-flex;align-items:center;font-size:12px;border-radius:10px}
 .hdr .pill .burger{width:38px;height:38px;border-radius:10px}
 @media(max-width:760px){.pill-top{height:54px}.logo-flip{width:118px}.logo-text img{height:19px}.logo-icon img{height:34px}}
+/* [PILL CENTER 2026-12-20] Aman: pill mein top padding kam, bottom zyada.
+   Root cause: .pill column-flex par purana gap:.45em reh gaya tha, jo
+   pill-top / pill-line / pill-bottom ke darmiyan ~7px+7px extra dark
+   jagah neeche jod raha tha (pill 70.6px, content sirf upar 56px mein).
+   Fix: gap 0, band halat mein pill-line height 0 (khulne par 1px),
+   taake pill height = pill-top 56px content-fit aur logo/icon/CTA/burger
+   ke top/bottom gaps bilkul barabar hon. Wordmark artwork viewBox mein
+   ~1px neeche hai, is liye halka sa upar shift. */
+.hdr .pill{gap:0}
+.pill-line{height:0}
+body.nav-open .pill-line{height:1px}
+.logo-text img{transform:translateY(-1px)}
 </style>
 </head>
 <body>
