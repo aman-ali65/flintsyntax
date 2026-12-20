@@ -285,21 +285,38 @@ body.logo-scrolled .logo-cube{transform:rotateX(90deg)}
  .hero-in{padding:84px 0 20px}
  .hero-art{right:auto;width:calc(100% + 36px);top:auto;height:auto}
 }
+/* [PIXEL 2026-12-20] Measured Aman CroJungle screenshot 1366px:
+   peek34, pill x439-926 (487w) top12 bottom72 (60h), CTA 762-908x24-60,
+   burger ~878-914, logo x458, notch pocket x404-962 (558w, 35 clearance/side)
+   pocket bottom y80 (8 below pill), card top y34.
+   Scaled x1.054 to 1440: pill 514w, pocket 588, clearance 37/side.
+   Aman: pill height content-fit -> 56px; wordmark from kit
+   (Flint white / Syntax violet); FS icon bigger 38px. */
+.hdr .notch{width:676px;height:44px;top:-1px}
+.hdr .pill{top:10px;width:min(514px,calc(100vw - 32px));border-radius:20px}
+.pill-top{height:56px;padding:0 9px 0 20px}
+.logo-flip{width:132px;height:32px}
+.logo-text img{height:21px;width:auto;display:block}
+.logo-icon img{height:38px}
+body.logo-scrolled .logo-flip{width:48px}
+.hdr .pill .btn{height:38px;padding:0 18px;display:inline-flex;align-items:center;font-size:12px;border-radius:10px}
+.hdr .pill .burger{width:38px;height:38px;border-radius:10px}
+@media(max-width:760px){.pill-top{height:54px}.logo-flip{width:118px}.logo-text img{height:19px}.logo-icon img{height:34px}}
 </style>
 </head>
 <body>
 <!-- Hero section lifted from NovaWave index.html: <section class="sec hero home"> -->
 <section class="sec hero home">
   <header class="hdr">
-    <svg class="notch" viewBox="0 0 620 52" aria-hidden="true">
-      <path d="M0 0 Q36 0 36 36 Q36 52 52 52 L568 52 Q584 52 584 36 Q584 0 620 0 Z" fill="#030927"/>
+    <svg class="notch" viewBox="0 0 676 44" aria-hidden="true">
+      <path d="M0 0 Q44 0 44 22 Q44 44 66 44 L610 44 Q632 44 632 22 Q632 0 676 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
       <div class="pill-top">
         <a class="logo-flip" href="#" aria-label="FlintSyntax home">
           <span class="logo-cube">
-            <span class="logo-face logo-text">FlintSyntax</span>
+            <span class="logo-face logo-text"><img src="assets/flintsyntax-wordmark-on-dark.svg" alt="FlintSyntax"></span>
             <span class="logo-face logo-icon"><img src="assets/flintsyntax-symbol-on-dark.svg" alt="" aria-hidden="true"></span>
           </span>
         </a>
