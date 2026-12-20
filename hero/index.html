@@ -324,14 +324,25 @@ body.nav-open .pill-line{height:1px}
    690x42, pocket bottom 42..648, depth 42 vs 44, no bulge kink. */
 .hdr .notch{width:690px;height:42px;top:-1px}
 @media(max-width:900px){.hdr .notch{display:none}}
+/* [NARROW+LOGO 2026-12-20] Aman: left/right se 1/2 inch zyada hai,
+   kam karo; text logo bara karo taake parh sakain.
+   Pocket 606 -> 558px (48px = ~1/2 inch total kam, clearance
+   46 -> 22px/side, curves pill ke qareeb), notch 690 -> 642 wide,
+   fillet/bottom-corner waisay hi 28/14. Wordmark 21 -> 27px,
+   logo-flip 132 -> 142 wide, pill height 56 content-fit waisi hi. */
+.hdr .notch{width:642px;height:42px;top:-1px}
+.logo-flip{width:142px}
+.logo-text img{height:27px}
+@media(max-width:760px){.logo-flip{width:128px}.logo-text img{height:24px}}
+@media(max-width:900px){.hdr .notch{display:none}}
 </style>
 </head>
 <body>
 <!-- Hero section lifted from NovaWave index.html: <section class="sec hero home"> -->
 <section class="sec hero home">
   <header class="hdr">
-    <svg class="notch" viewBox="0 0 690 42" aria-hidden="true">
-      <path d="M0 0 Q28 0 28 28 Q28 42 42 42 L648 42 Q662 42 662 28 Q662 0 690 0 Z" fill="#030927"/>
+    <svg class="notch" viewBox="0 0 642 42" aria-hidden="true">
+      <path d="M0 0 Q28 0 28 28 Q28 42 42 42 L600 42 Q614 42 614 28 Q614 0 642 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
