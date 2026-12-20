@@ -335,14 +335,23 @@ body.nav-open .pill-line{height:1px}
 .logo-text img{height:27px}
 @media(max-width:760px){.logo-flip{width:128px}.logo-text img{height:24px}}
 @media(max-width:900px){.hdr .notch{display:none}}
+/* [NARROW2+BOTTOM 2026-12-20] Aman: left/right abhi bhi 15px zyada,
+   bottom curve sahi nahi lag rahi. Pocket 558 -> 528px (15px/side
+   aur kam, clearance 22 -> 7px/side), notch 642 -> 612 wide.
+   Bottom corners: 14px tight radius -> 22px wide elliptical sweep
+   (Q28 42 50 42) taake pocket bottom CroJungle reference jaisa
+   smooth/shallow flatten ho, safed hump ka point khatam. Pill/logo
+   bilkul unchanged. */
+.hdr .notch{width:612px;height:48px;top:-1px}
+@media(max-width:900px){.hdr .notch{display:none}}
 </style>
 </head>
 <body>
 <!-- Hero section lifted from NovaWave index.html: <section class="sec hero home"> -->
 <section class="sec hero home">
   <header class="hdr">
-    <svg class="notch" viewBox="0 0 642 42" aria-hidden="true">
-      <path d="M0 0 Q28 0 28 28 Q28 42 42 42 L600 42 Q614 42 614 28 Q614 0 642 0 Z" fill="#030927"/>
+    <svg class="notch" viewBox="0 0 612 48" aria-hidden="true">
+      <path d="M0 0 Q28 0 28 26 Q28 48 52 48 L560 48 Q584 48 584 26 Q584 0 612 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
