@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlintSyntax — Software, AI Agents & Automation</title>
+<meta name="description" content="FlintSyntax builds custom software, WhatsApp AI agents and automation for businesses that run on real work.">
+<link rel="icon" href="assets/flintsyntax-symbol-colour.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#030927; --cobalt:#06229E; --royal:#0944F3; --peri:#4E74F5;
+  --violet:#8E7DFC; --lav:#CBD3FB; --ice:#F6F7FE; --ink:#050B2E;
+  --pad:clamp(20px,4vw,56px); --max:1400px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--midnight);overflow-x:hidden}
+::selection{background:var(--royal);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.display{font-family:Archivo,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(3,9,39,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(203,211,251,.14)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav-in img{height:34px;display:block}
+.nav-links{display:flex;gap:34px;color:var(--lav);font-size:15px;font-weight:600}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;transition:transform .25s,background .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-royal{background:var(--royal);color:#fff}
+.btn-royal:hover{background:var(--peri)}
+.btn-ghost{border:1.5px solid rgba(203,211,251,.45);color:var(--ice)}
+.btn-ghost:hover{border-color:#fff}
+.btn-white{background:#fff;color:var(--cobalt)}
+.btn-dark{background:var(--midnight);color:#fff}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:3px;background:#fff;margin:5px 0;border-radius:2px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:var(--midnight);color:var(--ice);padding:158px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 520px at 88% 8%,rgba(9,68,243,.55),transparent 62%),
+  radial-gradient(700px 480px at -10% 70%,rgba(6,34,158,.7),transparent 60%)}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(203,211,251,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(203,211,251,.055) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero .wrap{position:relative;z-index:2}
+.hero-kicker{display:flex;align-items:center;gap:14px;color:var(--lav);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.hero-kicker::before{content:"";width:44px;height:3px;background:var(--violet)}
+.hero h1{font-size:clamp(58px,10.2vw,152px);margin:26px 0 8px}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ice)}
+.hero h1 .spark{color:var(--royal);position:relative}
+.hero-sub{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;margin-top:26px}
+.hero-sub p{max-width:560px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--lav)}
+.hero-sub p strong{color:#fff}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* floating stage */
+.stage{position:relative;z-index:2;max-width:var(--max);margin:64px auto 0;padding:0 var(--pad);perspective:1600px}
+.dash{position:relative;background:#0A1240;border:1px solid rgba(203,211,251,.22);border-radius:22px;box-shadow:0 60px 120px rgba(0,0,0,.55);transform:rotateX(7deg) rotateY(-9deg) rotateZ(1.2deg);transform-origin:50% 100%;overflow:hidden}
+.dash-bar{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid rgba(203,211,251,.14);background:rgba(255,255,255,.03)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dash-bar .url{margin-left:14px;background:rgba(203,211,251,.1);color:var(--lav);font-size:12.5px;padding:5px 14px;border-radius:999px}
+.dash-body{display:grid;grid-template-columns:196px 1fr;min-height:380px}
+.dash-side{border-right:1px solid rgba(203,211,251,.12);padding:22px 18px;display:flex;flex-direction:column;gap:6px}
+.dash-side .brand{display:flex;align-items:center;gap:9px;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;margin-bottom:18px}
+.dash-side .brand img{height:22px}
+.side-item{padding:9px 12px;border-radius:10px;color:#9FB0EE;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.side-item.on{background:var(--royal);color:#fff}
+.side-item .n{background:rgba(255,255,255,.16);font-size:11px;padding:1px 7px;border-radius:999px}
+.dash-main{padding:24px 26px}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.dash-head h3{font-family:Archivo,sans-serif;font-size:21px;font-weight:800}
+.dash-head .live{color:#3DDC97;font-size:12.5px;font-weight:700;display:flex;gap:7px;align-items:center}
+.dash-head .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.kpi{background:rgba(203,211,251,.07);border:1px solid rgba(203,211,251,.13);border-radius:14px;padding:16px}
+.kpi b{font-family:Archivo,sans-serif;font-size:27px;display:block}
+.kpi span{color:#9FB0EE;font-size:12.5px;font-weight:600}
+.kpi em{font-style:normal;color:#3DDC97;font-size:12px;font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:10px;height:118px;padding:16px;background:rgba(203,211,251,.05);border:1px solid rgba(203,211,251,.1);border-radius:14px}
+.chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--peri),var(--cobalt))}
+.chart i.hot{background:linear-gradient(180deg,var(--violet),var(--royal))}
+.rows{margin-top:14px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:14px;background:rgba(255,255,255,.035);border:1px solid rgba(203,211,251,.09);padding:11px 15px;border-radius:11px;font-size:13.5px}
+.row span{color:#9FB0EE}
+.pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
+.pill.ok{background:rgba(61,220,151,.16);color:#3DDC97}
+.pill.wait{background:rgba(142,125,252,.2);color:var(--lav)}
+
+/* whatsapp card floating over dash */
+.wa-card{position:absolute;right:clamp(8px,3vw,44px);bottom:-46px;width:min(360px,86vw);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 44px 90px rgba(0,0,0,.5);padding:18px;transform:rotate(-2.4deg);z-index:3}
+.wa-head{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid #E7EAFB}
+.wa-head img{height:28px}
+.wa-head b{font-family:Archivo,sans-serif;font-size:15.5px;display:block}
+.wa-head small{color:#0E9F6E;font-weight:700;font-size:12px}
+.wa-head .t{margin-left:auto;color:#8A93B8;font-size:12px;font-weight:700}
+.bubble{max-width:88%;padding:10px 14px;border-radius:15px;font-size:14px;line-height:1.45;margin-top:11px}
+.bubble.in{background:#EFF1FE;border-bottom-left-radius:4px}
+.bubble.out{background:var(--royal);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.wa-foot{margin-top:13px;display:flex;justify-content:space-between;color:#8A93B8;font-size:12px;font-weight:600}
+.chip-float{position:absolute;z-index:3;background:rgba(10,18,64,.88);border:1px solid rgba(203,211,251,.3);backdrop-filter:blur(8px);border-radius:16px;padding:13px 18px;box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.chip-float b{font-family:Archivo,sans-serif;font-size:21px;display:block}
+.chip-float span{color:var(--lav);font-size:12px;font-weight:600}
+.chip-a{left:clamp(4px,2vw,30px);top:36px;transform:rotate(-3deg)}
+.chip-b{right:clamp(10px,5vw,90px);top:-30px;transform:rotate(2.5deg)}
+
+/* marquee */
+.marquee{position:relative;z-index:2;margin-top:118px;background:var(--royal);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.1deg) scale(1.02)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;letter-spacing:.04em;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"◆";font-size:11px;color:var(--lav)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- WHITE EDITORIAL SERVICES ---------- */
+.services{background:#fff;padding:118px 0 104px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.sec-head h2{font-size:clamp(42px,6.4vw,88px)}
+.sec-head h2 .blue{color:var(--royal)}
+.sec-head p{max-width:420px;color:#46507E;font-size:17px;line-height:1.6}
+.svc-row{display:grid;grid-template-columns:92px 1fr 1.15fr 54px;gap:26px;align-items:center;padding:38px 18px;border-top:2px solid var(--ink);transition:background .3s,color .3s,padding .3s;cursor:pointer}
+.svc-row:last-child{border-bottom:2px solid var(--ink)}
+.svc-row:hover{background:var(--midnight);color:#fff;padding-left:34px}
+.svc-num{font-family:Archivo,sans-serif;font-weight:900;font-size:30px;color:var(--royal)}
+.svc-row h3{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(25px,3.2vw,42px);line-height:1.02;letter-spacing:-.01em}
+.svc-row p{color:#46507E;line-height:1.6;font-size:15.5px}
+.svc-row:hover p{color:var(--lav)}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.svc-tags i{font-style:normal;font-size:12px;font-weight:700;border:1.5px solid #C9CFF2;padding:4px 11px;border-radius:999px}
+.svc-row:hover .svc-tags i{border-color:rgba(203,211,251,.4)}
+.svc-arrow{width:52px;height:52px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:21px;transition:background .3s,transform .3s}
+.svc-row:hover .svc-arrow{background:var(--royal);border-color:var(--royal);transform:rotate(-38deg)}
+
+/* ---------- ROYAL BLUE DEV SECTION ---------- */
+.dev{background:var(--royal);color:#fff;padding:110px 0;overflow:hidden;position:relative}
+.dev .ghost{position:absolute;right:-30px;top:26px;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(120px,19vw,270px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.22);text-transform:uppercase;pointer-events:none}
+.dev-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,84px);align-items:center;position:relative}
+.dev h2{font-size:clamp(42px,5.8vw,80px)}
+.dev h2 .u{box-shadow:inset 0 -14px 0 var(--violet)}
+.dev p.lead{margin:26px 0 34px;font-size:18px;line-height:1.65;color:#DCE4FF;max-width:540px}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13.5px;background:rgba(3,9,39,.32);border:1px solid rgba(255,255,255,.3);padding:9px 16px;border-radius:999px}
+.code{background:var(--midnight);border-radius:20px;box-shadow:0 50px 100px rgba(3,9,39,.5);overflow:hidden;transform:rotate(1.6deg)}
+.code-bar{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(203,211,251,.15)}
+.code-bar span{margin-left:10px;color:var(--lav);font-size:12.5px;font-family:"JetBrains Mono",monospace}
+.code pre{padding:24px;font-family:"JetBrains Mono",monospace;font-size:13.8px;line-height:1.75;color:#DCE4FF;overflow-x:auto}
+.code .k{color:var(--violet)} .code .s{color:#7EE8B7} .code .f{color:var(--peri)} .code .c{color:#6E7BB5}
+
+/* ---------- AI AGENT MIDNIGHT ---------- */
+.agent{background:var(--midnight);color:var(--ice);padding:118px 0;position:relative;overflow:hidden}
+.agent::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 520px at 12% 20%,rgba(9,68,243,.45),transparent 62%)}
+.agent-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(40px,6vw,110px);align-items:center;position:relative}
+.agent h2{font-size:clamp(42px,6vw,84px)}
+.agent h2 .violet{color:var(--violet)}
+.agent p.lead{margin:26px 0 36px;color:var(--lav);font-size:18px;line-height:1.65;max-width:560px}
+.agent-feats{display:grid;gap:0;max-width:600px}
+.agent-feats div{display:flex;gap:18px;padding:20px 0;border-top:1px solid rgba(203,211,251,.2)}
+.agent-feats div:last-child{border-bottom:1px solid rgba(203,211,251,.2)}
+.agent-feats b{font-family:Archivo,sans-serif;font-size:18px;min-width:190px}
+.agent-feats span{color:var(--lav);line-height:1.55;font-size:15px}
+.phone{width:min(350px,88vw);background:#0B1030;border:1px solid rgba(203,211,251,.3);border-radius:44px;padding:14px;box-shadow:0 60px 120px rgba(0,0,0,.6);transform:rotate(3deg)}
+.phone-screen{background:#E9EDFB;border-radius:34px;overflow:hidden;color:var(--ink)}
+.phone-head{background:var(--cobalt);color:#fff;padding:20px;display:flex;gap:12px;align-items:center}
+.phone-head img{height:30px;background:#fff;border-radius:9px;padding:4px}
+.phone-head b{font-family:Archivo,sans-serif;display:block}
+.phone-head small{color:var(--lav);font-weight:600}
+.phone-body{padding:18px 16px 22px;display:grid;gap:4px}
+.phone .bubble.in{background:#fff}
+.phone .bubble.out{background:#D9F8C9;color:var(--ink)}
+.phone-input{margin:6px 16px 18px;background:#fff;border-radius:999px;padding:13px 18px;color:#8A93B8;font-size:14px;display:flex;justify-content:space-between}
+.phone-input b{color:var(--royal)}
+
+/* ---------- PROCESS ---------- */
+.process{background:var(--ice);padding:112px 0}
+.process h2{font-size:clamp(42px,6.4vw,88px);margin-bottom:64px}
+.process h2 .blue{color:var(--royal)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink)}
+.step{padding:44px 36px 52px;position:relative;overflow:hidden}
+.step+.step{border-left:2px solid var(--ink)}
+.step .big{font-family:Archivo,sans-serif;font-weight:900;font-size:118px;line-height:1;color:transparent;-webkit-text-stroke:2.5px var(--royal)}
+.step h3{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:34px;margin:20px 0 14px}
+.step p{color:#46507E;line-height:1.65}
+.step.dark{background:var(--midnight);color:#fff}
+.step.dark p{color:var(--lav)}
+.step.dark .big{-webkit-text-stroke-color:var(--violet)}
+
+/* ---------- WHY + FAQ ---------- */
+.why{background:#fff;padding:110px 0}
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px)}
+.why h2{font-size:clamp(40px,5.4vw,72px)}
+.why h2 .blue{color:var(--royal)}
+.why p.lead{margin-top:26px;color:#46507E;font-size:18px;line-height:1.7;max-width:560px}
+.why-list{display:grid;gap:26px;align-content:start}
+.why-item{display:flex;gap:20px}
+.why-item .mark{flex:none;width:46px;height:46px;background:var(--royal);color:#fff;border-radius:13px;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:19px;transform:rotate(-4deg)}
+.why-item b{font-family:Archivo,sans-serif;font-size:19px;display:block;margin-bottom:6px}
+.why-item span{color:#46507E;line-height:1.6;font-size:15.5px}
+.faq{background:var(--ice);padding:100px 0}
+.faq h2{font-size:clamp(40px,5.6vw,76px);margin-bottom:48px}
+.faq details{border-top:2px solid var(--ink);padding:26px 6px}
+.faq details:last-child{border-bottom:2px solid var(--ink)}
+.faq summary{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(19px,2.4vw,26px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--royal);font-size:30px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:16px;color:#46507E;line-height:1.7;max-width:820px}
+
+/* ---------- CTA + FOOTER ---------- */
+.cta{background:var(--cobalt);color:#fff;padding:124px 0 110px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 420px at 50% 0%,rgba(142,125,252,.5),transparent 65%)}
+.cta .wrap{position:relative}
+.cta img{height:64px;margin-bottom:34px}
+.cta h2{font-size:clamp(52px,9vw,132px)}
+.cta h2 .outline{color:transparent;-webkit-text-stroke:2.5px #fff}
+.cta p{margin:28px auto 40px;color:#DCE4FF;font-size:18px;max-width:560px;line-height:1.65}
+footer{background:var(--midnight);color:var(--lav);padding:64px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid rgba(203,211,251,.16)}
+.foot img{height:38px}
+.foot p{max-width:340px;margin-top:18px;line-height:1.65;font-size:14.5px}
+.foot h4{font-family:Archivo,sans-serif;color:#fff;text-transform:uppercase;font-size:14px;letter-spacing:.1em;margin-bottom:18px}
+.foot a{display:block;margin-bottom:11px;font-size:15px}
+.foot a:hover{color:#fff}
+.foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;font-size:13.5px;color:#7C88BE}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .dev-grid,.why-grid{grid-template-columns:1fr}
+  .agent-grid{grid-template-columns:1fr;justify-items:start}
+  .phone{justify-self:center}
+  .svc-row{grid-template-columns:64px 1fr 48px}
+  .svc-row p,.svc-tags{grid-column:2}
+  .steps{grid-template-columns:1fr}
+  .step+.step{border-left:0;border-top:2px solid var(--ink)}
+}
+@media(max-width:760px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--midnight);flex-direction:column;padding:22px var(--pad);gap:18px;border-bottom:1px solid rgba(203,211,251,.2)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav-cta{display:none}
+  .hero{padding-top:126px}
+  .dash{transform:rotateX(4deg) rotateY(-4deg)}
+  .dash-body{grid-template-columns:1fr}
+  .dash-side{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:last-child{display:none}
+  .wa-card{position:relative;right:auto;bottom:auto;margin:-30px auto 0;transform:rotate(-1.6deg)}
+  .chip-a{display:none}
+  .chip-b{top:-24px;right:6px}
+  .marquee{margin-top:74px}
+  .svc-row{grid-template-columns:1fr 44px;padding:30px 6px}
+  .svc-num{grid-column:1;font-size:20px}
+  .svc-row h3{grid-column:1}
+  .svc-arrow{grid-row:1/4;grid-column:2;width:44px;height:44px}
+  .agent-feats div{flex-direction:column;gap:6px}
+  .agent-feats b{min-width:0}
+  .step .big{font-size:84px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" aria-label="FlintSyntax home"><img src="assets/flintsyntax-lockup-horizontal-on-dark.svg" alt="FlintSyntax"></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#agents">AI Agents</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-royal nav-cta" href="#contact">Start a project</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="hero-kicker">Software · AI Agents · Automation</div>
+    <h1 class="display">We strike<br><span class="outline">the</span> <span class="spark">spark.</span><br>You ship.</h1>
+    <div class="hero-sub">
+      <p><strong>FlintSyntax builds the software your business actually runs on</strong> — custom systems, AI agents that answer on WhatsApp, and automation that quietly removes the manual work.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-royal" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#services">See what we build</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="chip-float chip-a"><b>24/7</b><span>agent on duty</span></div>
+    <div class="chip-float chip-b"><b>2 sec</b><span>average agent reply</span></div>
+    <div class="dash" aria-hidden="true">
+      <div class="dash-bar">
+        <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+        <span class="url">app.flintsyntax.com/operations</span>
+      </div>
+      <div class="dash-body">
+        <aside class="dash-side">
+          <div class="brand"><img src="assets/flintsyntax-symbol-white.svg" alt="">Operations</div>
+          <div class="side-item on">Dashboard</div>
+          <div class="side-item">AI Agents <span class="n">3</span></div>
+          <div class="side-item">Students</div>
+          <div class="side-item">Fees &amp; Invoices</div>
+          <div class="side-item">Attendance</div>
+          <div class="side-item">Automations</div>
+          <div class="side-item">Settings</div>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-head"><h3>Today at a glance</h3><span class="live">Live agent answering now</span></div>
+          <div class="kpis">
+            <div class="kpi"><span>Conversations handled</span><b>1,284</b><em>▲ answered from your data</em></div>
+            <div class="kpi"><span>Fees collected</span><b>PKR 486k</b><em>▲ this month</em></div>
+            <div class="kpi"><span>Manual hours saved</span><b>96 hrs</b><em>▲ automated follow-ups</em></div>
+          </div>
+          <div class="chart">
+            <i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i class="hot" style="height:82%"></i><i style="height:70%"></i><i class="hot" style="height:96%"></i><i style="height:78%"></i><i style="height:88%"></i>
+          </div>
+          <div class="rows">
+            <div class="row"><span>Invoice #1042 — Grade 9, Campus A</span><span class="pill ok">Paid</span></div>
+            <div class="row"><span>WhatsApp agent — fees enquiry answered</span><span class="pill ok">Done · 2s</span></div>
+            <div class="row"><span>Low stock alert — inventory sync</span><span class="pill wait">Review</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wa-card">
+      <div class="wa-head">
+        <img src="assets/flintsyntax-symbol-colour.svg" alt="">
+        <div><b>FlintSyntax Agent</b><small>● Online — replies in seconds</small></div>
+        <span class="t">09:41</span>
+      </div>
+      <div class="bubble in">Assalam o alaikum, fees ki last date kya hai?</div>
+      <div class="bubble out">Wa alaikum assalam. Is month ki fees 10 tareekh tak hai. Aapka invoice bhej dun?</div>
+      <div class="wa-foot"><span>Answered from your own data</span><span>2s</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>AI Agents</span><span>Custom Software</span><span>WhatsApp CRM</span><span>Web Development</span><span>Automation</span><span>POS &amp; Billing</span><span>School Systems</span><span>Dashboards</span>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="display">What we<br><span class="blue">build</span></h2>
+      <p>Four crafts, one team. Every build starts from your actual workflow — not a template with your logo pasted on it.</p>
+    </div>
+
+    <div class="svc-row rv">
+      <div class="svc-num">01</div>
+      <h3>AI Agents</h3>
+      <div>
+        <p>Agents that answer customers on WhatsApp and voice, grounded in your own data — fees, orders, bookings, support. They reply in your customer's language, in seconds, at 3am.</p>
+        <div class="svc-tags"><i>WhatsApp agents</i><i>RAG chatbots</i><i>Voice AI</i><i>LLM integrations</i></div>
+      </div>
+      <div class="svc-arrow">→</div>
+    </div>
+
+    <div class="svc-row rv">
+      <div class="svc-num">02</div>
+      <h3>Custom Software</h3>
+      <div>
+        <p>The system your operation actually needs: school management across campuses, POS and billing, inventory, booking, CRM. Built around your rules, not bent around someone else's.</p>
+        <div class="svc-tags"><i>School systems</i><i>POS</i><i>Inventory</i><i>WhatsApp CRM</i><i>Dashboards</i></div>
+      </div>
+      <div class="svc-arrow">→</div>
+    </div>
+
+    <div class="svc-row rv">
+      <div class="svc-num">03</div>
+      <h3>Development</h3>
+      <div>
+        <p>Backends, APIs and full-stack products in Python and React. WordPress builds and Chrome extensions when that's the right tool. Fast, maintained, deployable.</p>
+        <div class="svc-tags"><i>FastAPI · Flask · Django</i><i>React + Node</i><i>WordPress</i><i>Extensions</i></div>
+      </div>
+      <div class="svc-arrow">→</div>
+    </div>
+
+    <div class="svc-row rv">
+      <div class="svc-num">04</div>
+      <h3>Automation &amp; Care</h3>
+      <div>
+        <p>n8n workflows that chase leads, sync your CRM and send the follow-ups nobody has time for. Plus migrations, SEO, and VPS deployment with Nginx and SSL handled.</p>
+        <div class="svc-tags"><i>n8n workflows</i><i>Lead follow-up</i><i>Migration</i><i>SEO</i><i>VPS &amp; SSL</i></div>
+      </div>
+      <div class="svc-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEV / ROYAL -->
+<section class="dev">
+  <div class="ghost">Code</div>
+  <div class="wrap dev-grid">
+    <div class="rv">
+      <h2 class="display">Built like<br>we have to<br><span class="u">maintain it.</span></h2>
+      <p class="lead">Because we do. Clean architecture, real databases, audit trails, soft deletes — the unglamorous engineering that decides whether your system still works in year three.</p>
+      <div class="stack">
+        <span>Python</span><span>FastAPI</span><span>Flask</span><span>Django</span><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>n8n</span><span>WordPress</span>
+      </div>
+    </div>
+    <div class="code rv" aria-hidden="true">
+      <div class="code-bar">
+        <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+        <span>agent.py — flintsyntax</span>
+      </div>
+      <pre><span class="c"># The model decides. We just give it tools.</span>
+<span class="k">async def</span> <span class="f">handle_message</span>(student, text):
+    reply = <span class="k">await</span> llm.<span class="f">run</span>(
+        persona=<span class="s">"school assistant"</span>,
+        tools=[fees, timetable, results],
+        message=text,
+    )
+    <span class="k">await</span> whatsapp.<span class="f">send</span>(student, reply)
+    audit.<span class="f">log</span>(student, <span class="s">"agent_reply"</span>)
+    <span class="k">return</span> reply  <span class="c"># ~2 seconds</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- AI AGENT -->
+<section class="agent" id="agents">
+  <div class="wrap agent-grid">
+    <div class="rv">
+      <h2 class="display">Your customers<br>already live<br>on <span class="violet">WhatsApp.</span></h2>
+      <p class="lead">Meet them there. A FlintSyntax agent reads your real records and answers like your best staff member — fees, invoices, timetables, order status — without making anyone wait for office hours.</p>
+      <div class="agent-feats">
+        <div><b>Grounded in your data</b><span>Answers come from your system of record, not from a script. If it doesn't know, it says so and hands over to a human.</span></div>
+        <div><b>Speaks their language</b><span>Roman Urdu, Urdu, English — the agent mirrors how your customer actually writes.</span></div>
+        <div><b>Acts, not just chats</b><span>Sends the invoice, books the slot, updates the CRM. Tool calls, not canned replies.</span></div>
+      </div>
+    </div>
+    <div class="phone rv" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="phone-head">
+          <img src="assets/flintsyntax-symbol-colour.svg" alt="">
+          <div><b>FlintSyntax Agent</b><small>online</small></div>
+        </div>
+        <div class="phone-body">
+          <div class="bubble out">Meri beti ki attendance is month kitni hai?</div>
+          <div class="bubble in">Ayesha ki attendance is month 92% hai — 23 mein se 21 din present. Report card bhej dun?</div>
+          <div class="bubble out">Ji bhej dein, aur fees ka invoice bhi</div>
+          <div class="bubble in">Done. Report card aur invoice dono bhej diye hain. Fees ki last date 10 tareekh hai.</div>
+        </div>
+        <div class="phone-input"><span>Message</span><b>➤</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <h2 class="display rv">Strike.<br>Build. <span class="blue">Ship.</span></h2>
+    <div class="steps rv">
+      <div class="step">
+        <div class="big">01</div>
+        <h3>Strike</h3>
+        <p>We sit with your workflow first — where time leaks, where customers wait, where spreadsheets break. You approve the scope before a line of code exists.</p>
+      </div>
+      <div class="step dark">
+        <div class="big">02</div>
+        <h3>Build</h3>
+        <p>You see working software in phases, not a big reveal at the end. Every phase is something you can click, test and push back on.</p>
+      </div>
+      <div class="step">
+        <div class="big">03</div>
+        <h3>Ship</h3>
+        <p>Deployed, monitored and maintained by the same people who built it. When something needs changing, you talk to the builders — not a ticket queue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="rv">
+      <h2 class="display">New company.<br><span class="blue">No invented</span><br>numbers.</h2>
+      <p class="lead">FlintSyntax is new, and we'd rather say that plainly than borrow another agency's stats. What you get instead: the people who design your system are the people who build it, answer for it, and stay after launch.</p>
+    </div>
+    <div class="why-list rv">
+      <div class="why-item"><div class="mark">✓</div><div><b>Builders, not resellers</b><span>No outsourcing chain. Your project is designed and coded in-house, end to end.</span></div></div>
+      <div class="why-item"><div class="mark">✓</div><div><b>Approval at every phase</b><span>Scope, design and each build phase get your sign-off before we move on. No surprises at invoice time.</span></div></div>
+      <div class="why-item"><div class="mark">✓</div><div><b>Honest limits, up front</b><span>If something can't be done the way you imagined, you hear it before we start — with the nearest workable alternative.</span></div></div>
+      <div class="why-item"><div class="mark">✓</div><div><b>Built to be maintained</b><span>Clean architecture and documentation, so your system can grow instead of being rebuilt every year.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="display rv">Questions,<br>answered straight.</h2>
+    <div class="rv">
+      <details>
+        <summary>What does a project cost?</summary>
+        <p>It depends on scope, and anyone who quotes without understanding your workflow is guessing. We scope first, then give you a fixed number for that scope before building starts.</p>
+      </details>
+      <details>
+        <summary>How long does a build take?</summary>
+        <p>A landing page or automation can be days. A custom system with an AI agent is phased over weeks — and you see working software at each phase, not only at the end.</p>
+      </details>
+      <details>
+        <summary>Can the agent really answer from our data?</summary>
+        <p>Yes. The agent is connected to your records through tools it can call — fees, attendance, orders, bookings. It answers from those records and hands over to a human when it shouldn't guess.</p>
+      </details>
+      <details>
+        <summary>Do you maintain what you build?</summary>
+        <p>Yes — hosting, deployment, updates and fixes are part of the offer. The same team that built your system keeps it running.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap rv">
+    <img src="assets/flintsyntax-symbol-white.svg" alt="FlintSyntax">
+    <h2 class="display">Have an idea?<br><span class="outline">Strike it.</span></h2>
+    <p>Tell us where your business loses time. We'll tell you honestly what software — or an agent — can do about it.</p>
+    <a class="btn btn-white" href="mailto:hello@flintsyntax.com" style="font-size:17px;padding:18px 38px">hello@flintsyntax.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="assets/flintsyntax-lockup-horizontal-on-dark.svg" alt="FlintSyntax">
+        <p>Custom software, AI agents and automation — built by the people who maintain them.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">AI Agents</a>
+        <a href="#services">Custom Software</a>
+        <a href="#services">Development</a>
+        <a href="#services">Automation &amp; Care</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Start a project</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@flintsyntax.com">hello@flintsyntax.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 FlintSyntax. All rights reserved.</span>
+      <span>Strike the spark. Ship the syntax.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// duplicate marquee for seamless loop
+var track=document.getElementById('marqueeTrack');
+track.innerHTML+=track.innerHTML;
+// mobile menu
+var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',function(){
+  var open=links.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open);
+});
+links.addEventListener('click',function(){links.classList.remove('open')});
+// reveal on scroll, with fallback
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},3500);
+}else{
+  els.forEach(function(el){el.classList.add('in')});
+}
+</script>
+</body>
+</html>
