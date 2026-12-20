@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaWave — Creative Digital Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0944F3; --blue2:#1b5cff; --ink:#0b1226; --muted:#5b6478;
+  --ice:#eef2fb; --line:#e3e9f6; --radius:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#dfe8fa 0,#e9eefb 340px,#eef2fb 100%);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1460px;margin:0 auto;padding:14px 18px 40px}
+.panel{background:#fbfcff;border:1px solid #e6ecfa;border-radius:var(--radius);box-shadow:0 18px 50px rgba(20,45,120,.08)}
+
+/* ---------- NAV / HERO PANEL ---------- */
+.hero-panel{overflow:hidden;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 44px 10px;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Archivo',Inter,system-ui,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em}
+.logo .mark{width:38px;height:30px}
+.nav-links{display:flex;gap:44px;font-size:15px;font-weight:500;color:#232a3d}
+.nav-links a{padding-bottom:6px}
+.nav-links a.active{border-bottom:2px solid var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;border-radius:12px;padding:14px 24px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-black{background:#0a0f1e;color:#fff;box-shadow:0 12px 26px rgba(10,15,30,.25)}
+.btn-white{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn .arr{font-weight:400}
+.btn .play-dot{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:9px}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1.02fr 1.25fr;align-items:center;padding:34px 0 0 64px;min-height:640px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);background:#e8efff;border-radius:999px;padding:8px 16px;margin-bottom:30px}
+h1{font-family:'Archivo',Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(44px,4.6vw,72px);line-height:1.06;letter-spacing:-.025em}
+h1 .blue{color:var(--blue)}
+.hero-sub{margin:28px 0 36px;font-size:18px;line-height:1.55;color:var(--muted);max-width:460px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.stats{display:flex;gap:0;margin-top:58px;padding-bottom:56px}
+.stat{padding-right:34px;margin-right:34px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:'Archivo',Inter,system-ui,sans-serif;font-size:26px;font-weight:800;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.hero-art{align-self:stretch;position:relative;min-height:600px}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%);mask-image:linear-gradient(90deg,transparent 0,#000 7%)}
+
+/* ---------- WORK ---------- */
+.work{margin-top:22px;padding:52px 56px 56px}
+.work-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:26px}
+.eyebrow2{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue);background:#e8efff;border-radius:999px;padding:7px 14px;display:inline-block;margin-bottom:24px}
+h2{font-family:'Archivo',Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(32px,2.9vw,46px);line-height:1.14;letter-spacing:-.02em}
+h2 .blue{color:var(--blue)}
+.work-intro p{margin:22px 0 30px;color:var(--muted);line-height:1.6;font-size:16px;max-width:340px}
+.card .thumb{border-radius:16px;overflow:hidden;aspect-ratio:1.12;position:relative;background:#dbe6fd}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.card h3{font-size:16px;font-weight:700;margin:16px 0 4px}
+.card p{font-size:13.5px;color:var(--muted)}
+.work-grid .card .thumb{aspect-ratio:1.42}
+.work-row2{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:26px;margin-top:8px}
+.work-row2 .spacer{}
+.thumb-label{position:absolute;top:18px;left:20px;color:#fff;font-weight:700;font-size:19px;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.thumb-sub{position:absolute;top:52px;left:20px;color:rgba(255,255,255,.85);font-size:13px;z-index:2}
+.card .thumb-dark{background:linear-gradient(140deg,#3d4a63,#141b2c)}
+.thumb-dark svg{position:absolute;right:6%;bottom:4%;width:62%}
+.card .thumb-mtn{background:linear-gradient(180deg,#9db8dd,#5d7ca8)}
+.thumb-mtn svg{position:absolute;inset:auto 0 0 0;width:100%}
+.card .thumb-lune{background:#101623}
+.thumb-lune img{opacity:.92}
+.concept{background:#eef3fe;border-radius:16px;aspect-ratio:1.12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+.concept .ring{width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
+.concept p{color:var(--muted);font-size:14.5px;line-height:1.55;max-width:210px}
+
+/* ---------- PHONES ---------- */
+.phones{margin-top:54px;display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:start;padding:0 10px}
+.phones h2{font-size:56px;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+.phones .tag{margin:18px 0 26px;color:var(--muted);font-weight:500}
+.svc{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.svc .ic{flex:0 0 38px;width:38px;height:38px;border-radius:10px;background:linear-gradient(140deg,#6d5cff,#0944F3);display:grid;place-items:center;color:#fff}
+.svc b{font-size:15px;display:block}
+.svc span{font-size:13px;color:var(--muted)}
+.phone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.phone{background:#fff;border:3px solid #111827;border-radius:44px;padding:16px 18px 22px;min-height:530px;box-shadow:0 24px 50px rgba(20,45,120,.14);position:relative;overflow:hidden}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:#111827;border-radius:999px}
+.phone .status{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin:2px 4px 26px}
+.phone h4{font-family:'Archivo',Inter,system-ui,sans-serif;font-size:21px;line-height:1.2;letter-spacing:-.01em}
+.phone h4 .blue{color:var(--blue)}
+.phone .mini{font-size:11.5px;color:var(--muted);line-height:1.55;margin:10px 0 16px}
+.phone .btn{font-size:12px;padding:10px 16px;border-radius:9px}
+.phone .pstats{display:flex;gap:14px;margin-top:20px}
+.phone .pstats b{font-family:'Archivo',Inter,system-ui,sans-serif;font-size:15px;display:block}
+.phone .pstats span{font-size:9.5px;color:var(--muted)}
+.phone .hero-mini{margin:18px -18px -22px;height:170px}
+.phone .hero-mini img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.phone .plogo{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-family:'Archivo',Inter,system-ui,sans-serif;font-weight:800;font-size:15px}
+.phone .row-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.phone .row-item .ic{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:#e8efff;color:var(--blue);display:grid;place-items:center}
+.phone .row-item b{font-size:13.5px;display:block}
+.phone .row-item span{font-size:11px;color:var(--muted);line-height:1.45}
+.chips{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.chips span{font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px;background:#eef2fb;color:var(--muted)}
+.chips span.on{background:var(--blue);color:#fff}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgrid .cell{border-radius:12px;overflow:hidden;aspect-ratio:1.05;background:#dbe6fd}
+.pgrid .cell img{width:100%;height:100%;object-fit:cover}
+.phone .field{border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:12.5px;color:#9aa3b8;margin-bottom:12px}
+.phone .field.tall{height:86px}
+.phone .contact-line{font-size:11.5px;color:var(--muted);margin-top:12px;display:flex;gap:8px;align-items:center}
+.phone .contact-line b{color:var(--blue)}
+
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:13.5px;padding:10px}
+
+@media(max-width:1080px){
+  .hero{grid-template-columns:1fr;padding:30px 34px 0}
+  .hero-art{min-height:420px;margin:10px -34px 0}
+  .work-grid,.work-row2{grid-template-columns:1fr 1fr}
+  .work-row2 .spacer{display:none}
+  .phones{grid-template-columns:1fr}
+  .phone-row{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .burger{display:block}
+  nav{padding:22px 26px 6px}
+  .work{padding:40px 28px}
+}
+@media(max-width:600px){
+  nav .btn{display:none}
+  .hero{padding:26px 26px 0}
+  .work-grid,.work-row2,.phone-row{grid-template-columns:1fr}
+  .stats{flex-wrap:wrap;gap:22px}
+  .stat{border-right:0;padding-right:0;margin-right:0}
+  .phones h2{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="panel hero-panel">
+    <nav>
+      <a class="logo" href="#">
+        <svg class="mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M4 32V4l14 20V4h9L13 32H4z" fill="#0944F3"/><path d="M27 32V4l14 20V4h4v28h-9L27 16z" fill="#4E74F5" opacity=".85" transform="translate(-3 0)"/></svg>
+        NovaWave
+      </a>
+      <div class="nav-links">
+        <a class="active" href="#">Home</a><a href="#">About</a><a href="#">Services</a>
+        <a href="#">Work</a><a href="#">Blog</a><a href="#">Contact</a>
+      </div>
+      <a class="btn btn-black" href="#">Let&rsquo;s Talk <span class="arr">&rarr;</span></a>
+      <button class="burger" aria-label="Menu">&#9776;</button>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <span class="eyebrow">CREATIVE DIGITAL AGENCY</span>
+        <h1>We Design<br>Experiences That<br><span class="blue">Inspire &amp; Convert</span></h1>
+        <p class="hero-sub">We blend creativity, strategy, and technology to build digital experiences that elevate brands.</p>
+        <div class="hero-cta">
+          <a class="btn btn-black" href="#work">Explore Our Work <span class="arr">&rarr;</span></a>
+          <a class="btn btn-white" href="#services">Our Services <span class="play-dot">&#9654;</span></a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>120+</b><span>Projects Completed</span></div>
+          <div class="stat"><b>80+</b><span>Happy Clients</span></div>
+          <div class="stat"><b>12+</b><span>Awards Won</span></div>
+          <div class="stat"><b>8</b><span>Years Experience</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero-home.png" alt="Digital Experiences That Drive Results — blue glass panels with Strategy card">
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="panel work" id="work">
+    <div class="work-grid">
+      <div class="work-intro">
+        <span class="eyebrow2">OUR SELECTED WORK</span>
+        <h2>Building Digital<br>Products &amp; Brands<br><span class="blue">People Love</span></h2>
+        <p>We partner with forward-thinking clients to create impactful solutions that grow their business and inspire their audience.</p>
+        <a class="btn btn-black" href="#">View All Projects <span class="arr">&rarr;</span></a>
+      </div>
+      <article class="card">
+        <div class="thumb"><img src="assets/p1.png" alt="Svaa banking app" style="object-position:78% 50%"></div>
+        <h3>Svaa Banking App</h3><p>UI/UX Design</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="assets/p2.png" alt="Nexora website" style="object-position:38% 50%"></div>
+        <h3>Nexora Website</h3><p>Web Design</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="assets/p4.png" alt="Bloom brand identity" style="object-position:45% 50%"></div>
+        <h3>Bloom Brand Identity</h3><p>Branding</p>
+      </article>
+    </div>
+
+    <div class="work-row2">
+      <article class="card">
+        <div class="thumb thumb-dark">
+          <span class="thumb-label">Echo</span><span class="thumb-sub">Feel Every Detail.</span>
+          <svg viewBox="0 0 200 160" aria-hidden="true"><path d="M35 130v-35a65 65 0 0 1 130 0v35" fill="none" stroke="#8fa3c4" stroke-width="13" stroke-linecap="round"/><rect x="18" y="105" width="42" height="62" rx="18" fill="#232f47"/><rect x="140" y="105" width="42" height="62" rx="18" fill="#2c3a57"/><rect x="30" y="118" width="18" height="36" rx="9" fill="#46587c"/><rect x="152" y="118" width="18" height="36" rx="9" fill="#52688f"/></svg>
+        </div>
+        <h3>Echo Headphones</h3><p>Product Design</p>
+      </article>
+      <article class="card">
+        <div class="thumb thumb-mtn">
+          <span class="thumb-label">Altitude</span><span class="thumb-sub">Adventure<br>Awaits.</span>
+          <svg viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190 L120 60 L175 115 L245 25 L330 120 L400 70 L400 190 Z" fill="#42597c"/><path d="M245 25 L275 62 L252 58 L238 74 L222 55 Z" fill="#eef3fb"/><path d="M120 60 L142 84 L124 82 L112 94 L102 80 Z" fill="#dfe9f7"/></svg>
+        </div>
+        <h3>Altitude Campaign</h3><p>Digital Campaign</p>
+      </article>
+      <article class="card">
+        <div class="thumb thumb-lune">
+          <img src="assets/building.png" alt="Lune Studio website">
+          <span class="thumb-label">Lune Studio</span><span class="thumb-sub">Light. Space.<br>Perspective.</span>
+        </div>
+        <h3>Lune Studio Website</h3><p>Web Design</p>
+      </article>
+      <div class="concept">
+        <span class="ring"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        <p>From concept to creation, we deliver designs that make an impact.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHONES -->
+  <section class="phones" id="services">
+    <div>
+      <h2>Creative<br>Agency<br><span class="blue">Design</span></h2>
+      <p class="tag">Ideas. Design. Impact.</p>
+      <div class="svc"><span class="ic">&#9998;</span><div><b>Creative Strategy</b><span>Smart ideas that drive real results</span></div></div>
+      <div class="svc"><span class="ic">&#9673;</span><div><b>UI/UX Design</b><span>Beautiful interfaces that engage</span></div></div>
+      <div class="svc"><span class="ic">&#9635;</span><div><b>Branding</b><span>Unique identities that stand out</span></div></div>
+      <div class="svc"><span class="ic">&#60;/&#62;</span><div><b>Development</b><span>Powerful solutions built to scale</span></div></div>
+    </div>
+
+    <div class="phone-row">
+      <div class="phone">
+        <div class="status"><span>10:01</span><span>&#9646;&#9646;&#9646;</span></div>
+        <div class="plogo"><span><span style="color:var(--blue)">N</span> NovaWave</span><span>&#9776;</span></div>
+        <span class="eyebrow2" style="font-size:9px;padding:5px 10px;margin-bottom:14px">CREATIVE DIGITAL AGENCY</span>
+        <h4>We Design<br>Experiences That<br><span class="blue">Inspire &amp; Convert</span></h4>
+        <p class="mini">We blend creativity, strategy, and technology to build digital experiences that elevate brands.</p>
+        <a class="btn btn-black" href="#">Explore Our Work &rarr;</a>
+        <div class="pstats">
+          <div><b>120+</b><span>Projects</span></div><div><b>80+</b><span>Clients</span></div>
+          <div><b>12+</b><span>Awards</span></div><div><b>8</b><span>Years</span></div>
+        </div>
+        <div class="hero-mini"><img src="assets/hero-home.png" alt=""></div>
+      </div>
+
+      <div class="phone">
+        <div class="status"><span>10:01</span><span>&#9646;&#9646;&#9646;</span></div>
+        <h4>Our Services</h4>
+        <p class="mini">End-to-end digital services that help your brand grow.</p>
+        <div class="row-item"><span class="ic">&#9998;</span><div><b>Strategy &amp; Research</b><span>Discover opportunities and craft winning strategies.</span></div></div>
+        <div class="row-item"><span class="ic">&#9673;</span><div><b>UI/UX Design</b><span>Craft intuitive and engaging user experiences.</span></div></div>
+        <div class="row-item"><span class="ic">&#9635;</span><div><b>Branding &amp; Identity</b><span>Create unique brands that leave a lasting impression.</span></div></div>
+        <div class="row-item"><span class="ic">&#60;/&#62;</span><div><b>Development</b><span>Build fast, intuitive, and high-performance solutions.</span></div></div>
+      </div>
+
+      <div class="phone">
+        <div class="status"><span>10:01</span><span>&#9646;&#9646;&#9646;</span></div>
+        <h4>Our Work</h4>
+        <p class="mini">Designing solutions that make an impact.</p>
+        <div class="chips"><span class="on">All</span><span>Branding</span><span>Web Design</span><span>App</span></div>
+        <div class="pgrid">
+          <div class="cell"><img src="assets/p1.png" alt="" style="object-position:75% 50%"></div>
+          <div class="cell"><img src="assets/p2.png" alt="" style="object-position:38% 50%"></div>
+          <div class="cell"><img src="assets/p4.png" alt="" style="object-position:45% 50%"></div>
+          <div class="cell"><img src="assets/building.png" alt=""></div>
+        </div>
+        <a class="btn" href="#" style="background:var(--blue);color:#fff;width:100%;justify-content:center;margin-top:18px">View All Projects &rarr;</a>
+      </div>
+
+      <div class="phone">
+        <div class="status"><span>10:01</span><span>&#9646;&#9646;&#9646;</span></div>
+        <h4>Let&rsquo;s Create<br>Something Great</h4>
+        <p class="mini">Have a project in mind?<br>We&rsquo;d love to hear from you.</p>
+        <div class="field">Your Name</div>
+        <div class="field">Your Email</div>
+        <div class="field tall">Your Message</div>
+        <a class="btn btn-black" href="#" style="width:100%;justify-content:center">Send Message &rarr;</a>
+        <p class="contact-line"><b>&#9993;</b> hello@novawave.com</p>
+        <p class="contact-line"><b>&#9742;</b> +1 (234) 567-8901</p>
+        <p class="contact-line"><b>&#9873;</b> Los Angeles, CA</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; NovaWave — design board recreation for review</footer>
+</div>
+</body>
+</html>
