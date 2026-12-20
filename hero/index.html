@@ -22,7 +22,7 @@
    for visual comparison — replace before anything goes live.
    ============================================================ */
 :root{--blue:#1b4dff;--blue-d:#1238c9;--ink:#0b1020;--text:#4b5563;--muted:#6b7280;--tint:#e8eeff;--line:#e6ebf8;--card:#f7f9ff;--white:#fff;--r:20px;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  --page-bg:#1d2a63; /* [CHANGE] our midnight background */}
+  --page-bg:#030927; /* [CHANGE] our midnight background */}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--text);font-size:15px;line-height:1.6;
@@ -230,6 +230,33 @@ body.nav-open .hdr .pill .burger span::after{transform:translateY(-8px) rotate(-
  .pill-menu{padding:20px}.pill-visual{display:none}.pill-links .big{font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){.hdr .pill,.pill-bottom,.pill-menu,.navbg{transition:none}}
+
+/* [MOCKUP 2026-12-20] approved image: midnight #030927 restored,
+   header fitted into notch, peek 28px, 110vh, no white border.
+   Logo: text only at top; on scroll text 3D-rotates up/out and
+   FS icon rises from below into its place (never both together);
+   reverse at top. */
+body{background:#030927}
+.hdr .pill{background:#04061a}
+.logo-flip{display:block;width:148px;height:34px;perspective:600px;flex:none;
+  transition:width .7s cubic-bezier(.625,.05,0,1)}
+.logo-cube{position:relative;display:block;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .7s cubic-bezier(.625,.05,0,1)}
+.logo-face{position:absolute;inset:0;display:flex;align-items:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.logo-text{font-size:21px;font-weight:700;letter-spacing:-.02em;color:#fff;
+  transform:translateZ(17px);white-space:nowrap}
+.logo-icon{transform:rotateX(-90deg) translateZ(17px)}
+.logo-icon img{height:32px;width:auto;display:block}
+body.logo-scrolled .logo-flip{width:42px}
+body.logo-scrolled .logo-cube{transform:rotateX(90deg)}
+@media(max-width:760px){.logo-flip{width:132px}.logo-text{font-size:19px}
+  body.logo-scrolled .logo-flip{width:38px}}
+@media(prefers-reduced-motion:reduce){.logo-flip,.logo-cube{transition:none}}
+
+@media(max-width:760px){.hdr .pill{width:calc(100vw - 32px);max-width:calc(100vw - 32px)}
+ .pill-top{padding:0 8px 0 18px;gap:8px}.logo-flip{width:124px}
+ .hdr .pill .btn{padding:12px 14px;font-size:11.5px}.hdr .pill .burger{width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -237,12 +264,17 @@ body.nav-open .hdr .pill .burger span::after{transform:translateY(-8px) rotate(-
 <section class="sec hero home">
   <header class="hdr">
     <svg class="notch" viewBox="0 0 792 67" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M792 0V0.0166016C791.668 0.006407 791.335 0 791 0C773.327 0 759 14.3269 759 32C759 32.3346 759.007 32.6679 759.018 33H759V24C759 47.7482 739.748 67 716 67H75.4023C51.6541 67 32.4024 47.7482 32.4023 24V27.2959H32.3848C32.3948 27.0213 32.4023 26.7454 32.4023 26.4688C32.4021 11.8504 18.3343 0 0.981445 0C0.653087 3.76285e-06 0.325932 0.00524337 0 0.0136719V0H792Z" fill="#1d2a63"/>
+      <path d="M792 0V0.0166016C791.668 0.006407 791.335 0 791 0C773.327 0 759 14.3269 759 32C759 32.3346 759.007 32.6679 759.018 33H759V24C759 47.7482 739.748 67 716 67H75.4023C51.6541 67 32.4024 47.7482 32.4023 24V27.2959H32.3848C32.3948 27.0213 32.4023 26.7454 32.4023 26.4688C32.4021 11.8504 18.3343 0 0.981445 0C0.653087 3.76285e-06 0.325932 0.00524337 0 0.0136719V0H792Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
       <div class="pill-top">
-        <a href="#" aria-label="FlintSyntax home"><img class="logo" src="assets/logo-on-dark.svg" alt="FlintSyntax"></a>
+        <a class="logo-flip" href="#" aria-label="FlintSyntax home">
+          <span class="logo-cube">
+            <span class="logo-face logo-text">FlintSyntax</span>
+            <span class="logo-face logo-icon"><img src="assets/flintsyntax-symbol-on-dark.svg" alt="" aria-hidden="true"></span>
+          </span>
+        </a>
         <div class="right">
           <a class="btn" href="#">Let's Talk</a>
           <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
@@ -266,7 +298,7 @@ body.nav-open .hdr .pill .burger span::after{transform:translateY(-8px) rotate(-
   </header>
   <div class="hero-in">
     <span class="tag">Software · AI Agents · Automation</span>
-    <h1>We Build Software That <span class="accent">Inspires &amp; Converts</span></h1>
+    <h1>We Build Software That Inspires &amp; <span class="accent">Converts</span></h1>
     <p class="sm">FlintSyntax builds the systems your business actually runs on — custom software, AI agents that answer on WhatsApp, and automation that quietly removes the manual work.</p>
     <div class="btns">
       <a class="btn" href="#">Explore Our Work <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -287,6 +319,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   b.addEventListener('click',()=>set(!document.body.classList.contains('nav-open')));
   document.querySelector('[data-nav-close]').addEventListener('click',()=>set(false));
   document.querySelectorAll('.pill-menu a,.pill-top .btn').forEach(a=>a.addEventListener('click',()=>set(false)));
+
+  /* logo flip: text -> FS icon once scrolling starts, back at top */
+  let ticking=false;
+  const onScroll=()=>{ticking=false;const y=window.scrollY;
+    if(y>24)document.body.classList.add('logo-scrolled');
+    else if(y<8)document.body.classList.remove('logo-scrolled')};
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
   document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 });
 </script>
