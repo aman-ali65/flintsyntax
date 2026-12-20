@@ -160,6 +160,28 @@ body{padding:var(--stage) 0}
  .hero-in{padding:30px 0 20px;max-width:100%}
  .hero-art{top:auto;height:auto;width:calc(100% + 36px)}
 }
+/* [MATCH 2026-12-20] Aman screenshot proportions (1366 wide: peek34=2.5%,
+   pill478=35% h66, notch pocket522 clearance22/side, pill top12).
+   Side peek reduced per Aman; white border removed; height 110vh kept. */
+:root{--stage:28px}
+body{padding:var(--stage) 0}
+.sec.hero{border:none!important;outline:none;box-shadow:none}
+.hero{width:calc(100% - 56px);max-width:1900px;height:110vh}
+.hdr .notch{width:552px;height:54px}
+.hdr .pill{top:8px;width:min(500px,calc(100vw - 32px));height:64px;border-radius:20px;
+  padding:0 10px 0 24px;box-shadow:none}
+.hdr .pill .logo{height:20px}
+.hdr .pill .right{gap:8px}
+.hdr .pill .btn{font-size:12.5px;padding:14px 20px;border-radius:11px}
+.hdr .pill .burger{width:42px;height:42px;border-radius:11px}
+.hdr .nav{top:82px;width:min(500px,calc(100vw - 32px))}
+@media(max-width:760px){
+ :root{--stage:16px}
+ .hero{width:calc(100% - 32px)}
+ .hdr .pill{top:14px;width:calc(100vw - 32px);height:60px}
+ .hdr .nav{top:84px;width:calc(100vw - 32px)}
+ .hero-in{padding-top:64px}
+}
 </style>
 </head>
 <body>
