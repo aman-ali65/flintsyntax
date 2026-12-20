@@ -257,14 +257,42 @@ body.logo-scrolled .logo-cube{transform:rotateX(90deg)}
 @media(max-width:760px){.hdr .pill{width:calc(100vw - 32px);max-width:calc(100vw - 32px)}
  .pill-top{padding:0 8px 0 18px;gap:8px}.logo-flip{width:124px}
  .hdr .pill .btn{padding:12px 14px;font-size:11.5px}.hdr .pill .burger{width:40px;height:40px}}
+
+/* [CRITICAL FIX 2026-12-20] Aman red circles: notch sides not merging,
+   white border around card, content not Y-centred.
+   Root causes: old notch SVG was a 792x67 path squeezed into 552x54
+   (preserveAspectRatio=none) so fillets distorted into white humps;
+   pill had a violet border + huge blur shadow making it float instead
+   of merge; hero gradient edge read as a white/light border;
+   .hdr took 66px flow height + asymmetric padding pushed copy off-centre.
+   Fix: purpose-drawn 620x64 notch (1:1, 36px concave fillets, pocket
+   548 wide = pill 500 + 24px clearance/side, 20px below pill),
+   pill border/shadow removed, card solid white border/outline/shadow
+   none, header absolute so copy centres on the card's Y axis. */
+.sec,.sec.hero{border:0!important;outline:0!important;box-shadow:none!important}
+.hero{background:#fff}
+.hdr{position:absolute;top:0;left:0;right:0;height:0;z-index:5}
+.hdr .notch{top:-1px;left:50%;translate:-50%;width:620px;height:52px;z-index:4}
+.hdr .pill{border:0;box-shadow:none;left:50%;translate:-50%}
+.hero-in{flex:1;justify-content:center;padding:0}
+.hero-art{right:-2px;width:calc(62% + 2px);top:10px;height:calc(100% - 3px);
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,transparent,#000 54px);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,transparent,#000 54px);
+ mask-composite:intersect}
+@media(max-width:760px){
+ .hdr .notch{display:none}
+ .hero-in{padding:84px 0 20px}
+ .hero-art{right:auto;width:calc(100% + 36px);top:auto;height:auto}
+}
 </style>
 </head>
 <body>
 <!-- Hero section lifted from NovaWave index.html: <section class="sec hero home"> -->
 <section class="sec hero home">
   <header class="hdr">
-    <svg class="notch" viewBox="0 0 792 67" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M792 0V0.0166016C791.668 0.006407 791.335 0 791 0C773.327 0 759 14.3269 759 32C759 32.3346 759.007 32.6679 759.018 33H759V24C759 47.7482 739.748 67 716 67H75.4023C51.6541 67 32.4024 47.7482 32.4023 24V27.2959H32.3848C32.3948 27.0213 32.4023 26.7454 32.4023 26.4688C32.4021 11.8504 18.3343 0 0.981445 0C0.653087 3.76285e-06 0.325932 0.00524337 0 0.0136719V0H792Z" fill="#030927"/>
+    <svg class="notch" viewBox="0 0 620 52" aria-hidden="true">
+      <path d="M0 0 Q36 0 36 36 Q36 52 52 52 L568 52 Q584 52 584 36 Q584 0 620 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
