@@ -582,6 +582,23 @@ body.nav-open .pill-line{height:1px}
  .swap-left{padding-bottom:36px}
  .swap-stats{position:relative;z-index:55}
 }
+/* [HEIGHT 120 2026-12-21] Aman: hero height 120 chahiye, abhi bohat chota
+   lag raha hai — lekin content ko nahi chhedna, sirf padding increase
+   karke height 120 karo. Is liye font/card/black sizes bilkul as-is hain;
+   extra height section ki top/bottom padding (fluid svh/rem, fixed px
+   nahi) se aati hai: left content zyada padding ke saath center mein,
+   card stage ke gird padding taake cards stretch na hon. Stone section
+   ke bottom-right par fixed, left tip visible, stats stone zone se upar
+   aur layer mein stone ke upar, header big readable as-is. */
+@media(min-width:901px){
+ .hero{height:120svh;min-height:42rem}
+ .swap-left{padding-top:clamp(6rem,14svh,10rem);padding-bottom:clamp(4rem,10svh,8rem)}
+ .stage{inset:8svh 0 4svh 0}
+ .black{bottom:clamp(5rem,12svh,9rem)}
+}
+@media(max-width:900px){
+ .swap-left{padding-top:7rem;padding-bottom:2.5rem}
+}
 </style>
 </head>
 <body>
