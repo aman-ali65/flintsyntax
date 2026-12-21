@@ -72,7 +72,9 @@ h1 span{color:#0944F3}
  animation:stampDrift 11s ease-in-out infinite alternate-reverse}
 @keyframes stampSwirl{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.08)}}
 @keyframes stampDrift{from{transform:rotate(16deg) translate(0,0) scale(1)}to{transform:rotate(21deg) translate(-22px,18px) scale(1.06)}}
-.stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-16px*var(--s)),calc(24px*var(--s)));perspective:calc(1150px*var(--s));perspective-origin:58% 40%}
+/* Stage shifted down 20% of card height (84.8% x .2 = ~17% of visual) so
+   cards tuck behind the rock (z45) instead of floating above it */
+.stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 17%));perspective:calc(1150px*var(--s));perspective-origin:58% 40%}
 .gcard{position:absolute;top:7%;left:-1%;width:62%;height:84.8%;border-radius:calc(24px*var(--s));
  padding:13% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
  background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
@@ -122,7 +124,7 @@ h1 span{color:#0944F3}
 .black p{color:#aab2d6;font-size:calc(14.5px*var(--s));line-height:1.5}
 .black .swap{transition:opacity .45s ease,transform .45s ease}
 .black.swap-out .swap{opacity:0;transform:translateY(10px)}
-@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:50px}.visual{height:540px}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:12px;padding:13px 20px}.eyebrow{font-size:9.5px;padding:8px 12px;letter-spacing:.12em;white-space:nowrap}.note{font-size:10px}}
+@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:50px}.visual{height:540px}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:12px;padding:13px 20px}.eyebrow{font-size:9.5px;padding:8px 12px;letter-spacing:.12em;white-space:nowrap}.note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fluidWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/></filter></defs></svg><section class="card">
