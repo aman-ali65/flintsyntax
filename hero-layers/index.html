@@ -15,70 +15,55 @@ h1 span{color:#0944F3}
 .btn.dark{background:#0a0f2e;color:#fff}.btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
 .note{margin-top:36px;font-size:12px;color:#8a90ad;letter-spacing:.06em}
 
-/* ===== RIGHT VISUAL LAYERS ===== */
-.visual{position:relative;overflow:hidden}
-/* fluid ink-smoke behind cards (reference: blue/violet ink in water) */
-.glow{position:absolute;inset:-10% -18% 34% 34%;z-index:1;overflow:hidden;pointer-events:none;filter:url(#inkWarp);opacity:.95}
-.glow i{position:absolute;border-radius:46% 54% 62% 38%/52% 44% 56% 48%;mix-blend-mode:normal;
- animation:inkDrift 16s ease-in-out infinite alternate}
-.glow i:nth-child(1){width:72%;height:58%;top:-12%;right:-8%;
- background:radial-gradient(closest-side,rgba(78,116,245,.85),rgba(142,125,252,.45) 55%,transparent 72%)}
-.glow i:nth-child(2){width:64%;height:52%;top:16%;right:14%;animation-duration:21s;animation-delay:-6s;
- background:radial-gradient(closest-side,rgba(9,68,243,.75),rgba(78,116,245,.4) 58%,transparent 74%)}
-.glow i:nth-child(3){width:56%;height:48%;top:38%;right:-14%;animation-duration:18s;animation-delay:-11s;
- background:radial-gradient(closest-side,rgba(142,125,252,.8),rgba(9,68,243,.42) 56%,transparent 73%)}
-.glow i:nth-child(4){width:48%;height:42%;top:2%;right:36%;animation-duration:24s;animation-delay:-3s;
- background:radial-gradient(closest-side,rgba(78,116,245,.8),rgba(142,125,252,.42) 58%,transparent 75%)}
-.glow i:nth-child(5){width:44%;height:40%;top:52%;right:22%;animation-duration:19s;animation-delay:-14s;
- background:radial-gradient(closest-side,rgba(6,34,158,.62),rgba(78,116,245,.34) 58%,transparent 74%)}
-@keyframes inkDrift{0%{transform:translate(0,0) rotate(0deg) scale(1);border-radius:46% 54% 62% 38%/52% 44% 56% 48%}
- 50%{transform:translate(-46px,34px) rotate(24deg) scale(1.14);border-radius:62% 38% 44% 56%/40% 60% 42% 58%}
- 100%{transform:translate(18px,72px) rotate(-16deg) scale(.94);border-radius:38% 62% 56% 44%/60% 40% 58% 42%}}
-.stage{position:absolute;inset:0;z-index:2;perspective:1400px}
-.gcard{position:absolute;top:2.5%;left:1%;width:67%;height:95%;border-radius:24px;padding:17% 10% 10% 13%;color:#fff;transform-origin:center;
- background:linear-gradient(150deg,rgba(9,68,243,.92),rgba(6,34,158,.88) 70%);
- border:1px solid rgba(255,255,255,.45);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.5),18px 34px 64px rgba(6,34,158,.28);
- overflow:hidden;
- transition:transform 1s cubic-bezier(.22,.9,.26,1),opacity .8s ease;
+/* ===== RIGHT VISUAL — React Bits port =====
+   Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
+   Glare/tilt: TiltedCard spirit. Glass edge: GlassSurface spirit.
+   Background: 4 positioned colour layers (Aman: 3-4 colours, positioned, not one). */
+.visual{position:relative;overflow:hidden;
+ background:
+  radial-gradient(560px 420px at 88% -6%, rgba(142,125,252,.75), rgba(142,125,252,0) 62%),
+  radial-gradient(640px 520px at 104% 34%, rgba(9,68,243,.68), rgba(9,68,243,0) 64%),
+  radial-gradient(480px 400px at 62% 8%, rgba(141,159,247,.60), rgba(141,159,247,0) 60%),
+  radial-gradient(700px 520px at 96% 88%, rgba(6,34,158,.42), rgba(6,34,158,0) 66%),
+  linear-gradient(180deg,#f4f6ff 0%,#eef1fe 55%,#e6ebfd 100%)}
+.stage{position:absolute;inset:0;z-index:2;perspective:1500px;perspective-origin:62% 42%}
+.gcard{position:absolute;top:3%;left:2%;width:64%;height:94%;border-radius:26px;
+ padding:16% 9% 10% 12%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+ background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
+   inset -18px 0 34px rgba(255,255,255,.10),22px 38px 70px rgba(6,34,158,.30);
+ transition:transform 1.05s cubic-bezier(.22,.9,.26,1),opacity .8s ease;
  will-change:transform,opacity}
-.gcard::before,.gcard::after{content:"";position:absolute;pointer-events:none;border-radius:50%}
-.gcard::before{width:135%;height:78%;left:-28%;bottom:-34%;filter:url(#inkWarp2);
- background:radial-gradient(closest-side,rgba(142,125,252,.75),rgba(78,116,245,.42) 55%,transparent 72%),
- radial-gradient(closest-side at 72% 30%,rgba(203,211,251,.55),transparent 62%);
- animation:cardInk 15s ease-in-out infinite alternate}
-.gcard::after{width:120%;height:70%;right:-34%;top:-26%;filter:url(#inkWarp2);
- background:radial-gradient(closest-side,rgba(141,159,247,.65),rgba(9,68,243,.36) 56%,transparent 73%),
- radial-gradient(closest-side at 30% 74%,rgba(255,255,255,.34),transparent 60%);
- animation:cardInk 19s ease-in-out infinite alternate-reverse}
-@keyframes cardInk{0%{transform:translate(0,0) rotate(0deg) scale(1)}
- 50%{transform:translate(38px,-26px) rotate(14deg) scale(1.12)}
- 100%{transform:translate(-20px,18px) rotate(-10deg) scale(.96)}}
-.gcard .waves{position:absolute;inset:0;pointer-events:none;opacity:.26;mix-blend-mode:screen;
- background:repeating-radial-gradient(ellipse 130% 62% at 78% 108%,transparent 0 52px,rgba(203,211,251,.22) 53px 55px,transparent 56px 112px);
- filter:url(#inkWarp2);animation:waveSlide 22s ease-in-out infinite alternate}
-@keyframes waveSlide{from{transform:translateY(0) scale(1)}to{transform:translateY(-26px) scale(1.05)}}
-.gcard h2{font-size:43px;line-height:1.22;font-weight:500;letter-spacing:-.01em;font-weight:600;position:relative;z-index:1}
-.gcard .play{width:62px;height:62px;border-radius:50%;background:#fff;margin-top:38px;position:relative;z-index:1;
- display:grid;place-items:center}
+.gcard canvas.irid{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.88;pointer-events:none}
+/* TiltedCard-style glare sweep */
+.gcard .glare{position:absolute;inset:-40%;z-index:1;pointer-events:none;
+ background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);
+ transform:translateX(-55%);animation:glareSweep 7s ease-in-out infinite}
+@keyframes glareSweep{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+/* soft top light, glass feel */
+.gcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 34%),
+            linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 26%)}
+.gcard h2{font-size:43px;line-height:1.22;font-weight:600;letter-spacing:-.01em;position:relative;z-index:2;
+ text-shadow:0 2px 18px rgba(3,9,39,.25)}
+.gcard .play{width:62px;height:62px;border-radius:50%;background:#fff;margin-top:38px;position:relative;z-index:2;
+ display:grid;place-items:center;box-shadow:0 14px 30px rgba(3,9,39,.28)}
 .gcard .play::before{content:"";border-left:18px solid #0944F3;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.gcard .tag{position:relative;z-index:1;font-size:12px;letter-spacing:.2em;font-weight:700;opacity:.85;margin-bottom:18px}
-/* stack positions: front -> back (Z depth) */
-.pos0{transform:rotateY(-16deg) rotateZ(-1deg) translateZ(0) translateX(0);opacity:1;z-index:40}
-.pos1{transform:rotateY(-17deg) translateZ(-130px) translateX(11%);opacity:.92;z-index:30;
- background:linear-gradient(150deg,rgba(78,116,245,.85),rgba(9,68,243,.8))}
-.pos2{transform:rotateY(-20deg) translateZ(-260px) translateX(22%);opacity:.78;z-index:20;
- background:linear-gradient(150deg,rgba(78,116,245,.92),rgba(9,68,243,.88))}
-.pos3{transform:rotateY(-23deg) translateZ(-390px) translateX(33%);opacity:.62;z-index:10;
- background:linear-gradient(150deg,rgba(141,159,247,.92),rgba(78,116,245,.9))}
-.pos1>*{opacity:.18}.pos2>*,.pos3>*{opacity:0}.pos1>.waves,.pos2>.waves,.pos3>.waves{opacity:.5}
-.gcard>*{transition:opacity .7s ease}
-.exit{transform:rotateY(-8deg) translateZ(90px) translateX(-7%) translateY(14px);opacity:0;z-index:50}
+/* skewed / tilted stack like NovaWave panels */
+.pos0{transform:rotateY(-17deg) rotateZ(-.7deg) skewY(-.5deg) translateZ(0);opacity:1;z-index:40}
+.pos1{transform:rotateY(-19deg) rotateZ(-.6deg) skewY(-.7deg) translateZ(-140px) translateX(12.5%);opacity:.94;z-index:30;
+ background:linear-gradient(155deg,#4E74F5,#1a56f5 55%,#0944F3)}
+.pos2{transform:rotateY(-22deg) rotateZ(-.5deg) skewY(-.9deg) translateZ(-280px) translateX(25%);opacity:.82;z-index:20;
+ background:linear-gradient(155deg,#8D9FF7,#4E74F5 55%,#1a56f5)}
+.pos3{transform:rotateY(-25deg) rotateZ(-.4deg) skewY(-1.1deg) translateZ(-420px) translateX(37.5%);opacity:.66;z-index:10;
+ background:linear-gradient(155deg,#CBD3FB,#8D9FF7 55%,#4E74F5)}
+.pos1 h2,.pos1 .play{opacity:.14}.pos2 h2,.pos2 .play,.pos3 h2,.pos3 .play{opacity:0}
+.gcard h2,.gcard .play{transition:opacity .7s ease}
+.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(90px) translateX(-7%) translateY(14px);opacity:0;z-index:50}
 .noanim{transition:none!important}
 .rock{position:absolute;left:-12%;right:-4%;bottom:-2%;height:25%;z-index:45;pointer-events:none}
 .rock img{width:100%;height:100%;object-fit:cover;object-position:bottom;display:block}
-.rock .ph{display:none;position:absolute;inset:0;background:linear-gradient(175deg,transparent 30%,#141a33 78%,#05081c);
- clip-path:polygon(0 72%,14% 52%,30% 64%,46% 40%,62% 58%,78% 34%,92% 52%,100% 42%,100% 100%,0 100%)}
 .black{position:absolute;right:2.5%;bottom:7.5%;width:268px;z-index:60;background:#070b24;color:#fff;
  border-radius:18px;padding:24px 24px 28px;box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -89,10 +74,6 @@ h1 span{color:#0944F3}
 @media(max-width:900px){.card{grid-template-columns:1fr}h1{font-size:42px}.visual{min-height:560px}.left{padding:56px 28px 20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="inkWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="3" seed="7" result="n"><animate attributeName="baseFrequency" dur="26s" values="0.006 0.011;0.009 0.007;0.006 0.011" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="130"/></filter>
-<filter id="inkWarp2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="3" seed="11" result="n"><animate attributeName="baseFrequency" dur="20s" values="0.009 0.014;0.012 0.009;0.009 0.014" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="72"/></filter>
-</defs></svg>
 <section class="card">
  <div class="left">
   <div class="eyebrow">SOFTWARE · AI AGENTS · AUTOMATION</div>
@@ -102,18 +83,63 @@ h1 span{color:#0944F3}
   <div class="note">PROTOTYPE · hero-layers · hero-final untouched</div>
  </div>
  <div class="visual" aria-label="Layered glass cards">
-  <div class="glow"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="stage" id="stage">
-   <article class="gcard"><div class="waves"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2><div class="play"></div></article>
-   <article class="gcard"><div class="waves"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2><div class="play"></div></article>
-   <article class="gcard"><div class="waves"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2><div class="play"></div></article>
-   <article class="gcard"><div class="waves"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2><div class="play"></div></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2><div class="play"></div></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2><div class="play"></div></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2><div class="play"></div></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2><div class="play"></div></article>
   </div>
-  <div class="rock"><div class="ph"></div><img src="assets/rock-hq.png" alt="" onerror="this.remove()"></div>
+  <div class="rock"><img src="assets/rock-hq.png" alt="" onerror="this.remove()"></div>
   <aside class="black"><div class="num">01<span class="chip">⬡</span></div><h3>Strategy</h3><p>Research. Audience Analysis &amp; Insights</p></aside>
  </div>
 </section>
 <script>
+
+/* Iridescence (React Bits) core loop ported to vanilla WebGL, palette-mapped to FlintSyntax blues */
+(function(){
+ const VERT='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+ const FRAG=`precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uTime;uniform float uSeed;
+ void main(){
+  vec2 aspect=uRes/min(uRes.x,uRes.y);
+  vec2 uv=(vUv*2.-1.)*aspect;
+  float c=cos(.6),s=sin(.6); uv=mat2(c,-s,s,c)*uv/1.15;
+  float d=-uTime*.32; float a=0.;
+  for(int i=0;i<10;i++){float fi=float(i);a+=cos(fi-d-a*uv.x*.62);d+=sin(uv.y*fi+a);}
+  d+=uTime*.32;
+  vec3 col=vec3(cos(uv*vec2(d,a))*.6+.4,cos(a+d)*.5+.5);
+  col=cos(col*cos(vec3(d,a,2.5))*.5+.5);
+  float t=clamp(col.r*.58+col.g*.26+col.b*.28-.22,0.,1.);
+  vec3 deep=vec3(.024,.133,.620);      /* cobalt  #06229E */
+  vec3 royal=vec3(.035,.267,.953);     /* royal   #0944F3 */
+  vec3 violet=vec3(.360,.340,.960);    /* violet  #8E7DFC */
+  vec3 peri=vec3(.420,.560,.990);      /* periwinkle #8D9FF7 */
+  vec3 outc=mix(deep,royal,smoothstep(0.,.55,t));
+  outc=mix(outc,violet,smoothstep(.58,.86,t));
+  outc=mix(outc,peri,smoothstep(.86,1.,t));
+  gl_FragColor=vec4(outc,1.);
+ }`;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('canvas.irid').forEach((cv,idx)=>{
+  const gl=cv.getContext('webgl',{antialias:false,alpha:true}); if(!gl)return;
+  function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uRes=gl.getUniformLocation(pr,'uRes'),uTime=gl.getUniformLocation(pr,'uTime');
+  function size(){const r=cv.getBoundingClientRect();cv.width=Math.max(2,r.width*.6|0);cv.height=Math.max(2,r.height*.6|0);gl.viewport(0,0,cv.width,cv.height);}
+  size();addEventListener('resize',size);
+  const t0=performance.now()+idx*7000;
+  (function frame(now){
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform1f(uTime,reduced?4:((now||t0)-t0)/1000+idx*13.7);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(!reduced)requestAnimationFrame(frame);
+  })(t0);
+ });
+})();
 const cards=[...document.querySelectorAll('.gcard')];
 let order=[0,1,2,3]; // order[position] = card index
 function paint(){order.forEach((ci,pos)=>{cards[ci].className='gcard pos'+pos})}
