@@ -557,7 +557,31 @@ body.nav-open .pill-line{height:1px}
        --s:clamp(.90,min(calc(100vw/1440px),calc(100vh/900px)),1)}
  .swap-left h1{font-size:calc(72px*var(--s))}
 }
-
+/* [SPACING FIX 2026-12-21] Aman: bottom stats section ke bottom edge mein
+   ghus rahe thay, stone "End to End" text par overlap kar raha tha,
+   spacing/padding responsive sahi nahi thi. Root causes: (1) hero 110vh
+   tha, is liye bottom edge + stats pehli screen (browser chrome ke baad
+   ~640px) ke neeche chale jate thay; (2) content scale --s ka floor .90
+   short viewport par content ko height ke hisaab se shrink hi nahi honay
+   deta tha. Fix: hero ab pehli screen mein poora fit hota hai (100svh
+   minus top/bottom peek), --s height ke saath scale hota hai (floor .80),
+   left content ko clear top/bottom padding mili, stats stone se upar
+   aur hamesha stone ke upar layer mein hain. Header big (--hs width
+   based) waisa hi hai, stone bottom-right + 30px right shift + left tip
+   waisa hi hai, cards/stamp/black untouched. */
+@media(min-width:901px){
+ :root{--s:clamp(.80,min(calc(100vw/1440px),calc(100vh/900px)),1)}
+ .hero{height:calc(100svh - calc(56px*var(--hs)));min-height:540px}
+ .swap-left{padding:calc(84px*var(--s)) calc(16px*var(--s)) calc(48px*var(--s)) calc(64px*var(--s));justify-content:center}
+ .swap-stats{position:relative;z-index:55;margin-top:calc(34px*var(--s))}
+ .rock{width:70%}
+ .black{bottom:11%}
+}
+@media(max-width:900px){
+ .hero{height:auto;min-height:0}
+ .swap-left{padding-bottom:36px}
+ .swap-stats{position:relative;z-index:55}
+}
 </style>
 </head>
 <body>
