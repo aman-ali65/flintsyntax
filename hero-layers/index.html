@@ -37,24 +37,26 @@ h1 span{color:#0944F3}
 @keyframes drift1{from{transform:translate(0,0) scale(1) rotate(0deg)}to{transform:translate(-9%,11%) scale(1.18) rotate(24deg)}}
 @keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-12%,-8%) scale(.92)}}
 @keyframes drift3{from{transform:translate(0,0) scale(.94)}to{transform:translate(11%,13%) scale(1.16)}}
-/* Top-right colour circle (Aman): round div, 5 FlintSyntax colours fluid inside,
-   feathered into white, gentle drift — reads as a circle, not a wash/slab */
-.orb{position:absolute;z-index:3;width:300px;height:300px;right:-34px;top:-86px;border-radius:50%;
- pointer-events:none;opacity:.82;
- -webkit-mask-image:radial-gradient(circle,#000 38%,rgba(0,0,0,.5) 64%,transparent 90%);
- mask-image:radial-gradient(circle,#000 38%,rgba(0,0,0,.5) 64%,transparent 90%);
+/* Top-right colour circle (Aman): UNDER all cards (z-index below .stage),
+   big enough that a proper arc peeks out above/right of the card stack.
+   Mask feathers fully inside the box (closest-side) — no box/square edge. */
+.orb{position:absolute;z-index:1;width:330px;height:330px;right:-16px;top:-10px;border-radius:50%;
+ pointer-events:none;opacity:1;
+ -webkit-mask-image:radial-gradient(circle closest-side,#000 56%,rgba(0,0,0,.45) 80%,transparent 98%);
+ mask-image:radial-gradient(circle closest-side,#000 56%,rgba(0,0,0,.45) 80%,transparent 98%);
  animation:orbDrift 11s ease-in-out infinite alternate;overflow:hidden}
-.orb i{position:absolute;inset:-25%;border-radius:50%;filter:blur(18px) saturate(1.45);
+.orb i{position:absolute;inset:-18%;border-radius:50%;filter:blur(13px) saturate(1.65);
  background:
-  radial-gradient(circle at 28% 26%,#8E7DFC 0 26%,transparent 55%),
-  radial-gradient(circle at 74% 30%,#0944F3 0 30%,transparent 58%),
-  radial-gradient(circle at 66% 76%,#06229E 0 28%,transparent 56%),
-  radial-gradient(circle at 26% 74%,#8D9FF7 0 30%,transparent 58%),
-  radial-gradient(circle at 50% 50%,#CBD3FB 0 22%,transparent 52%);
- animation:orbSpin 16s linear infinite}
-@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-26px,20px) scale(1.07)}}
+  radial-gradient(circle at 24% 26%,#8E7DFC 0 21%,transparent 46%),
+  radial-gradient(circle at 78% 30%,#0944F3 0 24%,transparent 49%),
+  radial-gradient(circle at 52% 52%,#06229E 0 23%,transparent 49%),
+  radial-gradient(circle at 16% 58%,#8D9FF7 0 22%,transparent 48%),
+  radial-gradient(circle at 48% 16%,#CBD3FB 0 17%,transparent 43%),
+  radial-gradient(circle at 86% 66%,#4E74F5 0 20%,transparent 46%);
+ animation:orbSpin 26s linear infinite}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-18px,14px) scale(1.05)}}
 @keyframes orbSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.stage{position:absolute;inset:0;z-index:2;perspective:1150px;perspective-origin:58% 40%}
+.stage{position:absolute;inset:0;z-index:2;transform:translateY(30px);perspective:1150px;perspective-origin:58% 40%}
 .gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:24px;
  padding:17% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
  background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
