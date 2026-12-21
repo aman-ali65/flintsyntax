@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlintSyntax — Hero Layers Prototype</title>
 <link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @property --wash{syntax:'<number>';inherits:false;initial-value:0}
 :root{--s:min(1,calc(100vw/1440px),calc(100vh/900px))}
@@ -9,14 +12,14 @@
 body{background:#030927;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:calc(28px*var(--s))}
 .card{background:#fff;border-radius:calc(35px*var(--s));height:calc(100vh - 56px*var(--s));min-height:calc(640px*var(--s));display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative}
 .left{padding:calc(90px*var(--s)) calc(20px*var(--s)) calc(60px*var(--s)) calc(64px*var(--s));display:flex;flex-direction:column;justify-content:center;z-index:5}
-.eyebrow{font-size:calc(12px*var(--s));letter-spacing:.18em;font-weight:700;color:#0944F3;background:#e8eefe;align-self:flex-start;padding:calc(8px*var(--s)) calc(14px*var(--s));border-radius:99px}
-h1{font-size:calc(64px*var(--s));line-height:1.04;letter-spacing:-.02em;color:#0a0f2e;margin:calc(26px*var(--s)) 0 calc(20px*var(--s))}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:calc(11px*var(--s));letter-spacing:.14em;font-weight:700;color:#0944F3;background:#e8eefe;align-self:flex-start;padding:calc(8px*var(--s)) calc(14px*var(--s));border-radius:99px}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(76px*var(--s));line-height:.99;letter-spacing:.012em;color:#0a0f2e;margin:calc(26px*var(--s)) 0 calc(20px*var(--s))}
 h1 span{color:#0944F3}
 .left p{color:#4a5170;font-size:calc(17px*var(--s));line-height:1.55;max-width:calc(440px*var(--s))}
 .btns{display:flex;gap:calc(14px*var(--s));margin-top:calc(32px*var(--s));flex-wrap:wrap}
-.btn{padding:calc(15px*var(--s)) calc(26px*var(--s));border-radius:calc(14px*var(--s));font-weight:700;font-size:calc(15px*var(--s))}
+.btn{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;padding:calc(15px*var(--s)) calc(26px*var(--s));border-radius:calc(14px*var(--s));font-weight:700;font-size:calc(12.5px*var(--s))}
 .btn.dark{background:#0a0f2e;color:#fff}.btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
-.note{margin-top:calc(36px*var(--s));font-size:calc(12px*var(--s));color:#8a90ad;letter-spacing:.06em}
+.note{font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-top:calc(36px*var(--s));font-size:calc(12px*var(--s));color:#8a90ad;letter-spacing:.06em}
 
 /* ===== RIGHT VISUAL — React Bits port =====
    Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
@@ -91,7 +94,7 @@ h1 span{color:#0944F3}
 .gcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(160deg,rgba(203,211,251,var(--wash,0)),rgba(141,159,247,calc(var(--wash,0)*.85)) 55%,rgba(78,116,245,calc(var(--wash,0)*.55)));
  transition:opacity 1.05s ease;opacity:1}
-.gcard h2{font-size:calc(43px*var(--s));line-height:1.22;font-weight:600;letter-spacing:-.01em;position:relative;z-index:2;
+.gcard h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(41px*var(--s));line-height:1.06;letter-spacing:.02em;position:relative;z-index:2;
  text-shadow:0 2px 18px rgba(3,9,39,.25)}
 .gcard .play{width:calc(62px*var(--s));height:calc(62px*var(--s));border-radius:50%;background:#fff;margin-top:calc(38px*var(--s));position:relative;z-index:2;
  display:grid;place-items:center;box-shadow:0 14px 30px rgba(3,9,39,.28)}
@@ -116,18 +119,18 @@ h1 span{color:#0944F3}
 .black{position:absolute;right:2.5%;bottom:10%;width:calc(252px*var(--s));z-index:60;background:#070b24;color:#fff;
  border-radius:calc(18px*var(--s));padding:calc(24px*var(--s)) calc(24px*var(--s)) calc(28px*var(--s));box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.black .num{font-size:calc(30px*var(--s));font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.black .num{font-family:'JetBrains Mono',monospace;font-size:calc(30px*var(--s));font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .black .chip{width:calc(34px*var(--s));height:calc(34px*var(--s));border-radius:calc(9px*var(--s));background:#0944F3;display:grid;place-items:center;font-size:calc(15px*var(--s))}
-.black h3{font-size:calc(21px*var(--s));margin:calc(26px*var(--s)) 0 calc(8px*var(--s))}
+.black h3{font-family:Inter,sans-serif;font-weight:700;font-size:calc(21px*var(--s));margin:calc(26px*var(--s)) 0 calc(8px*var(--s))}
 .black p{color:#aab2d6;font-size:calc(14.5px*var(--s));line-height:1.5}
 .black .swap{transition:opacity .45s ease,transform .45s ease}
 .black.swap-out .swap{opacity:0;transform:translateY(10px)}
-@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:42px}.visual{height:540px}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:14px;padding:13px 20px}.eyebrow{font-size:10px;padding:7px 12px}.note{font-size:10px}}
+@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:50px}.visual{height:540px}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:12px;padding:13px 20px}.eyebrow{font-size:10px;padding:7px 12px}.note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fluidWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/></filter></defs></svg><section class="card">
  <div class="left">
-  <div class="eyebrow">SOFTWARE · AI AGENTS · AUTOMATION</div>
+  <div class="eyebrow">// SOFTWARE · AI AGENTS · AUTOMATION</div>
   <h1>We Build Software That Inspires &amp; <span>Converts</span></h1>
   <p>Left side placeholder — asal hero copy yahan aayegi. Ye page sirf right visual layers ka prototype hai.</p>
   <div class="btns"><div class="btn dark">Explore Our Work →</div><div class="btn light">Our Services</div></div>
