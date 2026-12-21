@@ -505,7 +505,9 @@ body.nav-open .pill-line{height:1px}
    (130% of 56% visual = ~73% of grid, bottom-right fixed) but no longer
    clipped at the visual column edge, so its finished left tip/slope is
    fully visible inside the section instead of an abrupt sharp cut. */
-.rock{left:auto;right:0;bottom:0;width:73%}
+/* Aman: stone thora 30px right shift taake sahi lage (bottom fixed,
+   left tip still inside section, cut nahi) */
+.rock{left:auto;right:-30px;bottom:0;width:73%}
 .black{bottom:12%}
 .stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 13%))}
 @media(min-width:901px){
