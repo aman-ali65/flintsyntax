@@ -20,13 +20,19 @@ h1 span{color:#0944F3}
    Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
    Glare/tilt: TiltedCard spirit. Glass edge: GlassSurface spirit.
    Background: 4 positioned colour layers (Aman: 3-4 colours, positioned, not one). */
-.visual{position:relative;overflow:hidden;
- background:
-  radial-gradient(560px 420px at 88% -6%, rgba(142,125,252,.75), rgba(142,125,252,0) 62%),
-  radial-gradient(640px 520px at 104% 34%, rgba(9,68,243,.68), rgba(9,68,243,0) 64%),
-  radial-gradient(480px 400px at 62% 8%, rgba(141,159,247,.60), rgba(141,159,247,0) 60%),
-  radial-gradient(700px 520px at 96% 88%, rgba(6,34,158,.42), rgba(6,34,158,0) 66%),
-  linear-gradient(180deg,#f4f6ff 0%,#eef1fe 55%,#e6ebfd 100%)}
+.visual{position:relative;overflow:hidden;background:linear-gradient(180deg,#eef1fe,#e2e8fd)}
+/* Multicolour fluid scene behind cards — all palette colours, positioned layers, slow drift */
+.fluid-bg{position:absolute;inset:-12%;z-index:1;filter:blur(46px) saturate(1.25);opacity:.95;pointer-events:none}
+.fluid-bg i{position:absolute;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
+.fluid-bg i:nth-child(1){width:62%;height:58%;right:-8%;top:-14%;background:radial-gradient(circle at 40% 40%,#8E7DFC,rgba(142,125,252,0) 68%);animation:drift1 16s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(2){width:58%;height:64%;right:-16%;top:22%;background:radial-gradient(circle at 45% 45%,#0944F3,rgba(9,68,243,0) 68%);animation:drift2 19s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(3){width:52%;height:50%;left:16%;top:-18%;background:radial-gradient(circle at 50% 50%,#8D9FF7,rgba(141,159,247,0) 68%);animation:drift3 14s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(4){width:56%;height:56%;right:2%;bottom:-22%;background:radial-gradient(circle at 50% 50%,#06229E,rgba(6,34,158,0) 70%);animation:drift1 21s ease-in-out infinite alternate-reverse}
+.fluid-bg i:nth-child(5){width:44%;height:44%;left:-6%;bottom:6%;background:radial-gradient(circle at 50% 50%,#CBD3FB,rgba(203,211,251,0) 70%);animation:drift2 15s ease-in-out infinite alternate-reverse}
+.fluid-bg i:nth-child(6){width:40%;height:42%;left:38%;top:38%;background:radial-gradient(circle at 50% 50%,#4E74F5,rgba(78,116,245,0) 70%);animation:drift3 18s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1) rotate(0deg)}to{transform:translate(-9%,11%) scale(1.18) rotate(24deg)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-12%,-8%) scale(.92)}}
+@keyframes drift3{from{transform:translate(0,0) scale(.94)}to{transform:translate(11%,13%) scale(1.16)}}
 .stage{position:absolute;inset:0;z-index:2;perspective:1150px;perspective-origin:58% 40%}
 .gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:24px;
  padding:17% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
@@ -76,6 +82,8 @@ h1 span{color:#0944F3}
 .black .chip{width:34px;height:34px;border-radius:9px;background:#0944F3;display:grid;place-items:center;font-size:15px}
 .black h3{font-size:21px;margin:26px 0 8px}
 .black p{color:#aab2d6;font-size:14.5px;line-height:1.5}
+.black .swap{transition:opacity .45s ease,transform .45s ease}
+.black.swap-out .swap{opacity:0;transform:translateY(10px)}
 @media(max-width:900px){.card{grid-template-columns:1fr}h1{font-size:42px}.visual{min-height:560px}.left{padding:56px 28px 20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -88,6 +96,7 @@ h1 span{color:#0944F3}
   <div class="note">PROTOTYPE · hero-layers · hero-final untouched</div>
  </div>
  <div class="visual" aria-label="Layered glass cards">
+  <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="stage" id="stage">
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2><div class="play"></div></article>
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2><div class="play"></div></article>
@@ -95,7 +104,7 @@ h1 span{color:#0944F3}
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2><div class="play"></div></article>
   </div>
   <div class="rock"><img src="assets/rock-hq.png" alt="" onerror="this.remove()"></div>
-  <aside class="black"><div class="num">01<span class="chip">⬡</span></div><h3>Strategy</h3><p>Research. Audience Analysis &amp; Insights</p></aside>
+  <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip">⬡</span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
  </div>
 </section>
 <script>
@@ -152,12 +161,31 @@ let order=[0,1,2,3]; // order[position] = card index
 function paint(){order.forEach((ci,pos)=>{cards[ci].className='gcard pos'+pos})}
 paint();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Black div syncs with front card */
+const blackData=[
+ {num:'01',title:'Strategy',text:'Research. Audience Analysis & Insights'},
+ {num:'02',title:'AI Agents',text:'WhatsApp & voice agents that reply in seconds'},
+ {num:'03',title:'Custom Systems',text:'POS, school, inventory & dashboards built for you'},
+ {num:'04',title:'Automation',text:'n8n workflows that remove the manual work'}
+];
+const blackCard=document.getElementById('blackCard');
+function syncBlack(ci){
+  const d=blackData[ci];
+  blackCard.classList.add('swap-out');
+  setTimeout(()=>{
+    document.getElementById('blackNum').textContent=d.num;
+    document.getElementById('blackTitle').textContent=d.title;
+    document.getElementById('blackText').textContent=d.text;
+    blackCard.classList.remove('swap-out');
+  },460);
+}
 if(!reduced)setInterval(()=>{
   const front=cards[order[0]];
   front.className='gcard exit';               // front fades out
   order=[order[1],order[2],order[3],order[0]]; // behind cards step forward in Z
   order.slice(0,3).forEach((ci,pos)=>cards[ci].className='gcard pos'+pos);
+  syncBlack(order[0]);                         // black div changes with card
   setTimeout(()=>{front.classList.add('noanim');front.className='gcard pos3 noanim';
     requestAnimationFrame(()=>front.classList.remove('noanim'))},850);
-},4200);
+},6000);
 </script></body></html>
