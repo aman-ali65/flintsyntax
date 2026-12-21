@@ -491,9 +491,50 @@ body.nav-open .pill-line{height:1px}
 .swap-stats span{font-size:calc(11.5px*var(--s));color:#6b7280}
 @media(max-width:900px){.swap-grid{height:auto}.visual{height:540px}}
 .gcard h2{color:#fff}.black h3{color:#fff}
-/* 110vh card: lift rock/black into first screen, cards still tuck behind rock */
-.rock{bottom:6vh}.black{bottom:16%}
+/* [FIX 2026-12-21] Aman: (1) stone upar ja raha tha — 6vh lift hata diya,
+   stone ab section ke bottom-right corner par FIXED hai (bottom:0;right:0),
+   cards ka bottom stone ke peeche tucked rehta hai, black card stone ke
+   upar baitha hai aur pehli screen mein poora dikhta hai.
+   (2) Header 80%/100% zoom masla: content --s se scale hota tha lekin
+   header/frame fixed px thay, is liye chhoti laptop screen (1366x768)
+   par picture sirf 80% zoom par fit hoti thi. Ab header pill/notch/
+   logo/menu aur frame peek bhi usi fluid scale (--hs) par hain:
+   1366x768 -> .853, 1280x720 -> .80, 1440x900 aur bari screen -> 1
+   (approved design bilkul unchanged). <=900px mobile rules untouched. */
+.rock{left:auto;right:0;bottom:0}
+.black{bottom:12%}
 .stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 13%))}
+@media(min-width:901px){
+ :root{--hs:min(1,calc(100vw/1440px),calc(100vh/900px));--stage:calc(28px*var(--hs))}
+ body{padding:var(--stage) 0}
+ .hero{width:calc(100% - calc(56px*var(--hs)));border-radius:calc(35px*var(--hs))}
+ .hdr .notch{width:calc(612px*var(--hs));height:calc(48px*var(--hs))}
+ .hdr .pill{top:calc(10px*var(--hs));width:min(calc(514px*var(--hs)),calc(100vw - 32px));border-radius:calc(20px*var(--hs))}
+ body.nav-open .hdr .pill{width:min(calc(760px*var(--hs)),calc(100vw - calc(56px*var(--hs))))}
+ .pill-top{height:calc(56px*var(--hs));padding:0 calc(9px*var(--hs)) 0 calc(20px*var(--hs));gap:calc(16px*var(--hs))}
+ .hdr .pill .right{gap:calc(8px*var(--hs))}
+ .logo-flip{width:calc(142px*var(--hs));height:calc(32px*var(--hs));perspective:calc(600px*var(--hs))}
+ .logo-text{transform:translateZ(calc(17px*var(--hs)))}
+ .logo-text img{height:calc(27px*var(--hs))}
+ .logo-icon{transform:rotateX(-90deg) translateZ(calc(17px*var(--hs)))}
+ .logo-icon img{height:calc(38px*var(--hs))}
+ body.logo-scrolled .logo-flip{width:calc(48px*var(--hs))}
+ .hdr .pill .btn{height:calc(38px*var(--hs));padding:0 calc(18px*var(--hs));font-size:calc(12px*var(--hs));border-radius:calc(10px*var(--hs))}
+ .hdr .pill .burger{width:calc(38px*var(--hs));height:calc(38px*var(--hs));border-radius:calc(10px*var(--hs))}
+ .hdr .pill .burger span{width:calc(24px*var(--hs));transform:translateY(calc(-4px*var(--hs)))}
+ .hdr .pill .burger span::after{width:calc(24px*var(--hs));top:calc(8px*var(--hs))}
+ body.nav-open .hdr .pill .burger span{transform:translateY(0) rotate(45deg)}
+ body.nav-open .hdr .pill .burger span::after{transform:translateY(calc(-8px*var(--hs))) rotate(-90deg)}
+ .pill-line{margin:0 calc(8px*var(--hs))}
+ .pill-menu{gap:calc(24px*var(--hs));padding:calc(24px*var(--hs))}
+ .pill-links a{padding:calc(4px*var(--hs)) 0}
+ .pill-links .eye{font-size:calc(13px*var(--hs))}
+ .pill-links .big{font-size:calc(46px*var(--hs))}
+ .pill-visual{gap:calc(16px*var(--hs))}
+ .pill-visual img{border-radius:calc(12px*var(--hs))}
+ .pill-small{gap:calc(6px*var(--hs)) calc(18px*var(--hs))}
+ .pill-small a{font-size:calc(13.5px*var(--hs))}
+}
 @media(max-width:900px){.rock{bottom:0}.black{bottom:10%}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.swap-left{padding-top:104px}}
 @media(max-width:760px){.swap-left{padding:104px 24px 24px}.swap-stats{gap:14px}.swap-stats div{padding:0 14px 0 0;border:0}}
 
