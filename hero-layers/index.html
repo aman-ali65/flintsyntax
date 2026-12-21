@@ -37,6 +37,23 @@ h1 span{color:#0944F3}
 @keyframes drift1{from{transform:translate(0,0) scale(1) rotate(0deg)}to{transform:translate(-9%,11%) scale(1.18) rotate(24deg)}}
 @keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-12%,-8%) scale(.92)}}
 @keyframes drift3{from{transform:translate(0,0) scale(.94)}to{transform:translate(11%,13%) scale(1.16)}}
+/* Top-right colour circle (Aman): round div, 5 FlintSyntax colours fluid inside,
+   feathered into white, gentle drift — reads as a circle, not a wash/slab */
+.orb{position:absolute;z-index:3;width:300px;height:300px;right:-34px;top:-86px;border-radius:50%;
+ pointer-events:none;opacity:.82;
+ -webkit-mask-image:radial-gradient(circle,#000 38%,rgba(0,0,0,.5) 64%,transparent 90%);
+ mask-image:radial-gradient(circle,#000 38%,rgba(0,0,0,.5) 64%,transparent 90%);
+ animation:orbDrift 11s ease-in-out infinite alternate;overflow:hidden}
+.orb i{position:absolute;inset:-25%;border-radius:50%;filter:blur(18px) saturate(1.45);
+ background:
+  radial-gradient(circle at 28% 26%,#8E7DFC 0 26%,transparent 55%),
+  radial-gradient(circle at 74% 30%,#0944F3 0 30%,transparent 58%),
+  radial-gradient(circle at 66% 76%,#06229E 0 28%,transparent 56%),
+  radial-gradient(circle at 26% 74%,#8D9FF7 0 30%,transparent 58%),
+  radial-gradient(circle at 50% 50%,#CBD3FB 0 22%,transparent 52%);
+ animation:orbSpin 16s linear infinite}
+@keyframes orbDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-26px,20px) scale(1.07)}}
+@keyframes orbSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .stage{position:absolute;inset:0;z-index:2;perspective:1150px;perspective-origin:58% 40%}
 .gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:24px;
  padding:17% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
@@ -102,6 +119,7 @@ h1 span{color:#0944F3}
  </div>
  <div class="visual" aria-label="Layered glass cards">
   <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="orb" aria-hidden="true"><i></i></div>
   <div class="stage" id="stage">
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2><div class="play"></div></article>
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2><div class="play"></div></article>
@@ -136,6 +154,8 @@ h1 span{color:#0944F3}
   vec3 peri=vec3(.420,.560,.990);      /* periwinkle #8D9FF7 */
   vec3 outc=mix(deep,royal,smoothstep(0.,.55,t));
   outc=mix(outc,violet,smoothstep(.58,.86,t));
+  vec3 aqua=vec3(.10,.78,.92);         /* ONE extra colour (trial): aqua accent */
+  outc=mix(outc,aqua,smoothstep(.70,.88,t)*.38*(1.-smoothstep(.88,1.,t)));
   outc=mix(outc,peri,smoothstep(.86,1.,t));
   outc+=vec3(.55,.62,1.)*fold*.13; outc=mix(outc,vec3(.01,.05,.38),smoothstep(.75,0.,t)*.35); gl_FragColor=vec4(outc,1.);
  }`;
