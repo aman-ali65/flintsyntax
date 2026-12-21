@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlintSyntax — Hero Layers Prototype</title>
+<link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
 <style>
 @property --wash{syntax:'<number>';inherits:false;initial-value:0}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -20,9 +21,12 @@ h1 span{color:#0944F3}
    Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
    Glare/tilt: TiltedCard spirit. Glass edge: GlassSurface spirit.
    Background: 4 positioned colour layers (Aman: 3-4 colours, positioned, not one). */
-.visual{position:relative;overflow:hidden;background:linear-gradient(180deg,#eef1fe,#e2e8fd)}
-/* Multicolour fluid scene behind cards — all palette colours, positioned layers, slow drift */
-.fluid-bg{position:absolute;inset:-12%;z-index:1;filter:blur(46px) saturate(1.25);opacity:.95;pointer-events:none}
+.visual{position:relative;overflow:hidden;background:#fff}
+/* Multicolour fluid glow behind cards only — feathered into the white card on
+   every edge (mask), so there is no bluish section slab / split-background feel */
+.fluid-bg{position:absolute;inset:-12%;z-index:1;filter:blur(46px) saturate(1.25);opacity:.9;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 56% at 74% 44%,#000 28%,rgba(0,0,0,.5) 52%,transparent 74%);
+ mask-image:radial-gradient(ellipse 60% 56% at 74% 44%,#000 28%,rgba(0,0,0,.5) 52%,transparent 74%)}
 .fluid-bg i{position:absolute;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
 .fluid-bg i:nth-child(1){width:62%;height:58%;right:-8%;top:-14%;background:radial-gradient(circle at 40% 40%,#8E7DFC,rgba(142,125,252,0) 68%);animation:drift1 16s ease-in-out infinite alternate}
 .fluid-bg i:nth-child(2){width:58%;height:64%;right:-16%;top:22%;background:radial-gradient(circle at 45% 45%,#0944F3,rgba(9,68,243,0) 68%);animation:drift2 19s ease-in-out infinite alternate}
@@ -73,8 +77,9 @@ h1 span{color:#0944F3}
 .gcard h2,.gcard .play{transition:opacity .7s ease}
 .exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(90px) translateX(-7%) translateY(14px);opacity:0;z-index:50}
 .noanim{transition:none!important}
-.rock{position:absolute;left:-26%;right:-6%;bottom:-3%;height:34%;z-index:45;pointer-events:none}
-.rock img{width:100%;height:100%;object-fit:cover;object-position:bottom;display:block}
+/* Whole rock, never cropped: full width of the visual, natural aspect ratio */
+.rock{position:absolute;left:0;right:0;bottom:0;z-index:45;pointer-events:none;line-height:0}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom;display:block}
 .black{position:absolute;right:2.5%;bottom:10%;width:252px;z-index:60;background:#070b24;color:#fff;
  border-radius:18px;padding:24px 24px 28px;box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -103,7 +108,7 @@ h1 span{color:#0944F3}
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2><div class="play"></div></article>
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2><div class="play"></div></article>
   </div>
-  <div class="rock"><img src="assets/rock-hq.png" alt="" onerror="this.remove()"></div>
+  <div class="rock"><img src="assets/rock.webp" width="1280" height="333" fetchpriority="high" decoding="async" alt=""></div>
   <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip">⬡</span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
  </div>
 </section>
