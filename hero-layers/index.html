@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlintSyntax — Hero Layers Prototype</title>
 <style>
+@property --wash{syntax:'<number>';inherits:false;initial-value:0}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#030927;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:28px}
 .card{background:#fff;border-radius:35px;height:calc(100vh - 56px);min-height:640px;display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative}
@@ -26,14 +27,14 @@ h1 span{color:#0944F3}
   radial-gradient(480px 400px at 62% 8%, rgba(141,159,247,.60), rgba(141,159,247,0) 60%),
   radial-gradient(700px 520px at 96% 88%, rgba(6,34,158,.42), rgba(6,34,158,0) 66%),
   linear-gradient(180deg,#f4f6ff 0%,#eef1fe 55%,#e6ebfd 100%)}
-.stage{position:absolute;inset:0;z-index:2;perspective:1500px;perspective-origin:62% 42%}
-.gcard{position:absolute;top:3%;left:2%;width:64%;height:94%;border-radius:26px;
- padding:16% 9% 10% 12%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+.stage{position:absolute;inset:0;z-index:2;perspective:1150px;perspective-origin:58% 40%}
+.gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:24px;
+ padding:17% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
  background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
  border:1px solid rgba(255,255,255,.55);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
    inset -18px 0 34px rgba(255,255,255,.10),22px 38px 70px rgba(6,34,158,.30);
- transition:transform 1.05s cubic-bezier(.22,.9,.26,1),opacity .8s ease;
+ transition:transform 1.05s cubic-bezier(.22,.9,.26,1),opacity .8s ease,filter 1.05s ease,--wash 1.05s ease;
  will-change:transform,opacity}
 .gcard canvas.irid{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.88;pointer-events:none}
 /* TiltedCard-style glare sweep */
@@ -45,26 +46,30 @@ h1 span{color:#0944F3}
 .gcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 34%),
             linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 26%)}
+.gcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(160deg,rgba(203,211,251,var(--wash,0)),rgba(141,159,247,calc(var(--wash,0)*.85)) 55%,rgba(78,116,245,calc(var(--wash,0)*.55)));
+ transition:opacity 1.05s ease;opacity:1}
 .gcard h2{font-size:43px;line-height:1.22;font-weight:600;letter-spacing:-.01em;position:relative;z-index:2;
  text-shadow:0 2px 18px rgba(3,9,39,.25)}
 .gcard .play{width:62px;height:62px;border-radius:50%;background:#fff;margin-top:38px;position:relative;z-index:2;
  display:grid;place-items:center;box-shadow:0 14px 30px rgba(3,9,39,.28)}
 .gcard .play::before{content:"";border-left:18px solid #0944F3;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 /* skewed / tilted stack like NovaWave panels */
-.pos0{transform:rotateY(-17deg) rotateZ(-.7deg) skewY(-.5deg) translateZ(0);opacity:1;z-index:40}
-.pos1{transform:rotateY(-19deg) rotateZ(-.6deg) skewY(-.7deg) translateZ(-140px) translateX(12.5%);opacity:.94;z-index:30;
- background:linear-gradient(155deg,#4E74F5,#1a56f5 55%,#0944F3)}
-.pos2{transform:rotateY(-22deg) rotateZ(-.5deg) skewY(-.9deg) translateZ(-280px) translateX(25%);opacity:.82;z-index:20;
- background:linear-gradient(155deg,#8D9FF7,#4E74F5 55%,#1a56f5)}
-.pos3{transform:rotateY(-25deg) rotateZ(-.4deg) skewY(-1.1deg) translateZ(-420px) translateX(37.5%);opacity:.66;z-index:10;
- background:linear-gradient(155deg,#CBD3FB,#8D9FF7 55%,#4E74F5)}
+.pos0{--wash:0;filter:brightness(.88) saturate(1.22) contrast(1.06);
+ transform:rotateY(-21deg) rotateZ(-.4deg) skewY(-.3deg) translateZ(0);opacity:1;z-index:40}
+.pos1{--wash:.30;filter:brightness(1.06) saturate(.92);
+ transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(-150px) translateX(16%);opacity:.97;z-index:30}
+.pos2{--wash:.48;filter:brightness(1.16) saturate(.78);
+ transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(-300px) translateX(32%);opacity:.92;z-index:20}
+.pos3{--wash:.64;filter:brightness(1.28) saturate(.62);
+ transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(-450px) translateX(48%);opacity:.86;z-index:10}
 .pos1 h2,.pos1 .play{opacity:.14}.pos2 h2,.pos2 .play,.pos3 h2,.pos3 .play{opacity:0}
 .gcard h2,.gcard .play{transition:opacity .7s ease}
 .exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(90px) translateX(-7%) translateY(14px);opacity:0;z-index:50}
 .noanim{transition:none!important}
-.rock{position:absolute;left:-12%;right:-4%;bottom:-2%;height:25%;z-index:45;pointer-events:none}
+.rock{position:absolute;left:-26%;right:-6%;bottom:-3%;height:34%;z-index:45;pointer-events:none}
 .rock img{width:100%;height:100%;object-fit:cover;object-position:bottom;display:block}
-.black{position:absolute;right:2.5%;bottom:7.5%;width:268px;z-index:60;background:#070b24;color:#fff;
+.black{position:absolute;right:2.5%;bottom:10%;width:252px;z-index:60;background:#070b24;color:#fff;
  border-radius:18px;padding:24px 24px 28px;box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .black .num{font-size:30px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
@@ -102,13 +107,15 @@ h1 span{color:#0944F3}
  void main(){
   vec2 aspect=uRes/min(uRes.x,uRes.y);
   vec2 uv=(vUv*2.-1.)*aspect;
-  float c=cos(.6),s=sin(.6); uv=mat2(c,-s,s,c)*uv/1.15;
-  float d=-uTime*.32; float a=0.;
-  for(int i=0;i<10;i++){float fi=float(i);a+=cos(fi-d-a*uv.x*.62);d+=sin(uv.y*fi+a);}
-  d+=uTime*.32;
+  float ang=.55+uSeed*.37; float c=cos(ang),s=sin(ang); uv=mat2(c,-s,s,c)*uv/1.58; uv+=vec2(uSeed*.83,uSeed*-1.17);
+  float d=-uTime*(.26+uSeed*.035); float a=uSeed*2.2;
+  for(int i=0;i<10;i++){float fi=float(i);a+=cos(fi-d-a*uv.x*.48);d+=sin(uv.y*fi+a);}
+  d+=uTime*(.26+uSeed*.035);
   vec3 col=vec3(cos(uv*vec2(d,a))*.6+.4,cos(a+d)*.5+.5);
   col=cos(col*cos(vec3(d,a,2.5))*.5+.5);
-  float t=clamp(col.r*.58+col.g*.26+col.b*.28-.22,0.,1.);
+  float t=clamp(col.r*.62+col.g*.30+col.b*.30-.30,0.,1.);
+  t=pow(t,1.25);
+  float fold=pow(.5+.5*sin((uv.x*1.4+uv.y*.8+d*.9+uSeed*3.1)*3.14159),6.);
   vec3 deep=vec3(.024,.133,.620);      /* cobalt  #06229E */
   vec3 royal=vec3(.035,.267,.953);     /* royal   #0944F3 */
   vec3 violet=vec3(.360,.340,.960);    /* violet  #8E7DFC */
@@ -116,7 +123,7 @@ h1 span{color:#0944F3}
   vec3 outc=mix(deep,royal,smoothstep(0.,.55,t));
   outc=mix(outc,violet,smoothstep(.58,.86,t));
   outc=mix(outc,peri,smoothstep(.86,1.,t));
-  gl_FragColor=vec4(outc,1.);
+  outc+=vec3(.55,.62,1.)*fold*.13; outc=mix(outc,vec3(.01,.05,.38),smoothstep(.75,0.,t)*.35); gl_FragColor=vec4(outc,1.);
  }`;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.querySelectorAll('canvas.irid').forEach((cv,idx)=>{
@@ -128,8 +135,8 @@ h1 span{color:#0944F3}
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const uRes=gl.getUniformLocation(pr,'uRes'),uTime=gl.getUniformLocation(pr,'uTime');
-  function size(){const r=cv.getBoundingClientRect();cv.width=Math.max(2,r.width*.6|0);cv.height=Math.max(2,r.height*.6|0);gl.viewport(0,0,cv.width,cv.height);}
+  const uRes=gl.getUniformLocation(pr,'uRes'),uTime=gl.getUniformLocation(pr,'uTime'),uSeed=gl.getUniformLocation(pr,'uSeed'); gl.uniform1f(uSeed,idx+1);
+  function size(){const r=cv.getBoundingClientRect();cv.width=Math.max(2,r.width|0);cv.height=Math.max(2,r.height|0);gl.viewport(0,0,cv.width,cv.height);}
   size();addEventListener('resize',size);
   const t0=performance.now()+idx*7000;
   (function frame(now){
