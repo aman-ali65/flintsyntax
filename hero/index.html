@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlintSyntax — Software, AI Agents & Automation</title>
+<link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="assets/flintsyntax-symbol-colour.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    FOUNDATION ONLY — one local HTML file, as Aman asked 2026-12-20:
@@ -355,6 +356,147 @@ body.nav-open .pill-line{height:1px}
    7px clearance/side at bottom), no yellow block beside pill. */
 .hdr .notch{width:612px;height:48px;top:-1px}
 @media(max-width:900px){.hdr .notch{display:none}}
+
+@property --wash{syntax:'<number>';inherits:false;initial-value:0}
+:root{--s:min(1,calc(100vw/1440px),calc(100vh/900px))}
+*{margin:0;padding:0;box-sizing:border-box}
+
+.swap-grid{height:100%;position:relative;z-index:1;display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative;background:#fff}
+.swap-left{padding:calc(90px*var(--s)) calc(20px*var(--s)) calc(60px*var(--s)) calc(64px*var(--s));display:flex;flex-direction:column;justify-content:center;z-index:5}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:calc(13px*var(--s));letter-spacing:.18em;font-weight:700;color:#062a9e;background:linear-gradient(90deg,#dfe7ff,#eef1ff);border:1px solid #c3d0fb;box-shadow:0 6px 18px rgba(9,68,243,.12);align-self:flex-start;padding:calc(11px*var(--s)) calc(18px*var(--s));border-radius:99px}
+.swap-left h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(76px*var(--s));line-height:.99;letter-spacing:.012em;color:#0a0f2e;margin:calc(26px*var(--s)) 0 calc(20px*var(--s))}
+.swap-left h1 span{color:#0944F3}
+.swap-left p{color:#39415f;font-size:calc(19.5px*var(--s));font-weight:500;line-height:1.65;letter-spacing:-.01em;max-width:calc(470px*var(--s))}
+.swap-btns{display:flex;gap:calc(14px*var(--s));margin-top:calc(32px*var(--s));flex-wrap:wrap}
+.swap-btn{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.09em;padding:calc(18px*var(--s)) calc(30px*var(--s));border-radius:calc(16px*var(--s));font-weight:700;font-size:calc(14px*var(--s));box-shadow:0 12px 26px rgba(10,15,46,.16)}
+.swap-btn.dark{background:#0a0f2e;color:#fff}.swap-btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
+.swap-note{font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-top:calc(36px*var(--s));font-size:calc(12px*var(--s));color:#8a90ad;letter-spacing:.06em}
+
+/* ===== RIGHT VISUAL — React Bits port =====
+   Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
+   Glare/tilt: TiltedCard spirit. Glass edge: GlassSurface spirit.
+   Background: 4 positioned colour layers (Aman: 3-4 colours, positioned, not one). */
+.visual{position:relative;overflow:hidden;background:#fff}
+/* Multicolour fluid glow behind cards only — feathered into the white card on
+   every edge (mask), so there is no bluish section slab / split-background feel */
+.fluid-bg{position:absolute;inset:-12%;z-index:1;filter:blur(46px) saturate(1.25);opacity:.45;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 56% at 74% 44%,#000 28%,rgba(0,0,0,.5) 52%,transparent 74%);
+ mask-image:radial-gradient(ellipse 60% 56% at 74% 44%,#000 28%,rgba(0,0,0,.5) 52%,transparent 74%)}
+.fluid-bg i{position:absolute;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
+.fluid-bg i:nth-child(1){width:62%;height:58%;right:-8%;top:-14%;background:radial-gradient(circle at 40% 40%,#b5adfd,rgba(181,173,253,0) 68%);animation:drift1 16s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(2){width:58%;height:64%;right:-16%;top:22%;background:radial-gradient(circle at 45% 45%,#0029bd,rgba(0,41,189,0) 68%);animation:drift2 19s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(3){width:52%;height:50%;left:16%;top:-18%;background:radial-gradient(circle at 50% 50%,#b9c1fe,rgba(185,193,254,0) 68%);animation:drift3 14s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(4){width:56%;height:56%;right:2%;bottom:-22%;background:radial-gradient(circle at 50% 50%,#001895,rgba(0,24,149,0) 70%);animation:drift1 21s ease-in-out infinite alternate-reverse}
+.fluid-bg i:nth-child(5){width:44%;height:44%;left:-6%;bottom:6%;background:radial-gradient(circle at 50% 50%,#CBD3FB,rgba(203,211,251,0) 70%);animation:drift2 15s ease-in-out infinite alternate-reverse}
+.fluid-bg i:nth-child(6){width:40%;height:42%;left:38%;top:38%;background:radial-gradient(circle at 50% 50%,#8291d4,rgba(130,145,212,0) 70%);animation:drift3 18s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1) rotate(0deg)}to{transform:translate(-9%,11%) scale(1.18) rotate(24deg)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-12%,-8%) scale(.92)}}
+@keyframes drift3{from{transform:translate(0,0) scale(.94)}to{transform:translate(11%,13%) scale(1.16)}}
+/* Stamp-like colour patch (Aman 2026-12-21): NOT a circle — irregular blob,
+   4 sharp colours, borders so blurry the edge cannot be found. Jugad placement:
+   top-right corner spilling down the right side, UNDER all cards. */
+.stamp{position:absolute;z-index:1;width:calc(820px*var(--s));height:calc(760px*var(--s));right:calc(-230px*var(--s));top:calc(-255px*var(--s));
+ pointer-events:none;opacity:.98;overflow:hidden;
+ border-radius:58% 42% 55% 45%/44% 58% 42% 56%;
+ background:
+  radial-gradient(ellipse 34% 26% at 30% 30%,#b9c1fe 0 42%,rgba(185,193,254,0) 72%),
+  radial-gradient(ellipse 38% 30% at 58% 22%,#b5adfd 0 40%,rgba(181,173,253,0) 72%),
+  radial-gradient(ellipse 36% 34% at 82% 38%,#0029bd 0 42%,rgba(0,41,189,0) 74%),
+  radial-gradient(ellipse 40% 32% at 46% 52%,#8291d4 0 40%,rgba(130,145,212,0) 72%),
+  radial-gradient(ellipse 38% 36% at 74% 68%,#001895 0 42%,rgba(0,24,149,0) 74%),
+  radial-gradient(ellipse 30% 26% at 24% 72%,#b5adfd 0 40%,rgba(181,173,253,0) 70%),
+  linear-gradient(115deg,#b9c1fe 0%,#b5adfd 28%,#8291d4 52%,#0029bd 76%,#001895 100%);
+ filter:blur(calc(14px*var(--s))) saturate(1.55) url(#fluidWarp);
+ -webkit-mask-image:radial-gradient(ellipse 78% 72% at 68% 42%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
+ mask-image:radial-gradient(ellipse 78% 72% at 68% 42%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
+ animation:stampDrift 14s ease-in-out infinite alternate}
+.stamp::before{content:"";position:absolute;inset:-25%;
+ background:conic-gradient(from 210deg at 62% 42%,#b9c1fe,#b5adfd 18%,#0029bd 38%,#8291d4 55%,#001895 72%,#b5adfd 88%,#b9c1fe);
+ filter:blur(34px) saturate(1.45);opacity:.75;
+ animation:stampSwirl 26s linear infinite}
+.stamp::after{content:"";position:absolute;inset:-15%;
+ background:
+  radial-gradient(ellipse 26% 18% at 38% 34%,rgba(185,193,254,.95) 0 45%,rgba(185,193,254,0) 72%),
+  radial-gradient(ellipse 24% 20% at 72% 30%,rgba(0,41,189,.9) 0 45%,rgba(0,41,189,0) 72%),
+  radial-gradient(ellipse 28% 22% at 56% 62%,rgba(181,173,253,.9) 0 42%,rgba(181,173,253,0) 72%);
+ filter:blur(16px);
+ animation:stampDrift 11s ease-in-out infinite alternate-reverse}
+@keyframes stampSwirl{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.08)}}
+@keyframes stampDrift{from{transform:rotate(16deg) translate(0,0) scale(1)}to{transform:rotate(21deg) translate(-22px,18px) scale(1.06)}}
+/* Stage shifted down 20% of card height (84.8% x .2 = ~17% of visual) so
+   cards tuck behind the rock (z45) instead of floating above it */
+.stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 17%));perspective:calc(1150px*var(--s));perspective-origin:58% 40%}
+/* Card height +15% (84.8% -> 97.5%), extended upward only: top moved up
+   by the same 12.7% so the bottom stays tucked behind the rock */
+.gcard{position:absolute;top:-5.7%;left:-1%;width:62%;height:97.5%;border-radius:calc(24px*var(--s));
+ padding:13% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+ background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
+   inset -18px 0 34px rgba(255,255,255,.10),22px 38px 70px rgba(6,34,158,.30);
+ transition:transform 1.05s cubic-bezier(.22,.9,.26,1),opacity .8s ease,filter 1.05s ease,--wash 1.05s ease;
+ will-change:transform,opacity}
+.gcard canvas.irid{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.88;pointer-events:none}
+/* TiltedCard-style glare sweep */
+.gcard .glare{position:absolute;inset:-40%;z-index:1;pointer-events:none;
+ background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);
+ transform:translateX(-55%);animation:glareSweep 7s ease-in-out infinite}
+@keyframes glareSweep{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+/* soft top light, glass feel */
+.gcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 34%),
+            linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 26%)}
+.gcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(160deg,rgba(203,211,251,var(--wash,0)),rgba(141,159,247,calc(var(--wash,0)*.85)) 55%,rgba(78,116,245,calc(var(--wash,0)*.55)));
+ transition:opacity 1.05s ease;opacity:1}
+.gcard h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(56px*var(--s));line-height:1.04;letter-spacing:.02em;position:relative;z-index:2;
+ text-shadow:0 2px 18px rgba(3,9,39,.25)}
+/* skewed / tilted stack like NovaWave panels */
+.pos0{--wash:0;filter:brightness(.88) saturate(1.22) contrast(1.06);
+ transform:rotateY(-21deg) rotateZ(-.4deg) skewY(-.3deg) translateZ(0);opacity:1;z-index:40}
+.pos1{--wash:.30;filter:brightness(1.06) saturate(.92);
+ transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(calc(-150px*var(--s))) translateX(16%);opacity:.97;z-index:30}
+.pos2{--wash:.48;filter:brightness(1.16) saturate(.78);
+ transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(calc(-300px*var(--s))) translateX(32%);opacity:.92;z-index:20}
+.pos3{--wash:.64;filter:brightness(1.28) saturate(.62);
+ transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(calc(-450px*var(--s))) translateX(48%);opacity:.86;z-index:10}
+.pos1 h2{opacity:.14}.pos2 h2,.pos3 h2{opacity:0}
+.gcard h2{transition:opacity .7s ease}
+.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(calc(90px*var(--s))) translateX(-7%) translateY(calc(14px*var(--s)));opacity:0;z-index:50}
+.noanim{transition:none!important}
+/* Original big rock (Aman: pehle wali bari rock hi achhi thi), left corner
+   finished to a point in the asset; right side runs off the visual edge */
+.rock{position:absolute;left:-4%;width:130%;bottom:0;z-index:45;pointer-events:none;line-height:0;transform:scaleY(1.38);transform-origin:bottom;filter:brightness(1.22) contrast(1.06) saturate(1.12) drop-shadow(0 -6px 18px rgba(3,9,39,.35))}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom;display:block}
+.black{position:absolute;right:2.5%;bottom:10%;width:calc(252px*var(--s));z-index:60;background:#070b24;color:#fff;
+ border-radius:calc(18px*var(--s));padding:calc(24px*var(--s)) calc(24px*var(--s)) calc(28px*var(--s));box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.black .num{font-family:'JetBrains Mono',monospace;font-size:calc(30px*var(--s));font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.black .chip{width:calc(54px*var(--s));height:calc(54px*var(--s));border-radius:calc(15px*var(--s));background:linear-gradient(145deg,#1a56f5,#062a9e);display:grid;place-items:center;box-shadow:0 10px 24px rgba(9,68,243,.45)}.black .chip svg{width:calc(30px*var(--s));height:calc(30px*var(--s))}
+.black h3{font-family:Inter,sans-serif;font-weight:700;font-size:calc(21px*var(--s));margin:calc(26px*var(--s)) 0 calc(8px*var(--s))}
+.black p{color:#aab2d6;font-size:calc(14.5px*var(--s));line-height:1.5}
+.black .swap{transition:opacity .45s ease,transform .45s ease}
+.black.swap-out .swap{opacity:0;transform:translateY(10px)}
+@media(max-width:900px){:root{--s:.62}.swap-grid{grid-template-columns:1fr;height:auto;min-height:0}.swap-left h1{font-size:50px}.visual{height:540px}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.swap-left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.swap-left p{font-size:15px}.swap-btn{font-size:12px;padding:13px 20px}.eyebrow{font-size:9.5px;padding:8px 12px;letter-spacing:.12em;white-space:nowrap}.swap-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* [SWAP 2026-12-21] hero-layers composition inside approved hero-final
+   framing: header pill/notch/menu/flip above untouched; hero card keeps
+   110vh + midnight peek; content grid fills the card. */
+.hero{padding:0;display:block}
+.swap-stats{display:flex;margin-top:calc(38px*var(--s));flex-wrap:wrap}
+.swap-stats div{padding:0 calc(22px*var(--s));border-left:1px solid #d5dcef}
+.swap-stats div:first-child{padding-left:0;border:0}
+.swap-stats b{display:block;font-size:calc(19px*var(--s));color:#0a0f2e;font-weight:700;line-height:1.2}
+.swap-stats span{font-size:calc(11.5px*var(--s));color:#6b7280}
+@media(max-width:900px){.swap-grid{height:auto}.visual{height:540px}}
+.gcard h2{color:#fff}.black h3{color:#fff}
+/* 110vh card: lift rock/black into first screen, cards still tuck behind rock */
+.rock{bottom:6vh}.black{bottom:16%}
+.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 13%))}
+@media(max-width:900px){.rock{bottom:0}.black{bottom:10%}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.swap-left{padding-top:104px}}
+@media(max-width:760px){.swap-left{padding:104px 24px 24px}.swap-stats{gap:14px}.swap-stats div{padding:0 14px 0 0;border:0}}
+
 </style>
 </head>
 <body>
@@ -394,21 +536,31 @@ body.nav-open .pill-line{height:1px}
       </div></div></div>
     </div>
   </header>
-  <div class="hero-in">
-    <span class="tag">Software · AI Agents · Automation</span>
-    <h1>We Build Software That Inspires &amp; <span class="accent">Converts</span></h1>
-    <p class="sm">FlintSyntax builds the systems your business actually runs on — custom software, AI agents that answer on WhatsApp, and automation that quietly removes the manual work.</p>
-    <div class="btns">
-      <a class="btn" href="#">Explore Our Work <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a class="btn light" href="#">Our Services <span class="play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-    </div>
-    <div class="stats">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fluidWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/></filter></defs></svg><div class="swap-grid">
+ <div class="swap-left">
+  <div class="eyebrow">// SOFTWARE · AI AGENTS · AUTOMATION</div>
+  <h1>We Build Software That Inspires &amp; <span>Converts</span></h1>
+  <p>Custom software, WhatsApp AI agents and automation for businesses that want to move faster.</p>
+  <div class="swap-btns"><a class="swap-btn dark" href="#">Explore Our Work →</a><a class="swap-btn light" href="#">Our Services</a></div>
+  <div class="swap-stats">
       <div><b>Python + React</b><span>Backends, APIs, full-stack</span></div>
       <div><b>24/7 Agents</b><span>WhatsApp, voice &amp; RAG</span></div>
       <div><b>End to End</b><span>Build, deploy, maintain</span></div>
     </div>
+ </div>
+ <div class="visual" aria-label="Layered glass cards">
+  <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="stamp" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2></article>
   </div>
-  <img class="hero-art" src="assets/hero-home.png" alt="Abstract blue glass panels">
+  <div class="rock"><img src="assets/rock.webp" width="1600" height="462" fetchpriority="high" decoding="async" alt=""></div>
+  <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip" id="blackIcon"></span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
+ </div>
+</div>
 </section>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -427,6 +579,92 @@ document.addEventListener('DOMContentLoaded',()=>{
   onScroll();
   document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 });
+</script>
+<script>
+
+/* Iridescence (React Bits) core loop ported to vanilla WebGL, palette-mapped to FlintSyntax blues */
+(function(){
+ const VERT='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+ const FRAG=`precision highp float;varying vec2 vUv;uniform vec2 uRes;uniform float uTime;uniform float uSeed;
+ void main(){
+  vec2 aspect=uRes/min(uRes.x,uRes.y);
+  vec2 uv=(vUv*2.-1.)*aspect;
+  float ang=.55+uSeed*.37; float c=cos(ang),s=sin(ang); uv=mat2(c,-s,s,c)*uv/1.58; uv+=vec2(uSeed*.83,uSeed*-1.17);
+  float d=-uTime*(.26+uSeed*.035); float a=uSeed*2.2;
+  for(int i=0;i<10;i++){float fi=float(i);a+=cos(fi-d-a*uv.x*.48);d+=sin(uv.y*fi+a);}
+  d+=uTime*(.26+uSeed*.035);
+  vec3 col=vec3(cos(uv*vec2(d,a))*.6+.4,cos(a+d)*.5+.5);
+  col=cos(col*cos(vec3(d,a,2.5))*.5+.5);
+  float t=clamp(col.r*.62+col.g*.30+col.b*.30-.30,0.,1.);
+  t=pow(t,1.25);
+  float fold=pow(.5+.5*sin((uv.x*1.4+uv.y*.8+d*.9+uSeed*3.1)*3.14159),6.);
+  vec3 deep=vec3(.024,.133,.620);      /* cobalt  #06229E */
+  vec3 royal=vec3(.035,.267,.953);     /* royal   #0944F3 */
+  vec3 violet=vec3(.360,.340,.960);    /* violet  #8E7DFC */
+  vec3 peri=vec3(.420,.560,.990);      /* periwinkle #8D9FF7 */
+  vec3 outc=mix(deep,royal,smoothstep(0.,.55,t));
+  outc=mix(outc,violet,smoothstep(.58,.86,t));
+  vec3 aqua=vec3(.10,.78,.92);         /* ONE extra colour (trial): aqua accent */
+  outc=mix(outc,aqua,smoothstep(.70,.88,t)*.38*(1.-smoothstep(.88,1.,t)));
+  outc=mix(outc,peri,smoothstep(.86,1.,t));
+  outc+=vec3(.55,.62,1.)*fold*.13; outc=mix(outc,vec3(.01,.05,.38),smoothstep(.75,0.,t)*.35); gl_FragColor=vec4(outc,1.);
+ }`;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('canvas.irid').forEach((cv,idx)=>{
+  const gl=cv.getContext('webgl',{antialias:false,alpha:true}); if(!gl)return;
+  function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o;}
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uRes=gl.getUniformLocation(pr,'uRes'),uTime=gl.getUniformLocation(pr,'uTime'),uSeed=gl.getUniformLocation(pr,'uSeed'); gl.uniform1f(uSeed,idx+1);
+  function size(){const r=cv.getBoundingClientRect();cv.width=Math.max(2,r.width|0);cv.height=Math.max(2,r.height|0);gl.viewport(0,0,cv.width,cv.height);}
+  size();addEventListener('resize',size);
+  const t0=performance.now()+idx*7000;
+  (function frame(now){
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform1f(uTime,reduced?4:((now||t0)-t0)/1000+idx*13.7);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(!reduced)requestAnimationFrame(frame);
+  })(t0);
+ });
+})();
+const cards=[...document.querySelectorAll('.gcard')];
+let order=[0,1,2,3]; // order[position] = card index
+function paint(){order.forEach((ci,pos)=>{cards[ci].className='gcard pos'+pos})}
+paint();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Black div syncs with front card */
+const blackData=[
+ {num:'01',title:'Strategy',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4.5'/><circle cx='12' cy='12' r='1' fill='#fff'/></svg>",text:'Research. Audience Analysis & Insights'},
+ {num:'02',title:'AI Agents',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/><circle cx='9' cy='12' r='1' fill='#fff'/><circle cx='13' cy='12' r='1' fill='#fff'/><circle cx='17' cy='12' r='1' fill='#fff'/></svg>",text:'WhatsApp & voice agents that reply in seconds'},
+ {num:'03',title:'Custom Systems',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linejoin='round'><path d='M12 3 21 8l-9 5-9-5 9-5z'/><path d='M3 13l9 5 9-5'/></svg>",text:'POS, school, inventory & dashboards built for you'},
+ {num:'04',title:'Automation',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='5' cy='6' r='2.5'/><circle cx='19' cy='6' r='2.5'/><circle cx='12' cy='18' r='2.5'/><path d='M7.5 6h9M6.5 8l4 7.5M17.5 8l-4 7.5'/></svg>",text:'n8n workflows that remove the manual work'}
+];
+const blackCard=document.getElementById('blackCard');
+document.getElementById('blackIcon').innerHTML=blackData[0].icon;
+function syncBlack(ci){
+  const d=blackData[ci];
+  blackCard.classList.add('swap-out');
+  setTimeout(()=>{
+    document.getElementById('blackNum').textContent=d.num;
+    document.getElementById('blackTitle').textContent=d.title;
+    document.getElementById('blackText').textContent=d.text;
+    document.getElementById('blackIcon').innerHTML=d.icon;
+    blackCard.classList.remove('swap-out');
+  },460);
+}
+if(!reduced)setInterval(()=>{
+  const front=cards[order[0]];
+  front.className='gcard exit';               // front fades out
+  order=[order[1],order[2],order[3],order[0]]; // behind cards step forward in Z
+  order.slice(0,3).forEach((ci,pos)=>cards[ci].className='gcard pos'+pos);
+  syncBlack(order[0]);                         // black div changes with card
+  setTimeout(()=>{front.classList.add('noanim');front.className='gcard pos3 noanim';
+    requestAnimationFrame(()=>front.classList.remove('noanim'))},850);
+},6000);
 </script>
 </body>
 </html>
