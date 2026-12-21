@@ -75,7 +75,9 @@ h1 span{color:#0944F3}
 /* Stage shifted down 20% of card height (84.8% x .2 = ~17% of visual) so
    cards tuck behind the rock (z45) instead of floating above it */
 .stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 17%));perspective:calc(1150px*var(--s));perspective-origin:58% 40%}
-.gcard{position:absolute;top:7%;left:-1%;width:62%;height:84.8%;border-radius:calc(24px*var(--s));
+/* Card height +15% (84.8% -> 97.5%), extended upward only: top moved up
+   by the same 12.7% so the bottom stays tucked behind the rock */
+.gcard{position:absolute;top:-5.7%;left:-1%;width:62%;height:97.5%;border-radius:calc(24px*var(--s));
  padding:13% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
  background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
  border:1px solid rgba(255,255,255,.55);
