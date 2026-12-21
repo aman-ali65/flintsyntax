@@ -4,18 +4,19 @@
 <link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
 <style>
 @property --wash{syntax:'<number>';inherits:false;initial-value:0}
+:root{--s:min(1,calc(100vw/1440px),calc(100vh/900px))}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#030927;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:28px}
-.card{background:#fff;border-radius:35px;height:calc(100vh - 56px);min-height:640px;display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative}
-.left{padding:90px 20px 60px 64px;display:flex;flex-direction:column;justify-content:center;z-index:5}
-.eyebrow{font-size:12px;letter-spacing:.18em;font-weight:700;color:#0944F3;background:#e8eefe;align-self:flex-start;padding:8px 14px;border-radius:99px}
-h1{font-size:64px;line-height:1.04;letter-spacing:-.02em;color:#0a0f2e;margin:26px 0 20px}
+body{background:#030927;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:calc(28px*var(--s))}
+.card{background:#fff;border-radius:calc(35px*var(--s));height:calc(100vh - 56px*var(--s));min-height:calc(640px*var(--s));display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative}
+.left{padding:calc(90px*var(--s)) calc(20px*var(--s)) calc(60px*var(--s)) calc(64px*var(--s));display:flex;flex-direction:column;justify-content:center;z-index:5}
+.eyebrow{font-size:calc(12px*var(--s));letter-spacing:.18em;font-weight:700;color:#0944F3;background:#e8eefe;align-self:flex-start;padding:calc(8px*var(--s)) calc(14px*var(--s));border-radius:99px}
+h1{font-size:calc(64px*var(--s));line-height:1.04;letter-spacing:-.02em;color:#0a0f2e;margin:calc(26px*var(--s)) 0 calc(20px*var(--s))}
 h1 span{color:#0944F3}
-.left p{color:#4a5170;font-size:17px;line-height:1.55;max-width:440px}
-.btns{display:flex;gap:14px;margin-top:32px}
-.btn{padding:15px 26px;border-radius:14px;font-weight:700;font-size:15px}
+.left p{color:#4a5170;font-size:calc(17px*var(--s));line-height:1.55;max-width:calc(440px*var(--s))}
+.btns{display:flex;gap:calc(14px*var(--s));margin-top:calc(32px*var(--s));flex-wrap:wrap}
+.btn{padding:calc(15px*var(--s)) calc(26px*var(--s));border-radius:calc(14px*var(--s));font-weight:700;font-size:calc(15px*var(--s))}
 .btn.dark{background:#0a0f2e;color:#fff}.btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
-.note{margin-top:36px;font-size:12px;color:#8a90ad;letter-spacing:.06em}
+.note{margin-top:calc(36px*var(--s));font-size:calc(12px*var(--s));color:#8a90ad;letter-spacing:.06em}
 
 /* ===== RIGHT VISUAL — React Bits port =====
    Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
@@ -40,7 +41,7 @@ h1 span{color:#0944F3}
 /* Stamp-like colour patch (Aman 2026-12-21): NOT a circle — irregular blob,
    4 sharp colours, borders so blurry the edge cannot be found. Jugad placement:
    top-right corner spilling down the right side, UNDER all cards. */
-.stamp{position:absolute;z-index:1;width:820px;height:760px;right:-230px;top:-255px;
+.stamp{position:absolute;z-index:1;width:calc(820px*var(--s));height:calc(760px*var(--s));right:calc(-230px*var(--s));top:calc(-255px*var(--s));
  pointer-events:none;opacity:.98;overflow:hidden;
  border-radius:58% 42% 55% 45%/44% 58% 42% 56%;
  background:
@@ -51,7 +52,7 @@ h1 span{color:#0944F3}
   radial-gradient(ellipse 38% 36% at 74% 68%,#001895 0 42%,rgba(0,24,149,0) 74%),
   radial-gradient(ellipse 30% 26% at 24% 72%,#b5adfd 0 40%,rgba(181,173,253,0) 70%),
   linear-gradient(115deg,#b9c1fe 0%,#b5adfd 28%,#8291d4 52%,#0029bd 76%,#001895 100%);
- filter:blur(14px) saturate(1.55) url(#fluidWarp);
+ filter:blur(calc(14px*var(--s))) saturate(1.55) url(#fluidWarp);
  -webkit-mask-image:radial-gradient(ellipse 78% 72% at 68% 42%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
  mask-image:radial-gradient(ellipse 78% 72% at 68% 42%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
  animation:stampDrift 14s ease-in-out infinite alternate}
@@ -68,8 +69,8 @@ h1 span{color:#0944F3}
  animation:stampDrift 11s ease-in-out infinite alternate-reverse}
 @keyframes stampSwirl{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.08)}}
 @keyframes stampDrift{from{transform:rotate(16deg) translate(0,0) scale(1)}to{transform:rotate(21deg) translate(-22px,18px) scale(1.06)}}
-.stage{position:absolute;inset:0;z-index:2;transform:translate(-16px,24px);perspective:1150px;perspective-origin:58% 40%}
-.gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:24px;
+.stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-16px*var(--s)),calc(24px*var(--s)));perspective:calc(1150px*var(--s));perspective-origin:58% 40%}
+.gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:calc(24px*var(--s));
  padding:17% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
  background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
  border:1px solid rgba(255,255,255,.55);
@@ -90,38 +91,38 @@ h1 span{color:#0944F3}
 .gcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(160deg,rgba(203,211,251,var(--wash,0)),rgba(141,159,247,calc(var(--wash,0)*.85)) 55%,rgba(78,116,245,calc(var(--wash,0)*.55)));
  transition:opacity 1.05s ease;opacity:1}
-.gcard h2{font-size:43px;line-height:1.22;font-weight:600;letter-spacing:-.01em;position:relative;z-index:2;
+.gcard h2{font-size:calc(43px*var(--s));line-height:1.22;font-weight:600;letter-spacing:-.01em;position:relative;z-index:2;
  text-shadow:0 2px 18px rgba(3,9,39,.25)}
-.gcard .play{width:62px;height:62px;border-radius:50%;background:#fff;margin-top:38px;position:relative;z-index:2;
+.gcard .play{width:calc(62px*var(--s));height:calc(62px*var(--s));border-radius:50%;background:#fff;margin-top:calc(38px*var(--s));position:relative;z-index:2;
  display:grid;place-items:center;box-shadow:0 14px 30px rgba(3,9,39,.28)}
-.gcard .play::before{content:"";border-left:18px solid #0944F3;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.gcard .play::before{content:"";border-left:calc(18px*var(--s)) solid #0944F3;border-top:calc(11px*var(--s)) solid transparent;border-bottom:calc(11px*var(--s)) solid transparent;margin-left:calc(5px*var(--s))}
 /* skewed / tilted stack like NovaWave panels */
 .pos0{--wash:0;filter:brightness(.88) saturate(1.22) contrast(1.06);
  transform:rotateY(-21deg) rotateZ(-.4deg) skewY(-.3deg) translateZ(0);opacity:1;z-index:40}
 .pos1{--wash:.30;filter:brightness(1.06) saturate(.92);
- transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(-150px) translateX(16%);opacity:.97;z-index:30}
+ transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(calc(-150px*var(--s))) translateX(16%);opacity:.97;z-index:30}
 .pos2{--wash:.48;filter:brightness(1.16) saturate(.78);
- transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(-300px) translateX(32%);opacity:.92;z-index:20}
+ transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(calc(-300px*var(--s))) translateX(32%);opacity:.92;z-index:20}
 .pos3{--wash:.64;filter:brightness(1.28) saturate(.62);
- transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(-450px) translateX(48%);opacity:.86;z-index:10}
+ transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(calc(-450px*var(--s))) translateX(48%);opacity:.86;z-index:10}
 .pos1 h2,.pos1 .play{opacity:.14}.pos2 h2,.pos2 .play,.pos3 h2,.pos3 .play{opacity:0}
 .gcard h2,.gcard .play{transition:opacity .7s ease}
-.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(90px) translateX(-7%) translateY(14px);opacity:0;z-index:50}
+.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(calc(90px*var(--s))) translateX(-7%) translateY(calc(14px*var(--s)));opacity:0;z-index:50}
 .noanim{transition:none!important}
 /* Original big rock (Aman: pehle wali bari rock hi achhi thi), left corner
    finished to a point in the asset; right side runs off the visual edge */
 .rock{position:absolute;left:-1.5%;width:122%;bottom:0;z-index:45;pointer-events:none;line-height:0;transform:scaleY(1.25);transform-origin:bottom}
 .rock img{width:100%;height:auto;object-fit:contain;object-position:bottom;display:block}
-.black{position:absolute;right:2.5%;bottom:10%;width:252px;z-index:60;background:#070b24;color:#fff;
- border-radius:18px;padding:24px 24px 28px;box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
+.black{position:absolute;right:2.5%;bottom:10%;width:calc(252px*var(--s));z-index:60;background:#070b24;color:#fff;
+ border-radius:calc(18px*var(--s));padding:calc(24px*var(--s)) calc(24px*var(--s)) calc(28px*var(--s));box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.black .num{font-size:30px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.black .chip{width:34px;height:34px;border-radius:9px;background:#0944F3;display:grid;place-items:center;font-size:15px}
-.black h3{font-size:21px;margin:26px 0 8px}
-.black p{color:#aab2d6;font-size:14.5px;line-height:1.5}
+.black .num{font-size:calc(30px*var(--s));font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.black .chip{width:calc(34px*var(--s));height:calc(34px*var(--s));border-radius:calc(9px*var(--s));background:#0944F3;display:grid;place-items:center;font-size:calc(15px*var(--s))}
+.black h3{font-size:calc(21px*var(--s));margin:calc(26px*var(--s)) 0 calc(8px*var(--s))}
+.black p{color:#aab2d6;font-size:calc(14.5px*var(--s));line-height:1.5}
 .black .swap{transition:opacity .45s ease,transform .45s ease}
 .black.swap-out .swap{opacity:0;transform:translateY(10px)}
-@media(max-width:900px){.card{grid-template-columns:1fr}h1{font-size:42px}.visual{min-height:560px}.left{padding:56px 28px 20px}}
+@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:42px}.visual{height:540px}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:14px;padding:13px 20px}.eyebrow{font-size:10px;padding:7px 12px}.note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fluidWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/></filter></defs></svg><section class="card">
