@@ -466,7 +466,7 @@ body.nav-open .pill-line{height:1px}
 .noanim{transition:none!important}
 /* Original big rock (Aman: pehle wali bari rock hi achhi thi), left corner
    finished to a point in the asset; right side runs off the visual edge */
-.rock{position:absolute;left:-4%;width:130%;bottom:0;z-index:45;pointer-events:none;line-height:0;transform:scaleY(1.38);transform-origin:bottom;filter:brightness(1.22) contrast(1.06) saturate(1.12) drop-shadow(0 -6px 18px rgba(3,9,39,.35))}
+.rock{position:absolute;left:-4%;width:130%;bottom:0;z-index:45;pointer-events:none;line-height:0;transform:scaleY(1.38);transform-origin:bottom;filter:brightness(1.22) contrast(1.06) saturate(1.12) drop-shadow(0 -3px 8px rgba(3,9,39,.18))}
 .rock img{width:100%;height:auto;object-fit:contain;object-position:bottom;display:block}
 .black{position:absolute;right:2.5%;bottom:10%;width:calc(252px*var(--s));z-index:60;background:#070b24;color:#fff;
  border-radius:calc(18px*var(--s));padding:calc(24px*var(--s)) calc(24px*var(--s)) calc(28px*var(--s));box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
@@ -501,7 +501,11 @@ body.nav-open .pill-line{height:1px}
    logo/menu aur frame peek bhi usi fluid scale (--hs) par hain:
    1366x768 -> .853, 1280x720 -> .80, 1440x900 aur bari screen -> 1
    (approved design bilkul unchanged). <=900px mobile rules untouched. */
-.rock{left:auto;right:0;bottom:0}
+/* Rock moved out of .visual to .swap-grid level: same size/place
+   (130% of 56% visual = ~73% of grid, bottom-right fixed) but no longer
+   clipped at the visual column edge, so its finished left tip/slope is
+   fully visible inside the section instead of an abrupt sharp cut. */
+.rock{left:auto;right:0;bottom:0;width:73%}
 .black{bottom:12%}
 .stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 13%))}
 @media(min-width:901px){
@@ -535,7 +539,7 @@ body.nav-open .pill-line{height:1px}
  .pill-small{gap:calc(6px*var(--hs)) calc(18px*var(--hs))}
  .pill-small a{font-size:calc(13.5px*var(--hs))}
 }
-@media(max-width:900px){.rock{bottom:0}.black{bottom:10%}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.swap-left{padding-top:104px}}
+@media(max-width:900px){.rock{bottom:0;width:115%;right:-12%}.black{bottom:10%}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.swap-left{padding-top:104px}}
 @media(max-width:760px){.swap-left{padding:104px 24px 24px}.swap-stats{gap:14px}.swap-stats div{padding:0 14px 0 0;border:0}}
 
 </style>
@@ -598,9 +602,9 @@ body.nav-open .pill-line{height:1px}
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2></article>
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2></article>
   </div>
-  <div class="rock"><img src="assets/rock.webp" width="1600" height="462" fetchpriority="high" decoding="async" alt=""></div>
   <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip" id="blackIcon"></span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
  </div>
+  <div class="rock"><img src="assets/rock.webp" width="1600" height="462" fetchpriority="high" decoding="async" alt=""></div>
 </div>
 </section>
 <script>
