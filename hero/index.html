@@ -541,6 +541,20 @@ body.nav-open .pill-line{height:1px}
 }
 @media(max-width:900px){.rock{bottom:0;width:115%;right:-12%}.black{bottom:10%}.stage{transform:translate(calc(-16px*var(--s)),calc(24px*var(--s) + 10%))}.swap-left{padding-top:104px}}
 @media(max-width:760px){.swap-left{padding:104px 24px 24px}.swap-stats{gap:14px}.swap-stats div{padding:0 14px 0 0;border:0}}
+/* [HEADER BIGGER 2026-12-21] Aman: header bohat chota lag raha tha, logo/
+   menu/button sahi nazar nahi aa rahe thay. Root cause: --hs height-based
+   tha (100vh/900), browser chrome ke baad asal viewport height kam honay
+   par header aur shrink ho jata tha (1366 laptop par ~.85 ya us se bhi kam).
+   Ab header scale width-based hai with floor: 1366 -> 1.0 (approved size
+   wapas, pill 514x56, logo 27, CTA/burger 38), 1280 -> .96 floor, bari
+   screen -> 1. Hero content --s ko bhi floor .90 diya (1366x768 par .853
+   se .90) taake section bhi usi tarah handle ho, lekin overflow na ho.
+   Stone bottom-right + left tip, cards, stamp sab untouched. */
+@media(min-width:901px){
+ :root{--hs:clamp(.96,calc(100vw/1366px),1);
+       --s:clamp(.90,min(calc(100vw/1440px),calc(100vh/900px)),1)}
+ .swap-left h1{font-size:calc(72px*var(--s))}
+}
 
 </style>
 </head>
