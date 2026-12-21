@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlintSyntax — Hero Layers Prototype</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#030927;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:28px}
+.card{background:#fff;border-radius:35px;min-height:calc(110vh - 56px);display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative}
+.left{padding:90px 20px 60px 64px;display:flex;flex-direction:column;justify-content:center;z-index:5}
+.eyebrow{font-size:12px;letter-spacing:.18em;font-weight:700;color:#0944F3;background:#e8eefe;align-self:flex-start;padding:8px 14px;border-radius:99px}
+h1{font-size:64px;line-height:1.04;letter-spacing:-.02em;color:#0a0f2e;margin:26px 0 20px}
+h1 span{color:#0944F3}
+.left p{color:#4a5170;font-size:17px;line-height:1.55;max-width:440px}
+.btns{display:flex;gap:14px;margin-top:32px}
+.btn{padding:15px 26px;border-radius:14px;font-weight:700;font-size:15px}
+.btn.dark{background:#0a0f2e;color:#fff}.btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
+.note{margin-top:36px;font-size:12px;color:#8a90ad;letter-spacing:.06em}
+
+/* ===== RIGHT VISUAL LAYERS ===== */
+.visual{position:relative;overflow:hidden}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;top:-140px;right:-80px;z-index:1;
+ background:conic-gradient(from 20deg,#0944F3,#8E7DFC,#06229E,#4E74F5,#0944F3);
+ filter:blur(70px);opacity:.85;animation:glowMove 14s ease-in-out infinite alternate}
+@keyframes glowMove{0%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(-90px,70px) rotate(140deg) scale(1.15)}100%{transform:translate(-30px,150px) rotate(260deg) scale(.95)}}
+.stage{position:absolute;inset:0;z-index:2;perspective:1400px}
+.gcard{position:absolute;top:10px;left:6%;width:62%;height:calc(100% - 10px);border-radius:26px;
+ padding:11% 9%;color:#fff;transform-origin:center;
+ background:linear-gradient(150deg,rgba(9,68,243,.92),rgba(6,34,158,.88) 70%);
+ border:1px solid rgba(255,255,255,.45);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),-30px 40px 80px rgba(6,34,158,.35);
+ backdrop-filter:blur(6px);
+ transition:transform 1s cubic-bezier(.22,.9,.26,1),opacity .8s ease;
+ will-change:transform,opacity}
+.gcard::after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;
+ background:radial-gradient(420px 300px at 80% 100%,rgba(142,125,252,.55),transparent 65%)}
+.gcard h2{font-size:44px;line-height:1.15;font-weight:600;position:relative;z-index:1}
+.gcard .play{width:64px;height:64px;border-radius:50%;background:#fff;margin-top:44px;position:relative;z-index:1;
+ display:grid;place-items:center}
+.gcard .play::before{content:"";border-left:18px solid #0944F3;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.gcard .tag{position:relative;z-index:1;font-size:12px;letter-spacing:.2em;font-weight:700;opacity:.85;margin-bottom:18px}
+/* stack positions: front -> back (Z depth) */
+.pos0{transform:rotateY(-14deg) translateZ(0) translateX(0);opacity:1;z-index:40}
+.pos1{transform:rotateY(-17deg) translateZ(-130px) translateX(17%);opacity:.82;z-index:30;
+ background:linear-gradient(150deg,rgba(78,116,245,.85),rgba(9,68,243,.8))}
+.pos2{transform:rotateY(-20deg) translateZ(-260px) translateX(34%);opacity:.62;z-index:20;
+ background:linear-gradient(150deg,rgba(141,159,247,.8),rgba(78,116,245,.75))}
+.pos3{transform:rotateY(-23deg) translateZ(-390px) translateX(51%);opacity:.45;z-index:10;
+ background:linear-gradient(150deg,rgba(203,211,251,.85),rgba(141,159,247,.8))}
+.pos1>*{opacity:.18}.pos2>*,.pos3>*{opacity:0}
+.gcard>*{transition:opacity .7s ease}
+.exit{transform:rotateY(-8deg) translateZ(90px) translateX(-7%) translateY(14px);opacity:0;z-index:50}
+.noanim{transition:none!important}
+.rock{position:absolute;left:0;right:0;bottom:0;height:19%;z-index:45;pointer-events:none}
+.rock img{width:100%;height:100%;object-fit:cover;object-position:bottom;display:block}
+.rock .ph{position:absolute;inset:0;background:linear-gradient(175deg,transparent 30%,#141a33 78%,#05081c);
+ clip-path:polygon(0 72%,14% 52%,30% 64%,46% 40%,62% 58%,78% 34%,92% 52%,100% 42%,100% 100%,0 100%)}
+.black{position:absolute;right:4%;bottom:9%;width:255px;z-index:60;background:#070b24;color:#fff;
+ border-radius:18px;padding:24px 24px 28px;box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.black .num{font-size:30px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.black .chip{width:34px;height:34px;border-radius:9px;background:#0944F3;display:grid;place-items:center;font-size:15px}
+.black h3{font-size:21px;margin:26px 0 8px}
+.black p{color:#aab2d6;font-size:14.5px;line-height:1.5}
+@media(max-width:900px){.card{grid-template-columns:1fr}h1{font-size:42px}.visual{min-height:560px}.left{padding:56px 28px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<section class="card">
+ <div class="left">
+  <div class="eyebrow">SOFTWARE · AI AGENTS · AUTOMATION</div>
+  <h1>We Build Software That Inspires &amp; <span>Converts</span></h1>
+  <p>Left side placeholder — asal hero copy yahan aayegi. Ye page sirf right visual layers ka prototype hai.</p>
+  <div class="btns"><div class="btn dark">Explore Our Work →</div><div class="btn light">Our Services</div></div>
+  <div class="note">PROTOTYPE · hero-layers · hero-final untouched</div>
+ </div>
+ <div class="visual" aria-label="Layered glass cards">
+  <div class="glow"></div>
+  <div class="stage" id="stage">
+   <article class="gcard"><div class="tag">01 · DIGITAL</div><h2>Digital Experiences That Drive Results</h2><div class="play"></div></article>
+   <article class="gcard"><div class="tag">02 · AI AGENTS</div><h2>WhatsApp Agents That Reply in Seconds</h2><div class="play"></div></article>
+   <article class="gcard"><div class="tag">03 · SOFTWARE</div><h2>Custom Systems Your Business Runs On</h2><div class="play"></div></article>
+   <article class="gcard"><div class="tag">04 · AUTOMATION</div><h2>Automation That Removes Manual Work</h2><div class="play"></div></article>
+  </div>
+  <div class="rock"><div class="ph"></div><img src="assets/rock-hq.png" alt="" onerror="this.remove()"></div>
+  <aside class="black"><div class="num">01<span class="chip">⬡</span></div><h3>Strategy</h3><p>Research. Audience Analysis &amp; Insights</p></aside>
+ </div>
+</section>
+<script>
+const cards=[...document.querySelectorAll('.gcard')];
+let order=[0,1,2,3]; // order[position] = card index
+function paint(){order.forEach((ci,pos)=>{cards[ci].className='gcard pos'+pos})}
+paint();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced)setInterval(()=>{
+  const front=cards[order[0]];
+  front.className='gcard exit';               // front fades out
+  order=[order[1],order[2],order[3],order[0]]; // behind cards step forward in Z
+  order.slice(0,3).forEach((ci,pos)=>cards[ci].className='gcard pos'+pos);
+  setTimeout(()=>{front.classList.add('noanim');front.className='gcard pos3 noanim';
+    requestAnimationFrame(()=>front.classList.remove('noanim'))},850);
+},4200);
+</script></body></html>
