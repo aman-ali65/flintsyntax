@@ -4,7 +4,7 @@
 <link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @property --wash{syntax:'<number>';inherits:false;initial-value:0}
 :root{--s:min(1,calc(100vw/1440px),calc(100vh/900px))}
@@ -12,12 +12,12 @@
 body{background:#030927;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:calc(28px*var(--s))}
 .card{background:#fff;border-radius:calc(35px*var(--s));height:calc(100vh - 56px*var(--s));min-height:calc(640px*var(--s));display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative}
 .left{padding:calc(90px*var(--s)) calc(20px*var(--s)) calc(60px*var(--s)) calc(64px*var(--s));display:flex;flex-direction:column;justify-content:center;z-index:5}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:calc(11px*var(--s));letter-spacing:.14em;font-weight:700;color:#0944F3;background:#e8eefe;align-self:flex-start;padding:calc(8px*var(--s)) calc(14px*var(--s));border-radius:99px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:calc(13px*var(--s));letter-spacing:.18em;font-weight:700;color:#062a9e;background:linear-gradient(90deg,#dfe7ff,#eef1ff);border:1px solid #c3d0fb;box-shadow:0 6px 18px rgba(9,68,243,.12);align-self:flex-start;padding:calc(11px*var(--s)) calc(18px*var(--s));border-radius:99px}
 h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(76px*var(--s));line-height:.99;letter-spacing:.012em;color:#0a0f2e;margin:calc(26px*var(--s)) 0 calc(20px*var(--s))}
 h1 span{color:#0944F3}
-.left p{color:#4a5170;font-size:calc(17px*var(--s));line-height:1.55;max-width:calc(440px*var(--s))}
+.left p{color:#39415f;font-size:calc(19.5px*var(--s));font-weight:500;line-height:1.65;letter-spacing:-.01em;max-width:calc(470px*var(--s))}
 .btns{display:flex;gap:calc(14px*var(--s));margin-top:calc(32px*var(--s));flex-wrap:wrap}
-.btn{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;padding:calc(15px*var(--s)) calc(26px*var(--s));border-radius:calc(14px*var(--s));font-weight:700;font-size:calc(12.5px*var(--s))}
+.btn{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.09em;padding:calc(18px*var(--s)) calc(30px*var(--s));border-radius:calc(16px*var(--s));font-weight:700;font-size:calc(14px*var(--s));box-shadow:0 12px 26px rgba(10,15,46,.16)}
 .btn.dark{background:#0a0f2e;color:#fff}.btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
 .note{font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-top:calc(36px*var(--s));font-size:calc(12px*var(--s));color:#8a90ad;letter-spacing:.06em}
 
@@ -73,8 +73,8 @@ h1 span{color:#0944F3}
 @keyframes stampSwirl{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.08)}}
 @keyframes stampDrift{from{transform:rotate(16deg) translate(0,0) scale(1)}to{transform:rotate(21deg) translate(-22px,18px) scale(1.06)}}
 .stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-16px*var(--s)),calc(24px*var(--s)));perspective:calc(1150px*var(--s));perspective-origin:58% 40%}
-.gcard{position:absolute;top:3.5%;left:-1%;width:62%;height:106%;border-radius:calc(24px*var(--s));
- padding:17% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+.gcard{position:absolute;top:7%;left:-1%;width:62%;height:84.8%;border-radius:calc(24px*var(--s));
+ padding:13% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
  background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
  border:1px solid rgba(255,255,255,.55);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
@@ -94,11 +94,8 @@ h1 span{color:#0944F3}
 .gcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(160deg,rgba(203,211,251,var(--wash,0)),rgba(141,159,247,calc(var(--wash,0)*.85)) 55%,rgba(78,116,245,calc(var(--wash,0)*.55)));
  transition:opacity 1.05s ease;opacity:1}
-.gcard h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(41px*var(--s));line-height:1.06;letter-spacing:.02em;position:relative;z-index:2;
+.gcard h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(56px*var(--s));line-height:1.04;letter-spacing:.02em;position:relative;z-index:2;
  text-shadow:0 2px 18px rgba(3,9,39,.25)}
-.gcard .play{width:calc(62px*var(--s));height:calc(62px*var(--s));border-radius:50%;background:#fff;margin-top:calc(38px*var(--s));position:relative;z-index:2;
- display:grid;place-items:center;box-shadow:0 14px 30px rgba(3,9,39,.28)}
-.gcard .play::before{content:"";border-left:calc(18px*var(--s)) solid #0944F3;border-top:calc(11px*var(--s)) solid transparent;border-bottom:calc(11px*var(--s)) solid transparent;margin-left:calc(5px*var(--s))}
 /* skewed / tilted stack like NovaWave panels */
 .pos0{--wash:0;filter:brightness(.88) saturate(1.22) contrast(1.06);
  transform:rotateY(-21deg) rotateZ(-.4deg) skewY(-.3deg) translateZ(0);opacity:1;z-index:40}
@@ -108,8 +105,8 @@ h1 span{color:#0944F3}
  transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(calc(-300px*var(--s))) translateX(32%);opacity:.92;z-index:20}
 .pos3{--wash:.64;filter:brightness(1.28) saturate(.62);
  transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(calc(-450px*var(--s))) translateX(48%);opacity:.86;z-index:10}
-.pos1 h2,.pos1 .play{opacity:.14}.pos2 h2,.pos2 .play,.pos3 h2,.pos3 .play{opacity:0}
-.gcard h2,.gcard .play{transition:opacity .7s ease}
+.pos1 h2{opacity:.14}.pos2 h2,.pos3 h2{opacity:0}
+.gcard h2{transition:opacity .7s ease}
 .exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(calc(90px*var(--s))) translateX(-7%) translateY(calc(14px*var(--s)));opacity:0;z-index:50}
 .noanim{transition:none!important}
 /* Original big rock (Aman: pehle wali bari rock hi achhi thi), left corner
@@ -120,19 +117,19 @@ h1 span{color:#0944F3}
  border-radius:calc(18px*var(--s));padding:calc(24px*var(--s)) calc(24px*var(--s)) calc(28px*var(--s));box-shadow:0 30px 60px rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .black .num{font-family:'JetBrains Mono',monospace;font-size:calc(30px*var(--s));font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.black .chip{width:calc(34px*var(--s));height:calc(34px*var(--s));border-radius:calc(9px*var(--s));background:#0944F3;display:grid;place-items:center;font-size:calc(15px*var(--s))}
+.black .chip{width:calc(54px*var(--s));height:calc(54px*var(--s));border-radius:calc(15px*var(--s));background:linear-gradient(145deg,#1a56f5,#062a9e);display:grid;place-items:center;box-shadow:0 10px 24px rgba(9,68,243,.45)}.black .chip svg{width:calc(30px*var(--s));height:calc(30px*var(--s))}
 .black h3{font-family:Inter,sans-serif;font-weight:700;font-size:calc(21px*var(--s));margin:calc(26px*var(--s)) 0 calc(8px*var(--s))}
 .black p{color:#aab2d6;font-size:calc(14.5px*var(--s));line-height:1.5}
 .black .swap{transition:opacity .45s ease,transform .45s ease}
 .black.swap-out .swap{opacity:0;transform:translateY(10px)}
-@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:50px}.visual{height:540px}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:12px;padding:13px 20px}.eyebrow{font-size:10px;padding:7px 12px}.note{font-size:10px}}
+@media(max-width:900px){:root{--s:.62}.card{grid-template-columns:1fr;height:auto;min-height:0}h1{font-size:50px}.visual{height:540px}.left{padding:48px 28px 28px}.gcard{width:70%}.black{width:210px}.left p{font-size:15px}.btn{font-size:12px;padding:13px 20px}.eyebrow{font-size:9.5px;padding:8px 12px;letter-spacing:.12em;white-space:nowrap}.note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fluidWarp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90"/></filter></defs></svg><section class="card">
  <div class="left">
   <div class="eyebrow">// SOFTWARE · AI AGENTS · AUTOMATION</div>
   <h1>We Build Software That Inspires &amp; <span>Converts</span></h1>
-  <p>Left side placeholder — asal hero copy yahan aayegi. Ye page sirf right visual layers ka prototype hai.</p>
+  <p>Custom software, WhatsApp AI agents and automation for businesses that want to move faster.</p>
   <div class="btns"><div class="btn dark">Explore Our Work →</div><div class="btn light">Our Services</div></div>
   <div class="note">PROTOTYPE · hero-layers · hero-final untouched</div>
  </div>
@@ -140,13 +137,13 @@ h1 span{color:#0944F3}
   <div class="fluid-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="stamp" aria-hidden="true"></div>
   <div class="stage" id="stage">
-   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2><div class="play"></div></article>
-   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2><div class="play"></div></article>
-   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2><div class="play"></div></article>
-   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2><div class="play"></div></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Digital<br>Experiences<br>That Drive<br>Results</h2></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>WhatsApp<br>Agents That<br>Reply in<br>Seconds</h2></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Custom<br>Systems Your<br>Business<br>Runs On</h2></article>
+   <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2></article>
   </div>
   <div class="rock"><img src="assets/rock.webp" width="1600" height="462" fetchpriority="high" decoding="async" alt=""></div>
-  <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip">⬡</span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
+  <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip" id="blackIcon"></span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
  </div>
 </section>
 <script>
@@ -207,12 +204,13 @@ paint();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Black div syncs with front card */
 const blackData=[
- {num:'01',title:'Strategy',text:'Research. Audience Analysis & Insights'},
- {num:'02',title:'AI Agents',text:'WhatsApp & voice agents that reply in seconds'},
- {num:'03',title:'Custom Systems',text:'POS, school, inventory & dashboards built for you'},
- {num:'04',title:'Automation',text:'n8n workflows that remove the manual work'}
+ {num:'01',title:'Strategy',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4.5'/><circle cx='12' cy='12' r='1' fill='#fff'/></svg>",text:'Research. Audience Analysis & Insights'},
+ {num:'02',title:'AI Agents',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/><circle cx='9' cy='12' r='1' fill='#fff'/><circle cx='13' cy='12' r='1' fill='#fff'/><circle cx='17' cy='12' r='1' fill='#fff'/></svg>",text:'WhatsApp & voice agents that reply in seconds'},
+ {num:'03',title:'Custom Systems',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linejoin='round'><path d='M12 3 21 8l-9 5-9-5 9-5z'/><path d='M3 13l9 5 9-5'/></svg>",text:'POS, school, inventory & dashboards built for you'},
+ {num:'04',title:'Automation',icon:"<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='5' cy='6' r='2.5'/><circle cx='19' cy='6' r='2.5'/><circle cx='12' cy='18' r='2.5'/><path d='M7.5 6h9M6.5 8l4 7.5M17.5 8l-4 7.5'/></svg>",text:'n8n workflows that remove the manual work'}
 ];
 const blackCard=document.getElementById('blackCard');
+document.getElementById('blackIcon').innerHTML=blackData[0].icon;
 function syncBlack(ci){
   const d=blackData[ci];
   blackCard.classList.add('swap-out');
@@ -220,6 +218,7 @@ function syncBlack(ci){
     document.getElementById('blackNum').textContent=d.num;
     document.getElementById('blackTitle').textContent=d.title;
     document.getElementById('blackText').textContent=d.text;
+    document.getElementById('blackIcon').innerHTML=d.icon;
     blackCard.classList.remove('swap-out');
   },460);
 }
