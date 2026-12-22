@@ -990,6 +990,38 @@ body.nav-open .pill-line{height:1px}
  .black p{font-size:2.4cqw}
  .rock{left:0;right:0;width:100%;bottom:0}
 }
+/* ============================================================
+   [AMAN FIX16 2026-12-22] Mobile only (desktop perfect,
+   untouched): stats aur cards ke darmiyan bohat white part
+   tha kyunke cards visual ke BOTTOM se anchored thay aur
+   visual uncha tha — upar khaali jagah ban jati thi.
+   Fix: cards ab visual ke TOP se anchored hain (top:1.25rem),
+   swap-left bottom padding kam, visual height kam
+   (114vw/27.5rem -> 94vw/26rem) — overall hero height kam,
+   white gap khatam. Stone thoda upar/chaura (112%) taake
+   peaks cards ke bottom ko slightly hide karein, bottom
+   hero bottom se flush hi hai. Header pill width mobile
+   par 10% reduce: (100vw-2rem) ka 90%, nav-open bhi wahi.
+   Chhoti screen par logo/btn fluid thode chhote taake
+   narrow header mein sab readable fit ho. Fluid units only.
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .pill{width:calc((100vw - 2rem)*.9);
+  max-width:calc((100vw - 2rem)*.9)}
+ body.nav-open .hdr .pill{width:calc((100vw - 2rem)*.9)}
+ .swap-left{padding-bottom:.75rem}
+ .visual{height:min(94vw,26rem)}
+ .gcard{top:1.25rem;bottom:auto;height:70cqh}
+ .rock{width:112%;left:-6%;right:auto;bottom:0}
+ .black{bottom:13%}
+}
+@media(max-width:23.75em){
+ .pill-top{padding:0 .4375rem 0 .75rem;gap:.3125rem}
+ .logo-flip{width:clamp(4.625rem,24vw,7.375rem)}
+ .hdr .pill .btn{padding:0 .5625rem;font-size:.625rem;height:2.125rem}
+ .hdr .pill .burger{width:2rem;height:2rem}
+ .hdr .pill .right{gap:.4375rem}
+}
 </style>
 </head>
 <body>
