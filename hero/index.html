@@ -1053,6 +1053,28 @@ body.nav-open .pill-line{height:1px}
  .rock{width:108%;left:-4%;right:auto;bottom:0}
  .black{bottom:19%}
 }
+/* ============================================================
+   [AMAN FIX18 2026-12-22] Mobile curve only (baaki sab perfect,
+   desktop untouched): FIX17 mein desktop notch SVG (612x48)
+   preserveAspectRatio=none se mobile hero width par stretch
+   ho raha tha — fillet run compress, depth zyada, is liye
+   top corners par steep hook/bite jaisi curve aa rahi thi.
+   Mobile ke liye alag purpose-drawn notch geometry hai
+   (.notch-m, 360x30): lamba smooth concave slide-curve,
+   horizontal tangent hero top edge se, curve pill ke bottom
+   corner mein merge hoti hai, dono sides symmetric, koi
+   jagged/stepped edge nahi. Height fluid vw-based hai taake
+   320 par curve steep na ho aur 430 par bhi proportion same
+   rahe. Desktop par .notch-m display:none hai aur original
+   desktop notch bilkul waisa ka waisa hai.
+   ============================================================ */
+.hdr .notch-m{display:none}
+@media(max-width:56.25em){
+ .hdr .notch{display:none}
+ .hdr .notch-m{display:block;position:absolute;top:-1px;left:50%;
+  translate:-50%;width:calc(100vw - 2rem);
+  height:clamp(1.5rem,7.7vw,2rem);z-index:4;pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -1061,6 +1083,9 @@ body.nav-open .pill-line{height:1px}
   <header class="hdr">
     <svg class="notch" viewBox="0 0 612 48" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 C30 0 26 48 56 48 L556 48 C586 48 582 0 612 0 Z" fill="#030927"/>
+    </svg>
+    <svg class="notch-m" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 C22 0 18 30 44 30 L316 30 C342 30 338 0 360 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
