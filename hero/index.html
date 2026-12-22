@@ -682,6 +682,32 @@ body.nav-open .pill-line{height:1px}
  .swap-left{padding-bottom:3.5rem}
  .visual{height:min(150vw,38rem)}
 }
+
+/* ============================================================
+   [AMAN FIX3 2026-12-22] Size/120vh/stats/header perfect — untouched.
+   1) Cards thode chhote: width 57%->52.5%, height 88%->86%,
+      top 11% (bottom 97%, stone ke peeche slightly tucked).
+   2) Stone complete saaf show: pehle width 96% + bottom lift se
+      flat base ka hard cut aur neeche blue strip nazar aati thi,
+      peaks sirf strip lagte thay. Ab stone container ke andar
+      poora: width 97%, right 0, bottom 1%, scaleY 1.52 se
+      silhouette unchi/readable, base mask se dissolve (hard cut
+      nahi), left tip container ke andar.
+   3) Last/back slide ke peeche right side space: card chhota +
+      stack left shift, back card right edge se ~10-15px andar.
+   Sab layers .visual container ke %/cqw mein. Fluid only.
+   ============================================================ */
+.gcard{top:11%;left:3.8%;width:52.5%;height:86%}
+.rock{width:97%;right:0;bottom:1%;transform:scaleY(1.52);transform-origin:bottom;
+ filter:brightness(1.22) contrast(1.06) saturate(1.1) drop-shadow(0 -.2rem .5rem rgba(3,9,39,.16));
+ -webkit-mask-image:linear-gradient(to bottom,#000 91%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 91%,transparent 100%)}
+.black{bottom:16%}
+@media(max-width:900px){
+ .gcard{width:60%;left:4%}
+ .rock{width:104%;right:-2%;bottom:1.5%}
+ .black{bottom:18%}
+}
 </style>
 </head>
 <body>
