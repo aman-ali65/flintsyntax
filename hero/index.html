@@ -1022,13 +1022,44 @@ body.nav-open .pill-line{height:1px}
  .hdr .pill .burger{width:2rem;height:2rem}
  .hdr .pill .right{gap:.4375rem}
 }
+/* ============================================================
+   [AMAN FIX17 2026-12-22] Mobile only (desktop perfect,
+   untouched): 1) Hero ko upar se margin — body top padding
+   barha kar hero neeche kiya, header pill hero top edge se
+   upar start hota hai aur desktop wali docked curve/notch
+   (concave fillets) mobile par bhi lagayi hai (notch pehle
+   mobile par display:none tha). Notch hero width jitna
+   chaura, pocket pill ke peeche, curves hero ke top corners
+   se slide karke pill ke sides mein merge hoti hain — bilkul
+   desktop jaisa. SVG par preserveAspectRatio=none lagaya hai;
+   desktop par notch 612x48 exact ratio hai is liye desktop
+   par zero farq. 2) FIX16 mein spacing kam karne ke bajaye
+   cards upar utha diye thay — ab cards wapas BOTTOM se
+   anchored hain, bottom visual bottom se sirf 3% upar, us
+   se upar nahi, bottom stone peaks ke peeche slightly hide
+   hota hai. Upar/neeche ki zyada spacing section/visual
+   height chhoti karke handle ki hai (94vw -> 86vw, card
+   height 86cqh) taake composition khud set ho jaye, stats
+   aur cards ke darmiyan white gap chhota rahe. Fluid only.
+   ============================================================ */
+@media(max-width:56.25em){
+ body{padding-top:2.75rem}
+ .hdr .pill{top:1.125rem}
+ .hdr .notch{display:block;width:calc(100vw - 2rem);
+  height:2.375rem;top:-1px}
+ .swap-left{padding-bottom:.5rem}
+ .visual{height:min(86vw,23.5rem)}
+ .gcard{top:auto;bottom:3%;height:86cqh}
+ .rock{width:108%;left:-4%;right:auto;bottom:0}
+ .black{bottom:19%}
+}
 </style>
 </head>
 <body>
 <!-- Hero section lifted from NovaWave index.html: <section class="sec hero home"> -->
 <section class="sec hero home">
   <header class="hdr">
-    <svg class="notch" viewBox="0 0 612 48" aria-hidden="true">
+    <svg class="notch" viewBox="0 0 612 48" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 C30 0 26 48 56 48 L556 48 C586 48 582 0 612 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
