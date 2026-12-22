@@ -658,6 +658,30 @@ body.nav-open .pill-line{height:1px}
  .black{width:42cqw;bottom:17%}
  .black p{font-size:2.6cqw}.black h3{font-size:3.6cqw}.black .num{font-size:5cqw}
 }
+/* ============================================================
+   [AMAN FIX 2026-12-22] 1) Cards ka bottom stone ke peeche
+   slightly cover: card height barhai, bottom edge stone
+   silhouette ke peeche tucked (rock z45 > stage z2).
+   2) Stone 20px upar: bottom:1.25rem (fluid equivalent).
+   3) Poora area 120vh padding de ke — content sizes as-is,
+   sirf section/left padding barhi.
+   4) Left stats bottom se clear spacing: bara bottom padding,
+   stats stone zone se upar, overlap nahi.
+   Layer-container architecture barqarar: sab layers .visual
+   container ke %/cqw mein anchored. Fluid units only.
+   ============================================================ */
+.gcard{height:88%} /* top 10% + 88% = bottom 98%, stone ke peeche tucked */
+.rock{bottom:1.25rem;width:96%} /* stone 20px upar, chaura taake card bottom corner bhi peeche cover ho */
+@media(min-width:901px){
+ .hero{height:120svh;min-height:42rem}
+ .swap-left{padding-top:clamp(6rem,14svh,10rem);
+  padding-bottom:clamp(7rem,16svh,11rem)}
+ .swap-stats{margin-bottom:clamp(1rem,3svh,2rem)}
+}
+@media(max-width:900px){
+ .swap-left{padding-bottom:3.5rem}
+ .visual{height:min(150vw,38rem)}
+}
 </style>
 </head>
 <body>
