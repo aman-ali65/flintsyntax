@@ -859,6 +859,25 @@ body.nav-open .pill-line{height:1px}
  .swap-left{padding-top:clamp(3.5rem,8svh,4.5rem);
   padding-bottom:clamp(2.5rem,6svh,5rem)}
 }
+
+/* ============================================================
+   [AMAN FIX12 2026-12-22] Red-mark issue: front card ka
+   bottom-left blue corner stone ki left slope ke neeche/
+   side par peek kar raha tha aur card wahan se abruptly
+   stone ke peeche hide ho jata tha — aisa nahi hona chahiye.
+   Root cause: stone slope card ke left hisse mein bohat
+   neechi hai (left tip point se slope aahista uthti hai),
+   jabke card bottom sirf 1.25rem upar tha, is liye blue
+   corner slope ke neeche white par latka nazar aata tha.
+   Fix: card bottom 1.25rem -> 2.25rem upar (height/size
+   bilkul untouched) taake bottom-left corner poora rounded
+   aur saaf stone silhouette ke UPAR baithe, neeche koi blue
+   peek na ho, aur card bottom baaki hisse mein pehle ki
+   tarah stone peaks ke peeche slightly tucked rahe.
+   Stone original complete, bottom hero bottom se flush,
+   fluid units only, layer container barqarar.
+   ============================================================ */
+.gcard{bottom:2.25rem}
 </style>
 </head>
 <body>
