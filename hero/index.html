@@ -800,6 +800,25 @@ body.nav-open .pill-line{height:1px}
 .rock{left:0;right:0;width:100%;bottom:0;transform:none;filter:none}
 .rock img{width:100%;height:auto;object-fit:contain;object-position:bottom center}
 @media(max-width:56.25em){.rock{left:0;right:0;width:100%;bottom:0}}
+
+/* ============================================================
+   [AMAN FIX9 2026-12-22] Perfect hero pehle git tag
+   hero-liked (01be13d) mein save hai. Ab: main section 5%
+   chhota (112svh -> 106.4svh, min 40rem -> 38rem; mobile
+   visual 140vw/34rem -> 133vw/32.3rem) taake stone image
+   khud card ke upar zyada aaye, aur card height takreeban
+   5% zyada kyunke cards chhote lag rahe thay. Card bottom
+   wohi 1.25rem upar stone ke peeche slightly tucked, stone
+   original complete bottom flush sharp, fluid units only,
+   layer container, baaki perfect cheezein untouched.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .hero{height:106.4svh;min-height:38rem}
+}
+@media(max-width:56.25em){
+ .visual{height:min(133vw,32.3rem)}
+}
+.gcard{height:calc((76cqh - 1.875rem) * 1.05)}
 </style>
 </head>
 <body>
