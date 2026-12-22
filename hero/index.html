@@ -1104,6 +1104,27 @@ body.nav-open .pill-line{height:1px}
  .hdr .pill .burger{width:2.25rem;height:2.25rem;flex:none}
  .pill-top{padding:0 .5rem 0 .875rem;gap:.375rem}
 }
+/* ============================================================
+   [AMAN FIX20 2026-12-22] Mobile gap only (curves theek hain,
+   desktop untouched): FIX19 mein notch hero-width aur pill
+   72vw thi, curve pill se ~38px peeche se start ho rahi thi
+   — gap bohat zyada. Ab pill wapas chauri (82vw, FIX19 se
+   pehle wali perfect width ke qareeb) aur notch sirf pill se
+   1.25rem chaura hai, yani curve pill ke side se sirf
+   ~10px bahar (yellow mark) se start hoti hai. Hierarchy
+   desktop wali hi: notch z4 pocket pill ke PEECHE, pill
+   z50 UPAR, curves pill ke BAHAR, andar nahi. Mobile ke
+   liye purpose-drawn notch-m geometry (chhota inset taake
+   pocket bottom pill bottom corner ke qareeb merge ho).
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .notch{display:none}
+ .hdr .notch-m{display:block;position:absolute;top:-1px;left:50%;
+  translate:-50%;width:calc(82vw + 1.25rem);height:2.75rem;
+  z-index:4;pointer-events:none}
+ .hdr .pill{width:82vw;z-index:50}
+ .logo-flip{width:clamp(4.625rem,24vw,7.375rem)}
+}
 </style>
 </head>
 <body>
@@ -1113,8 +1134,8 @@ body.nav-open .pill-line{height:1px}
     <svg class="notch" viewBox="0 0 612 48" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 C30 0 26 48 56 48 L556 48 C586 48 582 0 612 0 Z" fill="#030927"/>
     </svg>
-    <svg class="notch-m" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 C22 0 18 30 44 30 L316 30 C342 30 338 0 360 0 Z" fill="#030927"/>
+    <svg class="notch-m" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 C9 0 5 44 12 44 L348 44 C355 44 351 0 360 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
