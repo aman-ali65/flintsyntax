@@ -878,6 +878,43 @@ body.nav-open .pill-line{height:1px}
    fluid units only, layer container barqarar.
    ============================================================ */
 .gcard{bottom:2.25rem}
+
+/* ============================================================
+   [AMAN FIX13 2026-12-22] Aman: right side ek bara box hai,
+   uske andar cards hain, animation mein cards bahar nahi
+   nikal pate kyunke parent container par overflow laga hai;
+   parent ka background totally transparent / hero jaisa kar
+   do taake blue/bluish shade khatam ho jaye.
+   Root cause elements: .visual (overflow:hidden + bg #fff),
+   .swap-grid (overflow:hidden + bg #fff), .stage par FIX6 ka
+   clip-path inset bottom — teeno mil kar cards ko box ke
+   andar kaat rahe thay; stamp glow ka sakht box-edge (right/
+   top par neeli band) aur card ki bari neeli box-shadow
+   bluish shade bana rahi thi.
+   Fix: teeno parents background transparent, overflow
+   visible, stage clip-path none — cards animation mein
+   naturally bahar nikal sakte hain. Sirf .hero apne rounded
+   frame par overflow:hidden rakhta hai (section ke bahar
+   kuch nahi jata). Stamp mask/blur aur soft taake uska
+   box-edge nazar na aaye, card shadow halki. Cards size/
+   height/bottom, stone original complete bottom flush,
+   section height — sab untouched. Fluid units only.
+   ============================================================ */
+.hero{overflow:hidden}
+.swap-grid{background:transparent;overflow:visible}
+.visual{background:transparent;overflow:visible}
+.stage{background:transparent;overflow:visible;clip-path:none}
+.stamp{opacity:.8;filter:blur(1.8rem) saturate(1.4) url(#fluidWarp);
+ -webkit-mask-image:radial-gradient(ellipse 46% 44% at 62% 40%,#000 16%,rgba(0,0,0,.4) 40%,transparent 62%);
+ mask-image:radial-gradient(ellipse 46% 44% at 62% 40%,#000 16%,rgba(0,0,0,.4) 40%,transparent 62%)}
+@media(max-width:56.25em){
+ /* mobile par stamp visual se bahar stats par bluish blob
+    bana raha tha — wahan visual clip rakho, desktop par
+    cards ke liye overflow visible hi hai */
+ .visual{overflow:hidden}
+}
+.gcard{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
+ inset -1.125rem 0 2.125rem rgba(255,255,255,.10),1rem 1.5rem 2.5rem rgba(6,34,158,.18)}
 </style>
 </head>
 <body>
