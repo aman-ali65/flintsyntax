@@ -819,6 +819,20 @@ body.nav-open .pill-line{height:1px}
  .visual{height:min(133vw,32.3rem)}
 }
 .gcard{height:calc((76cqh - 1.875rem) * 1.05)}
+
+/* ============================================================
+   [AMAN FIX10 2026-12-22] Section height 5% aur kam:
+   106.4svh -> 101.08svh, min 38rem -> 36.1rem; mobile
+   visual 133vw/32.3rem -> 126.35vw/30.685rem. Baaki sab
+   untouched (cards height, stone original, stats, header),
+   fluid units only, layer container.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .hero{height:101.08svh;min-height:36.1rem}
+}
+@media(max-width:56.25em){
+ .visual{height:min(126.35vw,30.685rem)}
+}
 </style>
 </head>
 <body>
