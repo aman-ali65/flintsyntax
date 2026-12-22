@@ -599,6 +599,65 @@ body.nav-open .pill-line{height:1px}
 @media(max-width:900px){
  .swap-left{padding-top:7rem;padding-bottom:2.5rem}
 }
+/* ============================================================
+   [LAYER FIX 2026-12-22] Aman: layer-wise kaam tha — right side
+   EK container hoga, cards/glow/stone/black sab usi ke andar
+   pade honge. Pehle har layer alag reference se positioned thi
+   (stamp px*--s, stage svh inset + % translate, rock swap-grid
+   level par 70% + scaleY 1.38 = aadhi screen, black svh clamp),
+   is liye zoom par sab idhar-udhar ho jata tha, upar white strip
+   ban gayi thi aur bottom chhup raha tha.
+   Ab: .visual = ONE positioned container (container-type:size).
+   Har layer usi container ke % / cqw mein anchored hai, is liye
+   relative positions har size/zoom par SAME rehti hain:
+   - stamp glow: top-right FIXED inside container, position
+     animation band (sirf andar ke rang ghoomte hain)
+   - cards stage: inset 0, card top/left/width/height % mein
+   - stone: container ke bottom par, chhota (koi scaleY nahi),
+     left tip container ke andar visible, cut nahi
+   - black card: container ke %/cqw mein, stone ke upar
+   Hero height first-screen fit (120svh par bottom chhup raha
+   tha); andar generous fluid padding hai. Header pill/notch
+   approved wala bilkul untouched. Fluid units only.
+   ============================================================ */
+.swap-grid{grid-template-columns:43% 57%;height:100%}
+.visual{container-type:size;overflow:hidden;background:#fff}
+.fluid-bg{display:none} /* extra moving glow layers hata diye — ek hi fixed stamp */
+.stamp{width:122%;height:auto;aspect-ratio:1.08;right:-40%;top:-32%;left:auto;
+ filter:blur(1.1rem) saturate(1.55) url(#fluidWarp);animation:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 56% at 70% 40%,#000 26%,rgba(0,0,0,.5) 50%,transparent 76%);
+ mask-image:radial-gradient(ellipse 60% 56% at 70% 40%,#000 26%,rgba(0,0,0,.5) 50%,transparent 76%)}
+.stage{inset:0;transform:none;perspective:165cqw;perspective-origin:58% 40%}
+.gcard{top:10%;left:5%;width:57%;height:79%;border-radius:3.2cqw;padding:11% 8% 8% 12%}
+.gcard h2{font-size:7.6cqw}
+.pos1{transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(-21cqw) translateX(17%)}
+.pos2{transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(-42cqw) translateX(34%)}
+.pos3{transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(-63cqw) translateX(51%)}
+.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(12cqw) translateX(-7%) translateY(2%)}
+.rock{left:auto;right:-3%;bottom:0;width:86%;transform:none;z-index:45;
+ filter:brightness(1.14) contrast(1.05) saturate(1.08) drop-shadow(0 -.2rem .5rem rgba(3,9,39,.16))}
+.black{right:4%;bottom:15%;width:35cqw;border-radius:2.5cqw;padding:3.3cqw 3.3cqw 3.8cqw}
+.black .num{font-size:4.1cqw}
+.black .chip{width:7.4cqw;height:7.4cqw;border-radius:2cqw}
+.black .chip svg{width:4.1cqw;height:4.1cqw}
+.black h3{font-size:2.9cqw;margin:3.4cqw 0 1.1cqw}
+.black p{font-size:2cqw}
+@media(min-width:901px){
+ .hero{height:calc(100svh - calc(2*var(--stage)));min-height:35rem}
+ .swap-left{padding:clamp(4.5rem,9svh,7rem) clamp(1rem,2vw,2rem) clamp(2.5rem,6svh,4.5rem) clamp(2.5rem,4.5vw,4rem);justify-content:center}
+ .swap-stats{margin-top:clamp(1.5rem,4svh,2.4rem);flex-wrap:nowrap}
+ .swap-stats div{padding:0 clamp(.7rem,1.4vw,1.4rem)}
+ .swap-stats b{font-size:clamp(.95rem,1.3vw,1.2rem);white-space:nowrap}
+ .swap-stats span{font-size:clamp(.66rem,.8vw,.75rem);white-space:nowrap}
+}
+@media(max-width:900px){
+ .swap-grid{grid-template-columns:1fr;height:auto}
+ .visual{height:min(135vw,34rem)}
+ .swap-left{padding:6.5rem 1.5rem 2rem}
+ .gcard h2{font-size:8.6cqw}
+ .black{width:42cqw;bottom:17%}
+ .black p{font-size:2.6cqw}.black h3{font-size:3.6cqw}.black .num{font-size:5cqw}
+}
 </style>
 </head>
 <body>
@@ -660,8 +719,8 @@ body.nav-open .pill-line{height:1px}
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2></article>
   </div>
   <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip" id="blackIcon"></span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
- </div>
   <div class="rock"><img src="assets/rock.webp" width="1600" height="462" fetchpriority="high" decoding="async" alt=""></div>
+ </div>
 </div>
 </section>
 <script>
