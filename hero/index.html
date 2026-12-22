@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlintSyntax — Software, AI Agents & Automation</title>
-<link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/rock-complete.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="assets/flintsyntax-symbol-colour.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -774,6 +774,27 @@ body.nav-open .pill-line{height:1px}
    neeche neela peek deta tha — stage ko bottom se 1.25rem par
    clip kar diya, card bottom wohi 1.25rem upar rehta hai. */
 .stage{clip-path:inset(0 0 1.25rem 0)}
+
+/* ============================================================
+   [AMAN FIX7 2026-12-22] Stone ONLY — baaki sab theek, cards
+   height achi hai, mat chhedo. Stone complete full image:
+   purana asset right side se frame ke bahar ja raha tha
+   (width 118%, right -8%) is liye most-right side incomplete
+   aur straight cut lag raha tha, bottom gap se flat base line
+   dikhti thi. Ab naya complete asset rock-complete.webp:
+   right slope jagged point tak finish (original texture
+   clone), left tip slope, sharp. Stone container ke ANDAR
+   width 100%, right 0, bottom 0 flush section bottom se
+   touch — koi clipping, koi straight cut, full image show.
+   object-fit contain. Cards bottom stone ke peeche slightly
+   tucked barqarar, black card upar. Fluid units.
+   ============================================================ */
+.rock{left:0;right:0;width:100%;bottom:0;transform:none;
+ filter:brightness(1.12) contrast(1.08) saturate(1.05)}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom center}
+@media(max-width:56.25em){
+ .rock{left:0;right:0;width:100%;bottom:0}
+}
 </style>
 </head>
 <body>
@@ -835,7 +856,7 @@ body.nav-open .pill-line{height:1px}
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2></article>
   </div>
   <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip" id="blackIcon"></span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
-  <div class="rock"><img src="assets/rock.webp" width="1600" height="462" fetchpriority="high" decoding="async" alt=""></div>
+  <div class="rock"><img src="assets/rock-complete.webp" width="2030" height="462" fetchpriority="high" decoding="async" alt=""></div>
  </div>
 </div>
 </section>
