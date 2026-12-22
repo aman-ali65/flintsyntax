@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlintSyntax — Software, AI Agents & Automation</title>
-<link rel="preload" as="image" href="assets/rock-complete.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/rock.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="assets/flintsyntax-symbol-colour.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -795,6 +795,11 @@ body.nav-open .pill-line{height:1px}
 @media(max-width:56.25em){
  .rock{left:0;right:0;width:100%;bottom:0}
 }
+/* FIX8: correct original stone (rock-fixed master, left slope to point,
+   right peak high, right runs to edge naturally) — NOT rock-complete */
+.rock{left:0;right:0;width:100%;bottom:0;transform:none;filter:none}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom center}
+@media(max-width:56.25em){.rock{left:0;right:0;width:100%;bottom:0}}
 </style>
 </head>
 <body>
@@ -856,7 +861,7 @@ body.nav-open .pill-line{height:1px}
    <article class="gcard"><canvas class="irid"></canvas><div class="glare"></div><h2>Automation<br>That Removes<br>Manual<br>Work</h2></article>
   </div>
   <aside class="black" id="blackCard"><div class="swap"><div class="num"><span id="blackNum">01</span><span class="chip" id="blackIcon"></span></div><h3 id="blackTitle">Strategy</h3><p id="blackText">Research. Audience Analysis &amp; Insights</p></div></aside>
-  <div class="rock"><img src="assets/rock-complete.webp" width="2030" height="462" fetchpriority="high" decoding="async" alt=""></div>
+  <div class="rock"><img src="assets/rock.webp" width="1775" height="512" fetchpriority="high" decoding="async" alt=""></div>
  </div>
 </div>
 </section>
