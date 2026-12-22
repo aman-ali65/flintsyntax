@@ -833,6 +833,32 @@ body.nav-open .pill-line{height:1px}
 @media(max-width:56.25em){
  .visual{height:min(126.35vw,30.685rem)}
 }
+
+/* ============================================================
+   [AMAN FIX11 2026-12-22] Stone hero ke hisaab se nahi, body
+   ke hisaab se fixed lag raha tha: section height kam honay
+   par stone upar nahi ja raha tha. Root cause: .rock absolute
+   bottom:0 .visual ke andar sahi tha, LEKIN grid row ki
+   min-content height (left content + bari padding) hero
+   height se bari ho jati thi short viewport/zoom par, is liye
+   .visual hero bottom se neeche tak phail jata tha aur stone
+   usi phaili hui height ke bottom par atka rehta tha — hero
+   chhota karo, stone wahi. Fix: grid/visual/left ko hero
+   height ke andar lock (min-height:0, row minmax(0,1fr),
+   visual height:100%), stone explicit absolute bottom:0
+   visual (= hero) bottom se touch. Short height par left
+   padding fluid kam taake stats clip na hon. Baaki untouched.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .swap-grid{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .visual{position:relative;height:100%;min-height:0}
+ .swap-left{min-height:0}
+ .rock{position:absolute;left:0;right:0;width:100%;bottom:0}
+}
+@media(min-width:56.3125em) and (max-height:42rem){
+ .swap-left{padding-top:clamp(3.5rem,8svh,4.5rem);
+  padding-bottom:clamp(2.5rem,6svh,5rem)}
+}
 </style>
 </head>
 <body>
