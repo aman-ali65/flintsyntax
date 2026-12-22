@@ -1075,6 +1075,35 @@ body.nav-open .pill-line{height:1px}
   translate:-50%;width:calc(100vw - 2rem);
   height:clamp(1.5rem,7.7vw,2rem);z-index:4;pointer-events:none}
 }
+/* ============================================================
+   [AMAN FIX19 2026-12-22] Mobile curve hierarchy = desktop.
+   Root cause curves header ke andar ja rahi theen: mobile
+   notch-m ka pocket bottom pill se bohat tang tha (endpoint
+   12.2% width, pill side sirf 5% par), curve pill ke side ko
+   beech height par cross karke white bite andar bana rahi thi.
+   Desktop hierarchy: .hdr absolute z5 > notch z4 pocket pill
+   ke PEECHE, pill fixed z50 sab se UPAR; notch 612 pill 514
+   se 98 chaura (49/side), curve hero top edge se slide karke
+   pill ke BAHAR rehti hai, pocket bottom pill bottom corner
+   ke neeche merge hota hai.
+   Mobile par bhi bilkul wahi: desktop wala .notch SVG hi
+   use hoga (notch-m band), notch hero-width (100vw-2rem),
+   pill 72vw — notch pill se ~77px chaura 390 par (~38/side,
+   desktop 49/side ka mobile scale), curve pill ke bahar
+   slide karke pocket bottom mein merge hoti hai, header ke
+   andar nahi jaati. Content fluid scale down taake tang
+   pill mein logo/CTA/burger fit rahen. Desktop untouched.
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .notch-m{display:none}
+ .hdr .notch{display:block;width:calc(100vw - 2rem);
+  height:2.75rem;top:-1px;z-index:4}
+ .hdr .pill{width:72vw;z-index:50}
+ .logo-flip{width:clamp(4.25rem,22vw,6.5rem)}
+ .hdr .pill .btn{padding:0 .625rem;font-size:.6875rem}
+ .hdr .pill .burger{width:2.25rem;height:2.25rem;flex:none}
+ .pill-top{padding:0 .5rem 0 .875rem;gap:.375rem}
+}
 </style>
 </head>
 <body>
