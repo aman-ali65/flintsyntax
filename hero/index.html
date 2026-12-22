@@ -1125,6 +1125,25 @@ body.nav-open .pill-line{height:1px}
  .hdr .pill{width:82vw;z-index:50}
  .logo-flip{width:clamp(4.625rem,24vw,7.375rem)}
 }
+/* ============================================================
+   [AMAN FIX21 2026-12-22] Mobile curve steep fix (desktop
+   untouched): FIX20 mein curve ka horizontal run sirf ~11px
+   tha 44px depth par (desktop: 56 run / 48 depth) — is liye
+   steep wall/hook ban raha tha. Ab desktop geometry ka
+   mobile scale hai: notch pill se 4.5rem chaura, height
+   2.5rem (shallower), path run 44 / depth 40, lamba gentle
+   cubic horizontal tangent ke saath, dono sides symmetric.
+   Visible top gap phir bhi chhota hai kyunke notch hero se
+   bahar midnight par hai — hero edge se pill side tak 390
+   par ~19px hi hai (yellow mark), curve wahan se smooth
+   slide karke pocket bottom mein merge hoti hai. Hierarchy
+   desktop wali: notch z4 pocket pill ke PEECHE, pill z50
+   UPAR, curves pill ke BAHAR, andar nahi. 4+4 variants
+   prototype karke smoothest chuna hai.
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .notch-m{width:calc(82vw + 4.5rem);height:2.5rem}
+}
 </style>
 </head>
 <body>
@@ -1134,8 +1153,8 @@ body.nav-open .pill-line{height:1px}
     <svg class="notch" viewBox="0 0 612 48" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 C30 0 26 48 56 48 L556 48 C586 48 582 0 612 0 Z" fill="#030927"/>
     </svg>
-    <svg class="notch-m" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0 C9 0 5 44 12 44 L348 44 C355 44 351 0 360 0 Z" fill="#030927"/>
+    <svg class="notch-m" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 C26 0 18 40 44 40 L316 40 C342 40 334 0 360 0 Z" fill="#030927"/>
     </svg>
     <div class="navbg" data-nav-close></div>
     <div class="pill">
