@@ -1,0 +1,1167 @@
+
+/* ============================================================
+   FOUNDATION ONLY — one local HTML file, as Aman asked 2026-12-20:
+   page background = our midnight, one floating section on top,
+   and that section's code LIFTED from the NovaWave page
+   (section.sec.hero.home + its CSS), not rebuilt / not image-edited.
+   Only deliberate changes, marked [CHANGE] below:
+   1. body background + 48px peek framing (CroJungle system)
+   2. logo/name FlintSyntax instead of NovaWave
+   3. hero-art top gap 20px -> 10px (Aman's correction)
+   Hero copy + stats are still NovaWave placeholder, lifted as-is
+   for visual comparison — replace before anything goes live.
+   ============================================================ */
+:root{--blue:#1b4dff;--blue-d:#1238c9;--ink:#0b1020;--text:#4b5563;--muted:#6b7280;--tint:#e8eeff;--line:#e6ebf8;--card:#f7f9ff;--white:#fff;--r:1.25rem;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --page-bg:#030927; /* [CHANGE] our midnight background */}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);font-size:0.9375rem;line-height:1.6;
+  background:var(--page-bg); /* [CHANGE] was NovaWave light gradient */
+  padding:3rem; /* [CHANGE] 40-50px peek on all sides */
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul{list-style:none}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{color:var(--ink);font-weight:700;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2.125rem,4.4vw,3.625rem)}
+.accent{color:var(--blue)}
+.sec{position:relative;background:rgba(255,255,255,.72);border:1px solid #edf1fc;
+  border-radius:2rem; /* [CHANGE] floating-card radius, was 20px */
+  padding:2.5rem 3rem}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* eyebrow + buttons — NovaWave, verbatim */
+.tag{display:inline-block;background:var(--tint);color:var(--blue);font-size:0.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:0.375rem 0.75rem;border-radius:0.5rem;margin-bottom:1.125rem}
+.btn{display:inline-flex;align-items:center;gap:0.625rem;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:0.625rem;padding:0.8125rem 1.375rem;font-size:0.875rem;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.sm{padding:0.625rem 1rem;font-size:0.78125rem}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}.btn.light:hover{color:#fff}
+.btn .play{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:0.6875rem}
+/* header — NovaWave, verbatim */
+.hdr{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.625rem 0 0}
+.logo{display:flex;align-items:center;gap:0.625rem;font-weight:700;font-size:1.25rem;color:var(--ink);letter-spacing:-.02em}.logo svg{width:2rem;height:1.875rem}
+.logo img{width:2rem;height:2rem} /* [CHANGE] FlintSyntax symbol */
+.nav{display:flex;gap:2.5rem;font-size:0.8125rem;font-weight:500;color:var(--ink)}
+.nav a{position:relative;padding:0.375rem 0}.nav a.on{color:var(--blue)}.nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:-0.375rem;height:2px;background:var(--blue);border-radius:2px}
+.nav a:hover{color:var(--blue)}
+.burger{display:none;width:2.625rem;height:2.625rem;border-radius:0.625rem;border:1px solid var(--line);background:#fff;font-size:1.25rem;place-items:center;cursor:pointer}
+/* hero — NovaWave, verbatim except marked */
+.hero{padding:0 3rem;overflow:hidden;background:linear-gradient(135deg,#ffffff,#eef3ff); /* [CHANGE] opaque, warna midnight par grey parta tha */
+  min-height:calc(100vh - 6rem)} /* [CHANGE] first screen = one floating card */
+.hero .hdr{padding-top:1.5rem}
+.hero-in{position:relative;z-index:2;max-width:46%;padding:2.875rem 0 3.5rem}
+.hero-in p{margin:1.25rem 0 1.75rem;max-width:26.875rem;font-size:1rem}
+.hero-in p.sm{max-width:29.375rem}
+.hero-art{position:absolute;right:0;bottom:0;z-index:1;height:calc(100% - 4.375rem);width:auto;max-width:60%;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 12%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 12%);mask-composite:intersect}
+.hero.home .hero-art{height:calc(100% - 0.625rem)} /* [CHANGE] top se sirf 10px, was 20px */
+.btns{display:flex;gap:0.875rem;flex-wrap:wrap}
+.stats{display:flex;margin-top:2.875rem}
+.stats div{padding:0 1.625rem;border-left:1px solid #d5dcef}.stats div:first-child{padding-left:0;border:0}
+.stats b{display:block;font-size:1.375rem;color:var(--ink);font-weight:700;line-height:1.2}.stats span{font-size:0.71875rem;color:var(--muted)}
+/* responsive — NovaWave breakpoints, verbatim where they touch the hero */
+@media(max-width:68.75em){
+ .sec{padding:2rem 1.75rem}.hero{padding:0 1.75rem}.nav{gap:1.375rem}
+ .hero-in{max-width:52%}.hero-art{max-width:54%}
+}
+@media(max-width:47.5em){
+ body{padding:1rem} /* [CHANGE] mobile peek */
+ .hero{min-height:0}
+ .hdr .btn{display:none} /* [CHANGE] mobile par logo se takrata tha */
+ .sec{padding:1.625rem 1.125rem}.hero{padding:0 1.125rem}
+ .burger{display:grid}.nav{display:none;position:absolute;top:4.375rem;left:0;right:0;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:0.875rem;padding:0.5rem 1.125rem;box-shadow:0 0.75rem 1.875rem rgba(20,40,120,.12)}.nav.open{display:flex}.nav a{padding:0.75rem 0;border-bottom:1px solid var(--line)}.nav a:last-child{border:0}.nav a.on:after{display:none}
+ .hero-in{max-width:100%;padding:1.875rem 0 1.25rem}.hero-art{position:relative;max-width:100%;width:calc(100% + 2.25rem);height:auto;margin:0 -1.125rem;-webkit-mask-image:none;mask-image:none}.hero.home .hero-art{height:auto}
+ .stats{flex-wrap:wrap;gap:1.125rem}.stats div{padding:0 1.125rem 0 0;border:0}
+}
+/* ============================================================
+   [CHANGE 2026-12-20] HEADER ONLY — CroJungle docked pill notch.
+   Geometry from hero-exact (Aman-approved): notch SVG 760x56 at
+   card top-centre, concave fillets, midnight fill wrapping the
+   pill; pill 560x64 r22 straddling top edge (top = peek 48 - 19).
+   .hdr keeps its exact original flow height (24 pad + 42 content
+   = 66px) so hero text / image / stats below do not move 1px.
+   Pill is position:fixed (CroJungle's is too) so the card's
+   overflow:hidden cannot clip the part above the top edge.
+   ============================================================ */
+.hdr{height:4.125rem}
+.hdr .notch{position:absolute;top:0;left:50%;translate:-50%;width:47.5rem;height:3.5rem;z-index:4;pointer-events:none;display:block}
+.hdr .pill{position:fixed;z-index:50;left:50%;translate:-50%;top:1.8125rem;
+  width:min(35rem,92vw);height:4rem;border-radius:1.375rem;background:#05081d;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:0.625rem 0.75rem 0.625rem 1.375rem;box-shadow:0 0.625rem 2.125rem rgba(3,9,39,.28)}
+.hdr .pill .logo{height:1.875rem;width:auto;display:block}
+.hdr .pill .right{display:flex;align-items:center;gap:0.625rem}
+.hdr .pill .btn{background:#0944F3;border-color:#0944F3;border-radius:0.875rem;padding:0.8125rem 1.375rem;font-size:0.9375rem}
+.hdr .pill .btn:hover{background:#1238c9;border-color:#1238c9}
+.hdr .pill .burger{display:grid;width:2.75rem;height:2.75rem;border:0;border-radius:0.875rem;background:rgba(255,255,255,.08);color:#fff}
+.hdr .pill .burger span{display:block;width:1.125rem;height:2px;background:#fff;border-radius:2px;position:relative}
+.hdr .pill .burger span::before,.hdr .pill .burger span::after{content:"";position:absolute;left:0;width:1.125rem;height:2px;background:#fff;border-radius:2px}
+.hdr .pill .burger span::before{top:-0.375rem}.hdr .pill .burger span::after{top:0.375rem}
+/* nav links live in the burger dropdown now, CroJungle-style */
+.hdr .nav{display:none;position:fixed;z-index:49;top:6.5rem;left:50%;translate:-50%;
+  width:min(35rem,92vw);flex-direction:column;gap:0;background:#05081d;border-radius:1.125rem;
+  padding:0.625rem 1.375rem;box-shadow:0 1.125rem 2.5rem rgba(3,9,39,.35)}
+.hdr .nav.open{display:flex}
+.hdr .nav a{color:#fff;padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.hdr .nav a:last-child{border:0}
+.hdr .nav a.on{color:#8d9ff7}.hdr .nav a.on:after{display:none}
+.hdr .nav a:hover{color:#8d9ff7}
+@media(max-width:47.5em){
+ .hdr .notch{display:none} /* CroJungle hides notch on mobile */
+ .hdr .pill{top:1.625rem;width:calc(100vw - 2.75rem);height:3.75rem;padding-left:1rem}
+ .hdr .pill .logo{height:1.5625rem}
+ .hdr .pill .btn{display:inline-flex;padding:0.6875rem 1rem;font-size:0.875rem}
+ .hdr .nav{top:6rem;width:calc(100vw - 2.75rem)}
+}
+/* [FINAL] gentle float on image layer only — transform, no layout shift;
+   moves down only so the 10px top gap never collapses */
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(0.4375rem)}}
+.hero-art{animation:heroFloat 9s ease-in-out infinite;will-change:transform}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none}}
+/* ============================================================
+   [FIX 2026-12-20] Header matched to CroJungle's actual CSS
+   (fetched live): stage pad clamp(24px,2.5vw,54px), card 95%
+   max-1900 r35 no border, nav font clamp(13px,1.05vw,16px),
+   bar 34em x 4em r1.4em, top = stage-pad - 19px, logo .95em,
+   CTA .82em uppercase pad 1.085em/1.35em r.7em, toggle 2.6em
+   r.55em. Hero height 110vh per Aman.
+   ============================================================ */
+:root{--stage:clamp(1.5rem,2.5vw,3.375rem)}
+body{padding:var(--stage) 0}
+.hero{width:95%;max-width:118.75rem;margin-inline:auto;border:0;border-radius:2.1875rem;
+  height:110vh;min-height:40rem;display:flex;flex-direction:column}
+.hero-in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:1.5rem 0 4rem;max-width:44%}
+.hero-art{top:0.625rem;bottom:0;height:calc(100% - 0.625rem);width:62%;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%);mask-image:linear-gradient(to right,transparent,#000 7%)}
+.hdr .pill{font-size:clamp(0.8125rem,1.05vw,1rem);top:calc(var(--stage) - 1.1875rem);
+  width:min(34em,calc(100vw - 2rem));height:4em;border-radius:1.4em;background:#080429;
+  padding:0 .75em 0 1.3em;gap:.45em;box-shadow:0 1rem 3.125rem rgba(0,0,0,.5)}
+.hdr .pill .logo{height:1.3em}
+.hdr .pill .right{gap:.45em}
+.hdr .pill .btn{font-size:.82em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:1.085em 1.35em;border-radius:.7em;line-height:1}
+.hdr .pill .burger{width:2.6em;height:2.6em;border-radius:.55em;background:#1c1447}
+.hdr .pill .burger span,.hdr .pill .burger span::before,.hdr .pill .burger span::after{width:1.05em;height:1.5px}
+.hdr .pill .burger span::before{top:-0.3125rem}.hdr .pill .burger span::after{top:0.3125rem}
+.hdr .nav{top:calc(var(--stage) + 3.25rem);width:min(34em,calc(100vw - 2rem));font-size:clamp(0.8125rem,1.05vw,1rem);background:#080429;border-radius:1.4em}
+@media(max-width:56.25em){.hdr .notch{display:none}}
+@media(max-width:47.5em){
+ body{padding:1rem 0}
+ .hero{width:calc(100% - 2rem);height:auto;min-height:0;border-radius:1.75rem}
+ .hdr .pill{top:1rem;width:calc(100vw - 2.75rem);height:4em;padding-left:1em}
+ .hdr .pill .logo{height:1.15em}
+ .hdr .pill .btn{padding:.94em 1.1em;font-size:.78em}
+ .hdr .nav{top:5.25rem;width:calc(100vw - 2.75rem)}
+ .hero-in{padding:1.875rem 0 1.25rem;max-width:100%}
+ .hero-art{top:auto;height:auto;width:calc(100% + 2.25rem)}
+}
+/* [MATCH 2026-12-20] Aman screenshot proportions (1366 wide: peek34=2.5%,
+   pill478=35% h66, notch pocket522 clearance22/side, pill top12).
+   Side peek reduced per Aman; white border removed; height 110vh kept. */
+:root{--stage:1.75rem}
+body{padding:var(--stage) 0}
+.sec.hero{border:none!important;outline:none;box-shadow:none}
+.hero{width:calc(100% - 3.5rem);max-width:118.75rem;height:110vh}
+.hdr .notch{width:34.5rem;height:3.375rem}
+.hdr .pill{top:0.5rem;width:min(31.25rem,calc(100vw - 2rem));height:4rem;border-radius:1.25rem;
+  padding:0 0.625rem 0 1.5rem;box-shadow:none}
+.hdr .pill .logo{height:1.25rem}
+.hdr .pill .right{gap:0.5rem}
+.hdr .pill .btn{font-size:0.78125rem;padding:0.875rem 1.25rem;border-radius:0.6875rem}
+.hdr .pill .burger{width:2.625rem;height:2.625rem;border-radius:0.6875rem}
+.hdr .nav{top:5.125rem;width:min(31.25rem,calc(100vw - 2rem))}
+@media(max-width:47.5em){
+ :root{--stage:1rem}
+ .hero{width:calc(100% - 2rem)}
+ .hdr .pill{top:0.875rem;width:calc(100vw - 2rem);height:3.75rem}
+ .hdr .nav{top:5.25rem;width:calc(100vw - 2rem)}
+ .hero-in{padding-top:4rem}
+}
+
+/* [HEADER PERFECT 2026-12-20] CroJungle TwoStepNav system, fetched live:
+   page bg lifted to deep indigo #1d2a63 (their #312252) so near-black pill
+   #04061a (their #080429) is DISTINCT; menu = bar itself expands
+   500px->760px, bottom grid-rows 0->1fr .75s delay .25, overlay blur,
+   big uppercase links, toggle 2 bars -> X. Hero geometry untouched. */
+.navbg{position:fixed;inset:0;z-index:48;background:rgba(4,5,10,.55);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.625,.05,0,1),visibility .5s}
+body.nav-open .navbg{opacity:1;visibility:visible}
+.hdr .pill{flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;
+  background:#04061a;border:1px solid rgba(141,159,247,.22);border-radius:1.25rem;padding:0;
+  box-shadow:0 0.625rem 2.125rem rgba(4,6,26,.35);overflow:hidden;
+  transition:width .75s cubic-bezier(.625,.05,0,1) .2s}
+body.nav-open .hdr .pill{width:min(47.5rem,calc(100vw - 3.5rem));transition:width .5s cubic-bezier(.625,.05,0,1) 0s}
+.pill-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4rem;padding:0 0.625rem 0 1.5rem;flex:none}
+.hdr .pill .logo{height:1.6875rem}
+.pill-line{height:1px;background:rgba(255,255,255,.14);margin:0 0.5rem;opacity:0;transition:opacity .5s}
+body.nav-open .pill-line{opacity:1;transition-delay:.1s}
+.pill-bottom{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.625,.05,0,1) 0s}
+body.nav-open .pill-bottom{grid-template-rows:1fr;transition:grid-template-rows .75s cubic-bezier(.625,.05,0,1) .25s}
+.pill-bottom-in{overflow:hidden;min-height:0}
+.pill-menu{display:flex;gap:1.5rem;padding:1.5rem;opacity:0;transform:translateY(2rem);transition:all .5s cubic-bezier(.625,.05,0,1) 0s}
+body.nav-open .pill-menu{opacity:1;transform:none;transition:all .75s cubic-bezier(.625,.05,0,1) .5s}
+.pill-links{flex:1;list-style:none}
+.pill-links a{display:block;padding:0.25rem 0;color:#fff}
+.pill-links .eye{display:block;font-size:0.8125rem;font-weight:500;opacity:.65;line-height:1.2}
+.pill-links .big{display:block;font-family:Oswald,'Arial Narrow',sans-serif;font-size:2.875rem;font-weight:600;
+  text-transform:uppercase;line-height:1.04;letter-spacing:.005em;transition:color .3s}
+.pill-links a:hover .big,.pill-links a:hover .eye{color:#8e7dfc;opacity:1}
+.pill-visual{flex:0 0 38%;display:flex;flex-direction:column;gap:1rem}
+.pill-visual img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:0.75rem}
+.pill-small{display:flex;flex-wrap:wrap;gap:0.375rem 1.125rem}
+.pill-small a{color:rgba(255,255,255,.75);font-size:0.84375rem;font-weight:500}
+.pill-small a:hover{color:#8e7dfc}
+.hdr .pill .burger{background:#1a2456;position:relative}
+.hdr .pill .burger:hover{background:#24337a}
+.hdr .pill .burger span{width:1.5rem;height:2px;transition:transform .5s cubic-bezier(.625,.05,0,1),background .2s;transform:translateY(-0.25rem)}
+.hdr .pill .burger span::before{display:none}
+.hdr .pill .burger span::after{width:1.5rem;height:2px;top:0.5rem;transition:transform .5s cubic-bezier(.625,.05,0,1),background .2s}
+body.nav-open .hdr .pill .burger span{transform:translateY(0) rotate(45deg);background:#8e7dfc}
+body.nav-open .hdr .pill .burger span::after{transform:translateY(-0.5rem) rotate(-90deg);background:#8e7dfc}
+.hdr .nav{display:none!important}
+@media(max-width:47.5em){
+ .pill-top{height:3.75rem;padding-left:1.125rem}.hdr .pill .logo{height:1.4375rem}
+ body.nav-open .hdr .pill{width:calc(100vw - 2rem)}
+ .pill-menu{padding:1.25rem}.pill-visual{display:none}.pill-links .big{font-size:2.375rem}
+}
+@media(prefers-reduced-motion:reduce){.hdr .pill,.pill-bottom,.pill-menu,.navbg{transition:none}}
+
+/* [MOCKUP 2026-12-20] approved image: midnight #030927 restored,
+   header fitted into notch, peek 28px, 110vh, no white border.
+   Logo: text only at top; on scroll text 3D-rotates up/out and
+   FS icon rises from below into its place (never both together);
+   reverse at top. */
+body{background:#030927}
+.hdr .pill{background:#04061a}
+.logo-flip{display:block;width:9.25rem;height:2.125rem;perspective:37.5rem;flex:none;
+  transition:width .7s cubic-bezier(.625,.05,0,1)}
+.logo-cube{position:relative;display:block;width:100%;height:100%;
+  transform-style:preserve-3d;transition:transform .7s cubic-bezier(.625,.05,0,1)}
+.logo-face{position:absolute;inset:0;display:flex;align-items:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.logo-text{font-size:1.3125rem;font-weight:700;letter-spacing:-.02em;color:#fff;
+  transform:translateZ(1.0625rem);white-space:nowrap}
+.logo-icon{transform:rotateX(-90deg) translateZ(1.0625rem)}
+.logo-icon img{height:2rem;width:auto;display:block}
+body.logo-scrolled .logo-flip{width:2.625rem}
+body.logo-scrolled .logo-cube{transform:rotateX(90deg)}
+@media(max-width:47.5em){.logo-flip{width:8.25rem}.logo-text{font-size:1.1875rem}
+  body.logo-scrolled .logo-flip{width:2.375rem}}
+@media(prefers-reduced-motion:reduce){.logo-flip,.logo-cube{transition:none}}
+
+@media(max-width:47.5em){.hdr .pill{width:calc(100vw - 2rem);max-width:calc(100vw - 2rem)}
+ .pill-top{padding:0 0.5rem 0 1.125rem;gap:0.5rem}.logo-flip{width:7.75rem}
+ .hdr .pill .btn{padding:0.75rem 0.875rem;font-size:0.71875rem}.hdr .pill .burger{width:2.5rem;height:2.5rem}}
+
+/* [CRITICAL FIX 2026-12-20] Aman red circles: notch sides not merging,
+   white border around card, content not Y-centred.
+   Root causes: old notch SVG was a 792x67 path squeezed into 552x54
+   (preserveAspectRatio=none) so fillets distorted into white humps;
+   pill had a violet border + huge blur shadow making it float instead
+   of merge; hero gradient edge read as a white/light border;
+   .hdr took 66px flow height + asymmetric padding pushed copy off-centre.
+   Fix: purpose-drawn 620x64 notch (1:1, 36px concave fillets, pocket
+   548 wide = pill 500 + 24px clearance/side, 20px below pill),
+   pill border/shadow removed, card solid white border/outline/shadow
+   none, header absolute so copy centres on the card's Y axis. */
+.sec,.sec.hero{border:0!important;outline:0!important;box-shadow:none!important}
+.hero{background:#fff}
+.hdr{position:absolute;top:0;left:0;right:0;height:0;z-index:5}
+.hdr .notch{top:-1px;left:50%;translate:-50%;width:38.75rem;height:3.25rem;z-index:4}
+.hdr .pill{border:0;box-shadow:none;left:50%;translate:-50%}
+.hero-in{flex:1;justify-content:center;padding:0}
+.hero-art{right:-2px;width:calc(62% + 2px);top:0.625rem;height:calc(100% - 0.1875rem);
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,transparent,#000 3.375rem);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 7%),linear-gradient(to bottom,transparent,#000 3.375rem);
+ mask-composite:intersect}
+@media(max-width:47.5em){
+ .hdr .notch{display:none}
+ .hero-in{padding:5.25rem 0 1.25rem}
+ .hero-art{right:auto;width:calc(100% + 2.25rem);top:auto;height:auto}
+}
+/* [PIXEL 2026-12-20] Measured Aman CroJungle screenshot 1366px:
+   peek34, pill x439-926 (487w) top12 bottom72 (60h), CTA 762-908x24-60,
+   burger ~878-914, logo x458, notch pocket x404-962 (558w, 35 clearance/side)
+   pocket bottom y80 (8 below pill), card top y34.
+   Scaled x1.054 to 1440: pill 514w, pocket 588, clearance 37/side.
+   Aman: pill height content-fit -> 56px; wordmark from kit
+   (Flint white / Syntax violet); FS icon bigger 38px. */
+.hdr .notch{width:42.25rem;height:2.75rem;top:-1px}
+.hdr .pill{top:0.625rem;width:min(32.125rem,calc(100vw - 2rem));border-radius:1.25rem}
+.pill-top{height:3.5rem;padding:0 0.5625rem 0 1.25rem}
+.logo-flip{width:8.25rem;height:2rem}
+.logo-text img{height:1.3125rem;width:auto;display:block}
+.logo-icon img{height:2.375rem}
+body.logo-scrolled .logo-flip{width:3rem}
+.hdr .pill .btn{height:2.375rem;padding:0 1.125rem;display:inline-flex;align-items:center;font-size:0.75rem;border-radius:0.625rem}
+.hdr .pill .burger{width:2.375rem;height:2.375rem;border-radius:0.625rem}
+@media(max-width:47.5em){.pill-top{height:3.375rem}.logo-flip{width:7.375rem}.logo-text img{height:1.1875rem}.logo-icon img{height:2.125rem}}
+/* [PILL CENTER 2026-12-20] Aman: pill mein top padding kam, bottom zyada.
+   Root cause: .pill column-flex par purana gap:.45em reh gaya tha, jo
+   pill-top / pill-line / pill-bottom ke darmiyan ~7px+7px extra dark
+   jagah neeche jod raha tha (pill 70.6px, content sirf upar 56px mein).
+   Fix: gap 0, band halat mein pill-line height 0 (khulne par 1px),
+   taake pill height = pill-top 56px content-fit aur logo/icon/CTA/burger
+   ke top/bottom gaps bilkul barabar hon. Wordmark artwork viewBox mein
+   ~1px neeche hai, is liye halka sa upar shift. */
+.hdr .pill{gap:0}
+.pill-line{height:0}
+body.nav-open .pill-line{height:1px}
+.logo-text img{transform:translateY(-1px)}
+/* [CURVES 2026-12-20] Remaining 20%: old notch was two quadratic
+   segments meeting at a vertical tangent (44,22) — that kink made
+   the white humps bulge at both sides and the pocket read too deep.
+   CroJungle reference: one continuous sweep, horizontal tangent at
+   the card top edge, steepening through the middle, flattening
+   into the pocket bottom; pocket bottom only a few px below pill.
+   New notch: tight 28px top fillet + 14px bottom corner per side,
+   690x42, pocket bottom 42..648, depth 42 vs 44, no bulge kink. */
+.hdr .notch{width:43.125rem;height:2.625rem;top:-1px}
+@media(max-width:56.25em){.hdr .notch{display:none}}
+/* [NARROW+LOGO 2026-12-20] Aman: left/right se 1/2 inch zyada hai,
+   kam karo; text logo bara karo taake parh sakain.
+   Pocket 606 -> 558px (48px = ~1/2 inch total kam, clearance
+   46 -> 22px/side, curves pill ke qareeb), notch 690 -> 642 wide,
+   fillet/bottom-corner waisay hi 28/14. Wordmark 21 -> 27px,
+   logo-flip 132 -> 142 wide, pill height 56 content-fit waisi hi. */
+.hdr .notch{width:40.125rem;height:2.625rem;top:-1px}
+.logo-flip{width:8.875rem}
+.logo-text img{height:1.6875rem}
+@media(max-width:47.5em){.logo-flip{width:8rem}.logo-text img{height:1.5rem}}
+@media(max-width:56.25em){.hdr .notch{display:none}}
+/* [NARROW2+BOTTOM 2026-12-20] Aman: left/right abhi bhi 15px zyada,
+   bottom curve sahi nahi lag rahi. Pocket 558 -> 528px (15px/side
+   aur kam, clearance 22 -> 7px/side), notch 642 -> 612 wide.
+   Bottom corners: 14px tight radius -> 22px wide elliptical sweep
+   (Q28 42 50 42) taake pocket bottom CroJungle reference jaisa
+   smooth/shallow flatten ho, safed hump ka point khatam. Pill/logo
+   bilkul unchanged. */
+.hdr .notch{width:38.25rem;height:3rem;top:-1px}
+@media(max-width:56.25em){.hdr .notch{display:none}}
+/* [SLIDE CURVE 2026-12-20] Aman marked image: yellow = excess spacing
+   beside pill top corners (remove), red dotted = desired curve —
+   smooth slide, NOT steep 90-degree cut. Old path was two quadratics
+   meeting at a vertical tangent (x28) = steep wall beside pill.
+   New path: ONE long cubic bezier per side, horizontal tangent at
+   card top edge, gradual slide steepening mid-way, flattening with
+   horizontal tangent into pocket bottom (bottom radius built into
+   the bezier). Pocket bottom 56..556 tight to pill (514 wide,
+   7px clearance/side at bottom), no yellow block beside pill. */
+.hdr .notch{width:38.25rem;height:3rem;top:-1px}
+@media(max-width:56.25em){.hdr .notch{display:none}}
+
+@property --wash{syntax:'<number>';inherits:false;initial-value:0}
+:root{--s:min(1,calc(100vw/90rem),calc(100vh/56.25rem))}
+*{margin:0;padding:0;box-sizing:border-box}
+
+.swap-grid{height:100%;position:relative;z-index:1;display:grid;grid-template-columns:44% 56%;overflow:hidden;position:relative;background:#fff}
+.swap-left{padding:calc(5.625rem*var(--s)) calc(1.25rem*var(--s)) calc(3.75rem*var(--s)) calc(4rem*var(--s));display:flex;flex-direction:column;justify-content:center;z-index:5}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:calc(0.8125rem*var(--s));letter-spacing:.18em;font-weight:700;color:#062a9e;background:linear-gradient(90deg,#dfe7ff,#eef1ff);border:1px solid #c3d0fb;box-shadow:0 0.375rem 1.125rem rgba(9,68,243,.12);align-self:flex-start;padding:calc(0.6875rem*var(--s)) calc(1.125rem*var(--s));border-radius:6.1875rem}
+.swap-left h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(4.75rem*var(--s));line-height:.99;letter-spacing:.012em;color:#0a0f2e;margin:calc(1.625rem*var(--s)) 0 calc(1.25rem*var(--s))}
+.swap-left h1 span{color:#0944F3}
+.swap-left p{color:#39415f;font-size:calc(1.21875rem*var(--s));font-weight:500;line-height:1.65;letter-spacing:-.01em;max-width:calc(29.375rem*var(--s))}
+.swap-btns{display:flex;gap:calc(0.875rem*var(--s));margin-top:calc(2rem*var(--s));flex-wrap:wrap}
+.swap-btn{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.09em;padding:calc(1.125rem*var(--s)) calc(1.875rem*var(--s));border-radius:calc(1rem*var(--s));font-weight:700;font-size:calc(0.875rem*var(--s));box-shadow:0 0.75rem 1.625rem rgba(10,15,46,.16)}
+.swap-btn.dark{background:#0a0f2e;color:#fff}.swap-btn.light{border:1.5px solid #dfe4f5;color:#0a0f2e}
+.swap-note{font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-top:calc(2.25rem*var(--s));font-size:calc(0.75rem*var(--s));color:#8a90ad;letter-spacing:.06em}
+
+/* ===== RIGHT VISUAL — React Bits port =====
+   Inside-card fluid: Iridescence (reactbits.dev) core shader ported to vanilla WebGL.
+   Glare/tilt: TiltedCard spirit. Glass edge: GlassSurface spirit.
+   Background: 4 positioned colour layers (Aman: 3-4 colours, positioned, not one). */
+.visual{position:relative;overflow:hidden;background:#fff}
+/* Multicolour fluid glow behind cards only — feathered into the white card on
+   every edge (mask), so there is no bluish section slab / split-background feel */
+.fluid-bg{position:absolute;inset:-12%;z-index:1;filter:blur(2.875rem) saturate(1.25);opacity:.45;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 56% at 74% 44%,#000 28%,rgba(0,0,0,.5) 52%,transparent 74%);
+ mask-image:radial-gradient(ellipse 60% 56% at 74% 44%,#000 28%,rgba(0,0,0,.5) 52%,transparent 74%)}
+.fluid-bg i{position:absolute;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
+.fluid-bg i:nth-child(1){width:62%;height:58%;right:-8%;top:-14%;background:radial-gradient(circle at 40% 40%,#b5adfd,rgba(181,173,253,0) 68%);animation:drift1 16s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(2){width:58%;height:64%;right:-16%;top:22%;background:radial-gradient(circle at 45% 45%,#0029bd,rgba(0,41,189,0) 68%);animation:drift2 19s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(3){width:52%;height:50%;left:16%;top:-18%;background:radial-gradient(circle at 50% 50%,#b9c1fe,rgba(185,193,254,0) 68%);animation:drift3 14s ease-in-out infinite alternate}
+.fluid-bg i:nth-child(4){width:56%;height:56%;right:2%;bottom:-22%;background:radial-gradient(circle at 50% 50%,#001895,rgba(0,24,149,0) 70%);animation:drift1 21s ease-in-out infinite alternate-reverse}
+.fluid-bg i:nth-child(5){width:44%;height:44%;left:-6%;bottom:6%;background:radial-gradient(circle at 50% 50%,#CBD3FB,rgba(203,211,251,0) 70%);animation:drift2 15s ease-in-out infinite alternate-reverse}
+.fluid-bg i:nth-child(6){width:40%;height:42%;left:38%;top:38%;background:radial-gradient(circle at 50% 50%,#8291d4,rgba(130,145,212,0) 70%);animation:drift3 18s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1) rotate(0deg)}to{transform:translate(-9%,11%) scale(1.18) rotate(24deg)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-12%,-8%) scale(.92)}}
+@keyframes drift3{from{transform:translate(0,0) scale(.94)}to{transform:translate(11%,13%) scale(1.16)}}
+/* Stamp-like colour patch (Aman 2026-12-21): NOT a circle — irregular blob,
+   4 sharp colours, borders so blurry the edge cannot be found. Jugad placement:
+   top-right corner spilling down the right side, UNDER all cards. */
+.stamp{position:absolute;z-index:1;width:calc(51.25rem*var(--s));height:calc(47.5rem*var(--s));right:calc(-14.375rem*var(--s));top:calc(-15.9375rem*var(--s));
+ pointer-events:none;opacity:.98;overflow:hidden;
+ border-radius:58% 42% 55% 45%/44% 58% 42% 56%;
+ background:
+  radial-gradient(ellipse 34% 26% at 30% 30%,#b9c1fe 0 42%,rgba(185,193,254,0) 72%),
+  radial-gradient(ellipse 38% 30% at 58% 22%,#b5adfd 0 40%,rgba(181,173,253,0) 72%),
+  radial-gradient(ellipse 36% 34% at 82% 38%,#0029bd 0 42%,rgba(0,41,189,0) 74%),
+  radial-gradient(ellipse 40% 32% at 46% 52%,#8291d4 0 40%,rgba(130,145,212,0) 72%),
+  radial-gradient(ellipse 38% 36% at 74% 68%,#001895 0 42%,rgba(0,24,149,0) 74%),
+  radial-gradient(ellipse 30% 26% at 24% 72%,#b5adfd 0 40%,rgba(181,173,253,0) 70%),
+  linear-gradient(115deg,#b9c1fe 0%,#b5adfd 28%,#8291d4 52%,#0029bd 76%,#001895 100%);
+ filter:blur(calc(0.875rem*var(--s))) saturate(1.55) url(#fluidWarp);
+ -webkit-mask-image:radial-gradient(ellipse 78% 72% at 68% 42%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
+ mask-image:radial-gradient(ellipse 78% 72% at 68% 42%,#000 30%,rgba(0,0,0,.55) 55%,transparent 82%);
+ animation:stampDrift 14s ease-in-out infinite alternate}
+.stamp::before{content:"";position:absolute;inset:-25%;
+ background:conic-gradient(from 210deg at 62% 42%,#b9c1fe,#b5adfd 18%,#0029bd 38%,#8291d4 55%,#001895 72%,#b5adfd 88%,#b9c1fe);
+ filter:blur(2.125rem) saturate(1.45);opacity:.75;
+ animation:stampSwirl 26s linear infinite}
+.stamp::after{content:"";position:absolute;inset:-15%;
+ background:
+  radial-gradient(ellipse 26% 18% at 38% 34%,rgba(185,193,254,.95) 0 45%,rgba(185,193,254,0) 72%),
+  radial-gradient(ellipse 24% 20% at 72% 30%,rgba(0,41,189,.9) 0 45%,rgba(0,41,189,0) 72%),
+  radial-gradient(ellipse 28% 22% at 56% 62%,rgba(181,173,253,.9) 0 42%,rgba(181,173,253,0) 72%);
+ filter:blur(1rem);
+ animation:stampDrift 11s ease-in-out infinite alternate-reverse}
+@keyframes stampSwirl{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.08)}}
+@keyframes stampDrift{from{transform:rotate(16deg) translate(0,0) scale(1)}to{transform:rotate(21deg) translate(-1.375rem,1.125rem) scale(1.06)}}
+/* Stage shifted down 20% of card height (84.8% x .2 = ~17% of visual) so
+   cards tuck behind the rock (z45) instead of floating above it */
+.stage{position:absolute;inset:0;z-index:2;transform:translate(calc(-1rem*var(--s)),calc(1.5rem*var(--s) + 17%));perspective:calc(71.875rem*var(--s));perspective-origin:58% 40%}
+/* Card height +15% (84.8% -> 97.5%), extended upward only: top moved up
+   by the same 12.7% so the bottom stays tucked behind the rock */
+.gcard{position:absolute;top:-5.7%;left:-1%;width:62%;height:97.5%;border-radius:calc(1.5rem*var(--s));
+ padding:13% 9% 10% 13%;color:#fff;transform-origin:50% 50%;overflow:hidden;isolation:isolate;
+ background:linear-gradient(155deg,#1a56f5 0%,#0944F3 42%,#062a9e 100%);
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
+   inset -1.125rem 0 2.125rem rgba(255,255,255,.10),1.375rem 2.375rem 4.375rem rgba(6,34,158,.30);
+ transition:transform 1.05s cubic-bezier(.22,.9,.26,1),opacity .8s ease,filter 1.05s ease,--wash 1.05s ease;
+ will-change:transform,opacity}
+.gcard canvas.irid{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.88;pointer-events:none}
+/* TiltedCard-style glare sweep */
+.gcard .glare{position:absolute;inset:-40%;z-index:1;pointer-events:none;
+ background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);
+ transform:translateX(-55%);animation:glareSweep 7s ease-in-out infinite}
+@keyframes glareSweep{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+/* soft top light, glass feel */
+.gcard::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 34%),
+            linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0) 26%)}
+.gcard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(160deg,rgba(203,211,251,var(--wash,0)),rgba(141,159,247,calc(var(--wash,0)*.85)) 55%,rgba(78,116,245,calc(var(--wash,0)*.55)));
+ transition:opacity 1.05s ease;opacity:1}
+.gcard h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:calc(3.5rem*var(--s));line-height:1.04;letter-spacing:.02em;position:relative;z-index:2;
+ text-shadow:0 2px 1.125rem rgba(3,9,39,.25)}
+/* skewed / tilted stack like NovaWave panels */
+.pos0{--wash:0;filter:brightness(.88) saturate(1.22) contrast(1.06);
+ transform:rotateY(-21deg) rotateZ(-.4deg) skewY(-.3deg) translateZ(0);opacity:1;z-index:40}
+.pos1{--wash:.30;filter:brightness(1.06) saturate(.92);
+ transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(calc(-9.375rem*var(--s))) translateX(16%);opacity:.97;z-index:30}
+.pos2{--wash:.48;filter:brightness(1.16) saturate(.78);
+ transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(calc(-18.75rem*var(--s))) translateX(32%);opacity:.92;z-index:20}
+.pos3{--wash:.64;filter:brightness(1.28) saturate(.62);
+ transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(calc(-28.125rem*var(--s))) translateX(48%);opacity:.86;z-index:10}
+.pos1 h2{opacity:.14}.pos2 h2,.pos3 h2{opacity:0}
+.gcard h2{transition:opacity .7s ease}
+.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(calc(5.625rem*var(--s))) translateX(-7%) translateY(calc(0.875rem*var(--s)));opacity:0;z-index:50}
+.noanim{transition:none!important}
+/* Original big rock (Aman: pehle wali bari rock hi achhi thi), left corner
+   finished to a point in the asset; right side runs off the visual edge */
+.rock{position:absolute;left:-4%;width:130%;bottom:0;z-index:45;pointer-events:none;line-height:0;transform:scaleY(1.38);transform-origin:bottom;filter:brightness(1.22) contrast(1.06) saturate(1.12) drop-shadow(0 -0.1875rem 0.5rem rgba(3,9,39,.18))}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom;display:block}
+.black{position:absolute;right:2.5%;bottom:10%;width:calc(15.75rem*var(--s));z-index:60;background:#070b24;color:#fff;
+ border-radius:calc(1.125rem*var(--s));padding:calc(1.5rem*var(--s)) calc(1.5rem*var(--s)) calc(1.75rem*var(--s));box-shadow:0 1.875rem 3.75rem rgba(3,9,39,.45);animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.5rem)}}
+.black .num{font-family:'JetBrains Mono',monospace;font-size:calc(1.875rem*var(--s));font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.black .chip{width:calc(3.375rem*var(--s));height:calc(3.375rem*var(--s));border-radius:calc(0.9375rem*var(--s));background:linear-gradient(145deg,#1a56f5,#062a9e);display:grid;place-items:center;box-shadow:0 0.625rem 1.5rem rgba(9,68,243,.45)}.black .chip svg{width:calc(1.875rem*var(--s));height:calc(1.875rem*var(--s))}
+.black h3{font-family:Inter,sans-serif;font-weight:700;font-size:calc(1.3125rem*var(--s));margin:calc(1.625rem*var(--s)) 0 calc(0.5rem*var(--s))}
+.black p{color:#aab2d6;font-size:calc(0.90625rem*var(--s));line-height:1.5}
+.black .swap{transition:opacity .45s ease,transform .45s ease}
+.black.swap-out .swap{opacity:0;transform:translateY(0.625rem)}
+@media(max-width:56.25em){:root{--s:.62}.swap-grid{grid-template-columns:1fr;height:auto;min-height:0}.swap-left h1{font-size:3.125rem}.visual{height:33.75rem}.stage{transform:translate(calc(-1rem*var(--s)),calc(1.5rem*var(--s) + 10%))}.swap-left{padding:3rem 1.75rem 1.75rem}.gcard{width:70%}.black{width:13.125rem}.swap-left p{font-size:0.9375rem}.swap-btn{font-size:0.75rem;padding:0.8125rem 1.25rem}.eyebrow{font-size:0.59375rem;padding:0.5rem 0.75rem;letter-spacing:.12em;white-space:nowrap}.swap-note{font-size:0.625rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* [SWAP 2026-12-21] hero-layers composition inside approved hero-final
+   framing: header pill/notch/menu/flip above untouched; hero card keeps
+   110vh + midnight peek; content grid fills the card. */
+.hero{padding:0;display:block}
+.swap-stats{display:flex;margin-top:calc(2.375rem*var(--s));flex-wrap:wrap}
+.swap-stats div{padding:0 calc(1.375rem*var(--s));border-left:1px solid #d5dcef}
+.swap-stats div:first-child{padding-left:0;border:0}
+.swap-stats b{display:block;font-size:calc(1.1875rem*var(--s));color:#0a0f2e;font-weight:700;line-height:1.2}
+.swap-stats span{font-size:calc(0.71875rem*var(--s));color:#6b7280}
+@media(max-width:56.25em){.swap-grid{height:auto}.visual{height:33.75rem}}
+.gcard h2{color:#fff}.black h3{color:#fff}
+/* [FIX 2026-12-21] Aman: (1) stone upar ja raha tha — 6vh lift hata diya,
+   stone ab section ke bottom-right corner par FIXED hai (bottom:0;right:0),
+   cards ka bottom stone ke peeche tucked rehta hai, black card stone ke
+   upar baitha hai aur pehli screen mein poora dikhta hai.
+   (2) Header 80%/100% zoom masla: content --s se scale hota tha lekin
+   header/frame fixed px thay, is liye chhoti laptop screen (1366x768)
+   par picture sirf 80% zoom par fit hoti thi. Ab header pill/notch/
+   logo/menu aur frame peek bhi usi fluid scale (--hs) par hain:
+   1366x768 -> .853, 1280x720 -> .80, 1440x900 aur bari screen -> 1
+   (approved design bilkul unchanged). <=900px mobile rules untouched. */
+/* Rock moved out of .visual to .swap-grid level: same size/place
+   (130% of 56% visual = ~73% of grid, bottom-right fixed) but no longer
+   clipped at the visual column edge, so its finished left tip/slope is
+   fully visible inside the section instead of an abrupt sharp cut. */
+/* Aman: stone thora 30px right shift taake sahi lage (bottom fixed,
+   left tip still inside section, cut nahi) */
+.rock{left:auto;right:-1.875rem;bottom:0;width:73%}
+.black{bottom:12%}
+.stage{transform:translate(calc(-1rem*var(--s)),calc(1.5rem*var(--s) + 13%))}
+@media(min-width:56.3125em){
+ :root{--hs:min(1,calc(100vw/90rem),calc(100vh/56.25rem));--stage:calc(1.75rem*var(--hs))}
+ body{padding:var(--stage) 0}
+ .hero{width:calc(100% - calc(3.5rem*var(--hs)));border-radius:calc(2.1875rem*var(--hs))}
+ .hdr .notch{width:calc(38.25rem*var(--hs));height:calc(3rem*var(--hs))}
+ .hdr .pill{top:calc(0.625rem*var(--hs));width:min(calc(32.125rem*var(--hs)),calc(100vw - 2rem));border-radius:calc(1.25rem*var(--hs))}
+ body.nav-open .hdr .pill{width:min(calc(47.5rem*var(--hs)),calc(100vw - calc(3.5rem*var(--hs))))}
+ .pill-top{height:calc(3.5rem*var(--hs));padding:0 calc(0.5625rem*var(--hs)) 0 calc(1.25rem*var(--hs));gap:calc(1rem*var(--hs))}
+ .hdr .pill .right{gap:calc(0.5rem*var(--hs))}
+ .logo-flip{width:calc(8.875rem*var(--hs));height:calc(2rem*var(--hs));perspective:calc(37.5rem*var(--hs))}
+ .logo-text{transform:translateZ(calc(1.0625rem*var(--hs)))}
+ .logo-text img{height:calc(1.6875rem*var(--hs))}
+ .logo-icon{transform:rotateX(-90deg) translateZ(calc(1.0625rem*var(--hs)))}
+ .logo-icon img{height:calc(2.375rem*var(--hs))}
+ body.logo-scrolled .logo-flip{width:calc(3rem*var(--hs))}
+ .hdr .pill .btn{height:calc(2.375rem*var(--hs));padding:0 calc(1.125rem*var(--hs));font-size:calc(0.75rem*var(--hs));border-radius:calc(0.625rem*var(--hs))}
+ .hdr .pill .burger{width:calc(2.375rem*var(--hs));height:calc(2.375rem*var(--hs));border-radius:calc(0.625rem*var(--hs))}
+ .hdr .pill .burger span{width:calc(1.5rem*var(--hs));transform:translateY(calc(-0.25rem*var(--hs)))}
+ .hdr .pill .burger span::after{width:calc(1.5rem*var(--hs));top:calc(0.5rem*var(--hs))}
+ body.nav-open .hdr .pill .burger span{transform:translateY(0) rotate(45deg)}
+ body.nav-open .hdr .pill .burger span::after{transform:translateY(calc(-0.5rem*var(--hs))) rotate(-90deg)}
+ .pill-line{margin:0 calc(0.5rem*var(--hs))}
+ .pill-menu{gap:calc(1.5rem*var(--hs));padding:calc(1.5rem*var(--hs))}
+ .pill-links a{padding:calc(0.25rem*var(--hs)) 0}
+ .pill-links .eye{font-size:calc(0.8125rem*var(--hs))}
+ .pill-links .big{font-size:calc(2.875rem*var(--hs))}
+ .pill-visual{gap:calc(1rem*var(--hs))}
+ .pill-visual img{border-radius:calc(0.75rem*var(--hs))}
+ .pill-small{gap:calc(0.375rem*var(--hs)) calc(1.125rem*var(--hs))}
+ .pill-small a{font-size:calc(0.84375rem*var(--hs))}
+}
+@media(max-width:56.25em){.rock{bottom:0;width:115%;right:-12%}.black{bottom:10%}.stage{transform:translate(calc(-1rem*var(--s)),calc(1.5rem*var(--s) + 10%))}.swap-left{padding-top:6.5rem}}
+@media(max-width:47.5em){.swap-left{padding:6.5rem 1.5rem 1.5rem}.swap-stats{gap:0.875rem}.swap-stats div{padding:0 0.875rem 0 0;border:0}}
+/* [HEADER BIGGER 2026-12-21] Aman: header bohat chota lag raha tha, logo/
+   menu/button sahi nazar nahi aa rahe thay. Root cause: --hs height-based
+   tha (100vh/900), browser chrome ke baad asal viewport height kam honay
+   par header aur shrink ho jata tha (1366 laptop par ~.85 ya us se bhi kam).
+   Ab header scale width-based hai with floor: 1366 -> 1.0 (approved size
+   wapas, pill 514x56, logo 27, CTA/burger 38), 1280 -> .96 floor, bari
+   screen -> 1. Hero content --s ko bhi floor .90 diya (1366x768 par .853
+   se .90) taake section bhi usi tarah handle ho, lekin overflow na ho.
+   Stone bottom-right + left tip, cards, stamp sab untouched. */
+@media(min-width:56.3125em){
+ :root{--hs:clamp(.96,calc(100vw/85.375rem),1);
+       --s:clamp(.90,min(calc(100vw/90rem),calc(100vh/56.25rem)),1)}
+ .swap-left h1{font-size:calc(4.5rem*var(--s))}
+}
+/* [SPACING FIX 2026-12-21] Aman: bottom stats section ke bottom edge mein
+   ghus rahe thay, stone "End to End" text par overlap kar raha tha,
+   spacing/padding responsive sahi nahi thi. Root causes: (1) hero 110vh
+   tha, is liye bottom edge + stats pehli screen (browser chrome ke baad
+   ~640px) ke neeche chale jate thay; (2) content scale --s ka floor .90
+   short viewport par content ko height ke hisaab se shrink hi nahi honay
+   deta tha. Fix: hero ab pehli screen mein poora fit hota hai (100svh
+   minus top/bottom peek), --s height ke saath scale hota hai (floor .80),
+   left content ko clear top/bottom padding mili, stats stone se upar
+   aur hamesha stone ke upar layer mein hain. Header big (--hs width
+   based) waisa hi hai, stone bottom-right + 30px right shift + left tip
+   waisa hi hai, cards/stamp/black untouched. */
+@media(min-width:56.3125em){
+ :root{--s:clamp(.80,min(calc(100vw/90rem),calc(100vh/56.25rem)),1)}
+ .hero{height:calc(100svh - calc(3.5rem*var(--hs)));min-height:33.75rem}
+ .swap-left{padding:calc(5.25rem*var(--s)) calc(1rem*var(--s)) calc(3rem*var(--s)) calc(4rem*var(--s));justify-content:center}
+ .swap-stats{position:relative;z-index:55;margin-top:calc(2.125rem*var(--s))}
+ .rock{width:70%}
+ .black{bottom:11%}
+}
+@media(max-width:56.25em){
+ .hero{height:auto;min-height:0}
+ .swap-left{padding-bottom:2.25rem}
+ .swap-stats{position:relative;z-index:55}
+}
+/* [HEIGHT 120 2026-12-21] Aman: hero height 120 chahiye, abhi bohat chota
+   lag raha hai — lekin content ko nahi chhedna, sirf padding increase
+   karke height 120 karo. Is liye font/card/black sizes bilkul as-is hain;
+   extra height section ki top/bottom padding (fluid svh/rem, fixed px
+   nahi) se aati hai: left content zyada padding ke saath center mein,
+   card stage ke gird padding taake cards stretch na hon. Stone section
+   ke bottom-right par fixed, left tip visible, stats stone zone se upar
+   aur layer mein stone ke upar, header big readable as-is. */
+@media(min-width:56.3125em){
+ .hero{height:120svh;min-height:42rem}
+ .swap-left{padding-top:clamp(6rem,14svh,10rem);padding-bottom:clamp(4rem,10svh,8rem)}
+ .stage{inset:8svh 0 4svh 0}
+ .black{bottom:clamp(5rem,12svh,9rem)}
+}
+@media(max-width:56.25em){
+ .swap-left{padding-top:7rem;padding-bottom:2.5rem}
+}
+/* ============================================================
+   [LAYER FIX 2026-12-22] Aman: layer-wise kaam tha — right side
+   EK container hoga, cards/glow/stone/black sab usi ke andar
+   pade honge. Pehle har layer alag reference se positioned thi
+   (stamp px*--s, stage svh inset + % translate, rock swap-grid
+   level par 70% + scaleY 1.38 = aadhi screen, black svh clamp),
+   is liye zoom par sab idhar-udhar ho jata tha, upar white strip
+   ban gayi thi aur bottom chhup raha tha.
+   Ab: .visual = ONE positioned container (container-type:size).
+   Har layer usi container ke % / cqw mein anchored hai, is liye
+   relative positions har size/zoom par SAME rehti hain:
+   - stamp glow: top-right FIXED inside container, position
+     animation band (sirf andar ke rang ghoomte hain)
+   - cards stage: inset 0, card top/left/width/height % mein
+   - stone: container ke bottom par, chhota (koi scaleY nahi),
+     left tip container ke andar visible, cut nahi
+   - black card: container ke %/cqw mein, stone ke upar
+   Hero height first-screen fit (120svh par bottom chhup raha
+   tha); andar generous fluid padding hai. Header pill/notch
+   approved wala bilkul untouched. Fluid units only.
+   ============================================================ */
+.swap-grid{grid-template-columns:43% 57%;height:100%}
+.visual{container-type:size;overflow:hidden;background:#fff}
+.fluid-bg{display:none} /* extra moving glow layers hata diye — ek hi fixed stamp */
+.stamp{width:122%;height:auto;aspect-ratio:1.08;right:-40%;top:-32%;left:auto;
+ filter:blur(1.1rem) saturate(1.55) url(#fluidWarp);animation:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 56% at 70% 40%,#000 26%,rgba(0,0,0,.5) 50%,transparent 76%);
+ mask-image:radial-gradient(ellipse 60% 56% at 70% 40%,#000 26%,rgba(0,0,0,.5) 50%,transparent 76%)}
+.stage{inset:0;transform:none;perspective:165cqw;perspective-origin:58% 40%}
+.gcard{top:10%;left:5%;width:57%;height:79%;border-radius:3.2cqw;padding:11% 8% 8% 12%}
+.gcard h2{font-size:7.6cqw}
+.pos1{transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(-21cqw) translateX(17%)}
+.pos2{transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(-42cqw) translateX(34%)}
+.pos3{transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(-63cqw) translateX(51%)}
+.exit{transform:rotateY(-9deg) rotateZ(-2.4deg) translateZ(12cqw) translateX(-7%) translateY(2%)}
+.rock{left:auto;right:-3%;bottom:0;width:86%;transform:none;z-index:45;
+ filter:brightness(1.14) contrast(1.05) saturate(1.08) drop-shadow(0 -.2rem .5rem rgba(3,9,39,.16))}
+.black{right:4%;bottom:15%;width:35cqw;border-radius:2.5cqw;padding:3.3cqw 3.3cqw 3.8cqw}
+.black .num{font-size:4.1cqw}
+.black .chip{width:7.4cqw;height:7.4cqw;border-radius:2cqw}
+.black .chip svg{width:4.1cqw;height:4.1cqw}
+.black h3{font-size:2.9cqw;margin:3.4cqw 0 1.1cqw}
+.black p{font-size:2cqw}
+@media(min-width:56.3125em){
+ .hero{height:calc(100svh - calc(2*var(--stage)));min-height:35rem}
+ .swap-left{padding:clamp(4.5rem,9svh,7rem) clamp(1rem,2vw,2rem) clamp(2.5rem,6svh,4.5rem) clamp(2.5rem,4.5vw,4rem);justify-content:center}
+ .swap-stats{margin-top:clamp(1.5rem,4svh,2.4rem);flex-wrap:nowrap}
+ .swap-stats div{padding:0 clamp(.7rem,1.4vw,1.4rem)}
+ .swap-stats b{font-size:clamp(.95rem,1.3vw,1.2rem);white-space:nowrap}
+ .swap-stats span{font-size:clamp(.66rem,.8vw,.75rem);white-space:nowrap}
+}
+@media(max-width:56.25em){
+ .swap-grid{grid-template-columns:1fr;height:auto}
+ .visual{height:min(135vw,34rem)}
+ .swap-left{padding:6.5rem 1.5rem 2rem}
+ .gcard h2{font-size:8.6cqw}
+ .black{width:42cqw;bottom:17%}
+ .black p{font-size:2.6cqw}.black h3{font-size:3.6cqw}.black .num{font-size:5cqw}
+}
+/* ============================================================
+   [AMAN FIX 2026-12-22] 1) Cards ka bottom stone ke peeche
+   slightly cover: card height barhai, bottom edge stone
+   silhouette ke peeche tucked (rock z45 > stage z2).
+   2) Stone 20px upar: bottom:1.25rem (fluid equivalent).
+   3) Poora area 120vh padding de ke — content sizes as-is,
+   sirf section/left padding barhi.
+   4) Left stats bottom se clear spacing: bara bottom padding,
+   stats stone zone se upar, overlap nahi.
+   Layer-container architecture barqarar: sab layers .visual
+   container ke %/cqw mein anchored. Fluid units only.
+   ============================================================ */
+.gcard{height:88%} /* top 10% + 88% = bottom 98%, stone ke peeche tucked */
+.rock{bottom:1.25rem;width:96%} /* stone 20px upar, chaura taake card bottom corner bhi peeche cover ho */
+@media(min-width:56.3125em){
+ .hero{height:120svh;min-height:42rem}
+ .swap-left{padding-top:clamp(6rem,14svh,10rem);
+  padding-bottom:clamp(7rem,16svh,11rem)}
+ .swap-stats{margin-bottom:clamp(1rem,3svh,2rem)}
+}
+@media(max-width:56.25em){
+ .swap-left{padding-bottom:3.5rem}
+ .visual{height:min(150vw,38rem)}
+}
+
+/* ============================================================
+   [AMAN FIX3 2026-12-22] Size/120vh/stats/header perfect — untouched.
+   1) Cards thode chhote: width 57%->52.5%, height 88%->86%,
+      top 11% (bottom 97%, stone ke peeche slightly tucked).
+   2) Stone complete saaf show: pehle width 96% + bottom lift se
+      flat base ka hard cut aur neeche blue strip nazar aati thi,
+      peaks sirf strip lagte thay. Ab stone container ke andar
+      poora: width 97%, right 0, bottom 1%, scaleY 1.52 se
+      silhouette unchi/readable, base mask se dissolve (hard cut
+      nahi), left tip container ke andar.
+   3) Last/back slide ke peeche right side space: card chhota +
+      stack left shift, back card right edge se ~10-15px andar.
+   Sab layers .visual container ke %/cqw mein. Fluid only.
+   ============================================================ */
+.gcard{top:11%;left:3.8%;width:52.5%;height:86%}
+.rock{width:97%;right:0;bottom:1%;transform:scaleY(1.52);transform-origin:bottom;
+ filter:brightness(1.22) contrast(1.06) saturate(1.1) drop-shadow(0 -.2rem .5rem rgba(3,9,39,.16));
+ -webkit-mask-image:linear-gradient(to bottom,#000 91%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 91%,transparent 100%)}
+.black{bottom:16%}
+@media(max-width:56.25em){
+ .gcard{width:60%;left:4%}
+ .rock{width:104%;right:-2%;bottom:1.5%}
+ .black{bottom:18%}
+}
+
+/* ============================================================
+   [AMAN FIX4 2026-12-22] Stone bottom blur/mask HATA diya —
+   Aman ne blur nahi kaha tha. Stone poora show, bottom section
+   ke bottom ke saath touch (bottom:0 flush), sharp quality
+   (koi mask, koi scaleY stretch, koi blur/shadow nahi).
+   Cards height aur kam: 86% -> 76%, top 17% (bottom 93%,
+   stone ke peeche slightly tucked). Right space, 120vh,
+   stats spacing, header untouched. Layer container barqarar.
+   ============================================================ */
+.gcard{top:17%;height:76%}
+.rock{width:110%;right:-5%;bottom:0;transform:none;
+ filter:brightness(1.12) contrast(1.08) saturate(1.05);
+ -webkit-mask-image:none;mask-image:none}
+.rock img{image-rendering:auto}
+@media(max-width:56.25em){
+ .rock{width:104%;right:-2%;bottom:0}
+}
+
+/* ============================================================
+   [AMAN FIX5 2026-12-22] Cards height 30px kam, card bottom
+   container bottom se just 20px upar (bottom ke qareeb, stone
+   ke peeche slightly tucked), stone 20px upar. Fluid
+   equivalents: 30px = 1.875rem, 20px = 1.25rem, container
+   units (cqh) taake har zoom/screen par wohi relative gap.
+   Stone sharp, koi blur/mask nahi, poora show. Baaki size/
+   120vh/stats/header/right-space untouched. Layer container.
+   ============================================================ */
+.gcard{top:auto;bottom:1.25rem;height:calc(76cqh - 1.875rem)}
+.rock{bottom:1.25rem}
+@media(max-width:56.25em){
+ .rock{bottom:1.25rem}
+}
+
+/* ============================================================
+   [AMAN FIX6 2026-12-22] Penalty fix:
+   1) Pixels mein changes NAHI — poori file audit karke saari
+      spacing/sizing px values fluid units (rem/em/vw/vh/cqw/
+      clamp) mein convert kar di hain, media breakpoints bhi
+      em mein. Sirf 1-2px hairline borders/lines px mein hain.
+   2) Image set karne ke liye section padding thodi kam:
+      hero height 120svh -> 112svh, left top/bottom padding
+      kam, taake cards/stone composition container mein khud
+      naturally set ho jaye. Cards bottom bottom se 1.25rem
+      upar stone ke peeche slightly tucked, stone sharp poora,
+      right space, stats spacing, header — sab barqarar.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .hero{height:112svh;min-height:40rem}
+ .swap-left{padding-top:clamp(4.5rem,10svh,7.5rem);
+  padding-bottom:clamp(5rem,11svh,8rem)}
+}
+@media(max-width:56.25em){
+ .swap-left{padding-top:5.5rem;padding-bottom:2.5rem}
+ .visual{height:min(140vw,34rem)}
+}
+/* Stone thoda chaura taake uski slope card ke bottom-left corner
+   ko bhi peeche cover kare, neela corner stone ke neeche se na
+   jhaanke. Bottom 1.25rem upar hi hai, sharp, koi blur nahi. */
+@media(min-width:56.3125em){
+ .rock{width:118%;right:-8%}
+}
+/* Card ka slanted (skew) bottom corner stone ki base line se
+   neeche neela peek deta tha — stage ko bottom se 1.25rem par
+   clip kar diya, card bottom wohi 1.25rem upar rehta hai. */
+.stage{clip-path:inset(0 0 1.25rem 0)}
+
+/* ============================================================
+   [AMAN FIX7 2026-12-22] Stone ONLY — baaki sab theek, cards
+   height achi hai, mat chhedo. Stone complete full image:
+   purana asset right side se frame ke bahar ja raha tha
+   (width 118%, right -8%) is liye most-right side incomplete
+   aur straight cut lag raha tha, bottom gap se flat base line
+   dikhti thi. Ab naya complete asset rock-complete.webp:
+   right slope jagged point tak finish (original texture
+   clone), left tip slope, sharp. Stone container ke ANDAR
+   width 100%, right 0, bottom 0 flush section bottom se
+   touch — koi clipping, koi straight cut, full image show.
+   object-fit contain. Cards bottom stone ke peeche slightly
+   tucked barqarar, black card upar. Fluid units.
+   ============================================================ */
+.rock{left:0;right:0;width:100%;bottom:0;transform:none;
+ filter:brightness(1.12) contrast(1.08) saturate(1.05)}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom center}
+@media(max-width:56.25em){
+ .rock{left:0;right:0;width:100%;bottom:0}
+}
+/* FIX8: correct original stone (rock-fixed master, left slope to point,
+   right peak high, right runs to edge naturally) — NOT rock-complete */
+.rock{left:0;right:0;width:100%;bottom:0;transform:none;filter:none}
+.rock img{width:100%;height:auto;object-fit:contain;object-position:bottom center}
+@media(max-width:56.25em){.rock{left:0;right:0;width:100%;bottom:0}}
+
+/* ============================================================
+   [AMAN FIX9 2026-12-22] Perfect hero pehle git tag
+   hero-liked (01be13d) mein save hai. Ab: main section 5%
+   chhota (112svh -> 106.4svh, min 40rem -> 38rem; mobile
+   visual 140vw/34rem -> 133vw/32.3rem) taake stone image
+   khud card ke upar zyada aaye, aur card height takreeban
+   5% zyada kyunke cards chhote lag rahe thay. Card bottom
+   wohi 1.25rem upar stone ke peeche slightly tucked, stone
+   original complete bottom flush sharp, fluid units only,
+   layer container, baaki perfect cheezein untouched.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .hero{height:106.4svh;min-height:38rem}
+}
+@media(max-width:56.25em){
+ .visual{height:min(133vw,32.3rem)}
+}
+.gcard{height:calc((76cqh - 1.875rem) * 1.05)}
+
+/* ============================================================
+   [AMAN FIX10 2026-12-22] Section height 5% aur kam:
+   106.4svh -> 101.08svh, min 38rem -> 36.1rem; mobile
+   visual 133vw/32.3rem -> 126.35vw/30.685rem. Baaki sab
+   untouched (cards height, stone original, stats, header),
+   fluid units only, layer container.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .hero{height:101.08svh;min-height:36.1rem}
+}
+@media(max-width:56.25em){
+ .visual{height:min(126.35vw,30.685rem)}
+}
+
+/* ============================================================
+   [AMAN FIX11 2026-12-22] Stone hero ke hisaab se nahi, body
+   ke hisaab se fixed lag raha tha: section height kam honay
+   par stone upar nahi ja raha tha. Root cause: .rock absolute
+   bottom:0 .visual ke andar sahi tha, LEKIN grid row ki
+   min-content height (left content + bari padding) hero
+   height se bari ho jati thi short viewport/zoom par, is liye
+   .visual hero bottom se neeche tak phail jata tha aur stone
+   usi phaili hui height ke bottom par atka rehta tha — hero
+   chhota karo, stone wahi. Fix: grid/visual/left ko hero
+   height ke andar lock (min-height:0, row minmax(0,1fr),
+   visual height:100%), stone explicit absolute bottom:0
+   visual (= hero) bottom se touch. Short height par left
+   padding fluid kam taake stats clip na hon. Baaki untouched.
+   ============================================================ */
+@media(min-width:56.3125em){
+ .swap-grid{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .visual{position:relative;height:100%;min-height:0}
+ .swap-left{min-height:0}
+ .rock{position:absolute;left:0;right:0;width:100%;bottom:0}
+}
+@media(min-width:56.3125em) and (max-height:42rem){
+ .swap-left{padding-top:clamp(3.5rem,8svh,4.5rem);
+  padding-bottom:clamp(2.5rem,6svh,5rem)}
+}
+
+/* ============================================================
+   [AMAN FIX12 2026-12-22] Red-mark issue: front card ka
+   bottom-left blue corner stone ki left slope ke neeche/
+   side par peek kar raha tha aur card wahan se abruptly
+   stone ke peeche hide ho jata tha — aisa nahi hona chahiye.
+   Root cause: stone slope card ke left hisse mein bohat
+   neechi hai (left tip point se slope aahista uthti hai),
+   jabke card bottom sirf 1.25rem upar tha, is liye blue
+   corner slope ke neeche white par latka nazar aata tha.
+   Fix: card bottom 1.25rem -> 2.25rem upar (height/size
+   bilkul untouched) taake bottom-left corner poora rounded
+   aur saaf stone silhouette ke UPAR baithe, neeche koi blue
+   peek na ho, aur card bottom baaki hisse mein pehle ki
+   tarah stone peaks ke peeche slightly tucked rahe.
+   Stone original complete, bottom hero bottom se flush,
+   fluid units only, layer container barqarar.
+   ============================================================ */
+.gcard{bottom:2.25rem}
+
+/* ============================================================
+   [AMAN FIX13 2026-12-22] Aman: right side ek bara box hai,
+   uske andar cards hain, animation mein cards bahar nahi
+   nikal pate kyunke parent container par overflow laga hai;
+   parent ka background totally transparent / hero jaisa kar
+   do taake blue/bluish shade khatam ho jaye.
+   Root cause elements: .visual (overflow:hidden + bg #fff),
+   .swap-grid (overflow:hidden + bg #fff), .stage par FIX6 ka
+   clip-path inset bottom — teeno mil kar cards ko box ke
+   andar kaat rahe thay; stamp glow ka sakht box-edge (right/
+   top par neeli band) aur card ki bari neeli box-shadow
+   bluish shade bana rahi thi.
+   Fix: teeno parents background transparent, overflow
+   visible, stage clip-path none — cards animation mein
+   naturally bahar nikal sakte hain. Sirf .hero apne rounded
+   frame par overflow:hidden rakhta hai (section ke bahar
+   kuch nahi jata). Stamp mask/blur aur soft taake uska
+   box-edge nazar na aaye, card shadow halki. Cards size/
+   height/bottom, stone original complete bottom flush,
+   section height — sab untouched. Fluid units only.
+   ============================================================ */
+.hero{overflow:hidden}
+.swap-grid{background:transparent;overflow:visible}
+.visual{background:transparent;overflow:visible}
+.stage{background:transparent;overflow:visible;clip-path:none}
+.stamp{opacity:.8;filter:blur(1.8rem) saturate(1.4) url(#fluidWarp);
+ -webkit-mask-image:radial-gradient(ellipse 46% 44% at 62% 40%,#000 16%,rgba(0,0,0,.4) 40%,transparent 62%);
+ mask-image:radial-gradient(ellipse 46% 44% at 62% 40%,#000 16%,rgba(0,0,0,.4) 40%,transparent 62%)}
+@media(max-width:56.25em){
+ /* mobile par stamp visual se bahar stats par bluish blob
+    bana raha tha — wahan visual clip rakho, desktop par
+    cards ke liye overflow visible hi hai */
+ .visual{overflow:hidden}
+}
+.gcard{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.28),
+ inset -1.125rem 0 2.125rem rgba(255,255,255,.10),1rem 1.5rem 2.5rem rgba(6,34,158,.18)}
+/* ============================================================
+   [AMAN FIX14 2026-12-22] Mobile hero check 320/360/390/430.
+   Desktop perfect — ye block SIRF mobile (max-width:56.25em),
+   desktop bilkul untouched. Findings: 360-430 theek thay,
+   lekin 320 par header burger, eyebrow, headline "INSPIRES",
+   subtext aur black card right se cut ho rahe thay (grid
+   min-content + pill content fit nahi), aur har mobile width
+   par last/back slide right edge se chipki/clip thi, right
+   space nahi thi. Fix fluid units: h1/eyebrow vw-clamp,
+   swap-left min-width:0, chhoti screen par logo/btn fluid
+   chhote, black card width cap + right inset, cards stack
+   thoda left/narrow taake last slide ke peeche right space
+   rahe. Stone original complete bottom flush, stats wrap,
+   blue shade soft — barqarar.
+   ============================================================ */
+@media(max-width:56.25em){
+ .swap-grid{grid-template-columns:minmax(0,1fr)}
+ .swap-left{min-width:0;max-width:100%}
+ .swap-left h1{font-size:clamp(2.35rem,13.2vw,3.125rem)}
+ .eyebrow{font-size:clamp(.5rem,2.55vw,.59375rem);letter-spacing:.1em;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .swap-left p{max-width:100%}
+ .gcard{width:54%;left:2.5%}
+ .black{width:min(42cqw,11.5rem);right:4%}
+}
+@media(max-width:23.75em){
+ .pill-top{padding:0 .5rem 0 .875rem;gap:.375rem}
+ .logo-flip{width:clamp(5.5rem,30vw,7.375rem)}
+ .hdr .pill .btn{padding:0 .75rem;font-size:.6875rem;height:2.25rem}
+ .hdr .pill .burger{width:2.25rem;height:2.25rem;flex:none}
+ .swap-left{padding-left:1.25rem;padding-right:1.25rem}
+}
+/* ============================================================
+   [AMAN FIX15 2026-12-22] Mobile pins (390 screenshot):
+   1) Top-right/back card sahi bend nahi ho raha tha, upar/
+      right se cut lag raha tha — parent .visual par mobile
+      mein overflow:hidden tha (FIX13 mein stamp blob rokne
+      ke liye rakha tha), wahi card ke bend/corner ko kaat
+      raha tha. Ab mobile par bhi .visual/.stage overflow
+      visible, background transparent; stamp ko parent clip
+      ke bajaye apni geometry/mask se control kiya hai
+      (chhota, visual ke andar, halka) taake stats par
+      bluish blob na aaye. Sirf .hero rounded frame clip
+      rakhta hai, page horizontal overflow nahi hota.
+   2) Cards mobile ke hisaab se bade thay — width 54% -> 48%,
+      height ~73cqh -> 66cqh, visual height bhi thodi kam
+      (126.35vw/30.685rem -> 114vw/27.5rem) taake composition
+      proportional rahe. Stack offsets barhaye hain taake
+      back card ka bend/corner right space ke saath poora
+      nazar aaye, edge se chipka/cut na ho. Black card bhi
+      proportional chhota. Stone original complete, bottom
+      flush. Desktop perfect — ye block SIRF mobile hai.
+   ============================================================ */
+@media(max-width:56.25em){
+ .visual{overflow:visible;background:transparent;height:min(114vw,27.5rem)}
+ .stage{overflow:visible;clip-path:none;background:transparent}
+ .stamp{width:108%;right:-22%;top:2%;opacity:.42;
+  filter:blur(2.1rem) saturate(1.3) url(#fluidWarp);
+  -webkit-mask-image:radial-gradient(ellipse 58% 52% at 64% 42%,#000 10%,rgba(0,0,0,.32) 42%,transparent 74%);
+  mask-image:radial-gradient(ellipse 58% 52% at 64% 42%,#000 10%,rgba(0,0,0,.32) 42%,transparent 74%)}
+ .gcard{width:48%;left:4%;height:66cqh;bottom:2.5rem;
+  border-radius:3.6cqw;padding:10% 7% 8% 10%}
+ .gcard h2{font-size:7.3cqw}
+ .pos1{transform:rotateY(-23deg) rotateZ(-.35deg) skewY(-.4deg) translateZ(-16cqw) translateX(22%)}
+ .pos2{transform:rotateY(-25deg) rotateZ(-.6deg) skewY(-1deg) translateZ(-32cqw) translateX(44%)}
+ .pos3{transform:rotateY(-27deg) rotateZ(-.5deg) skewY(-1.2deg) translateZ(-48cqw) translateX(66%)}
+ .black{width:min(37cqw,10.25rem);right:4.5%;bottom:15%;
+  padding:2.9cqw 2.9cqw 3.3cqw}
+ .black .num{font-size:4.4cqw}
+ .black .chip{width:6.6cqw;height:6.6cqw}
+ .black .chip svg{width:3.7cqw;height:3.7cqw}
+ .black h3{font-size:3.3cqw;margin:2.9cqw 0 1cqw}
+ .black p{font-size:2.4cqw}
+ .rock{left:0;right:0;width:100%;bottom:0}
+}
+/* ============================================================
+   [AMAN FIX16 2026-12-22] Mobile only (desktop perfect,
+   untouched): stats aur cards ke darmiyan bohat white part
+   tha kyunke cards visual ke BOTTOM se anchored thay aur
+   visual uncha tha — upar khaali jagah ban jati thi.
+   Fix: cards ab visual ke TOP se anchored hain (top:1.25rem),
+   swap-left bottom padding kam, visual height kam
+   (114vw/27.5rem -> 94vw/26rem) — overall hero height kam,
+   white gap khatam. Stone thoda upar/chaura (112%) taake
+   peaks cards ke bottom ko slightly hide karein, bottom
+   hero bottom se flush hi hai. Header pill width mobile
+   par 10% reduce: (100vw-2rem) ka 90%, nav-open bhi wahi.
+   Chhoti screen par logo/btn fluid thode chhote taake
+   narrow header mein sab readable fit ho. Fluid units only.
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .pill{width:calc((100vw - 2rem)*.9);
+  max-width:calc((100vw - 2rem)*.9)}
+ body.nav-open .hdr .pill{width:calc((100vw - 2rem)*.9)}
+ .swap-left{padding-bottom:.75rem}
+ .visual{height:min(94vw,26rem)}
+ .gcard{top:1.25rem;bottom:auto;height:70cqh}
+ .rock{width:112%;left:-6%;right:auto;bottom:0}
+ .black{bottom:13%}
+}
+@media(max-width:23.75em){
+ .pill-top{padding:0 .4375rem 0 .75rem;gap:.3125rem}
+ .logo-flip{width:clamp(4.625rem,24vw,7.375rem)}
+ .hdr .pill .btn{padding:0 .5625rem;font-size:.625rem;height:2.125rem}
+ .hdr .pill .burger{width:2rem;height:2rem}
+ .hdr .pill .right{gap:.4375rem}
+}
+/* ============================================================
+   [AMAN FIX17 2026-12-22] Mobile only (desktop perfect,
+   untouched): 1) Hero ko upar se margin — body top padding
+   barha kar hero neeche kiya, header pill hero top edge se
+   upar start hota hai aur desktop wali docked curve/notch
+   (concave fillets) mobile par bhi lagayi hai (notch pehle
+   mobile par display:none tha). Notch hero width jitna
+   chaura, pocket pill ke peeche, curves hero ke top corners
+   se slide karke pill ke sides mein merge hoti hain — bilkul
+   desktop jaisa. SVG par preserveAspectRatio=none lagaya hai;
+   desktop par notch 612x48 exact ratio hai is liye desktop
+   par zero farq. 2) FIX16 mein spacing kam karne ke bajaye
+   cards upar utha diye thay — ab cards wapas BOTTOM se
+   anchored hain, bottom visual bottom se sirf 3% upar, us
+   se upar nahi, bottom stone peaks ke peeche slightly hide
+   hota hai. Upar/neeche ki zyada spacing section/visual
+   height chhoti karke handle ki hai (94vw -> 86vw, card
+   height 86cqh) taake composition khud set ho jaye, stats
+   aur cards ke darmiyan white gap chhota rahe. Fluid only.
+   ============================================================ */
+@media(max-width:56.25em){
+ body{padding-top:2.75rem}
+ .hdr .pill{top:1.125rem}
+ .hdr .notch{display:block;width:calc(100vw - 2rem);
+  height:2.375rem;top:-1px}
+ .swap-left{padding-bottom:.5rem}
+ .visual{height:min(86vw,23.5rem)}
+ .gcard{top:auto;bottom:3%;height:86cqh}
+ .rock{width:108%;left:-4%;right:auto;bottom:0}
+ .black{bottom:19%}
+}
+/* ============================================================
+   [AMAN FIX18 2026-12-22] Mobile curve only (baaki sab perfect,
+   desktop untouched): FIX17 mein desktop notch SVG (612x48)
+   preserveAspectRatio=none se mobile hero width par stretch
+   ho raha tha — fillet run compress, depth zyada, is liye
+   top corners par steep hook/bite jaisi curve aa rahi thi.
+   Mobile ke liye alag purpose-drawn notch geometry hai
+   (.notch-m, 360x30): lamba smooth concave slide-curve,
+   horizontal tangent hero top edge se, curve pill ke bottom
+   corner mein merge hoti hai, dono sides symmetric, koi
+   jagged/stepped edge nahi. Height fluid vw-based hai taake
+   320 par curve steep na ho aur 430 par bhi proportion same
+   rahe. Desktop par .notch-m display:none hai aur original
+   desktop notch bilkul waisa ka waisa hai.
+   ============================================================ */
+.hdr .notch-m{display:none}
+@media(max-width:56.25em){
+ .hdr .notch{display:none}
+ .hdr .notch-m{display:block;position:absolute;top:-1px;left:50%;
+  translate:-50%;width:calc(100vw - 2rem);
+  height:clamp(1.5rem,7.7vw,2rem);z-index:4;pointer-events:none}
+}
+/* ============================================================
+   [AMAN FIX19 2026-12-22] Mobile curve hierarchy = desktop.
+   Root cause curves header ke andar ja rahi theen: mobile
+   notch-m ka pocket bottom pill se bohat tang tha (endpoint
+   12.2% width, pill side sirf 5% par), curve pill ke side ko
+   beech height par cross karke white bite andar bana rahi thi.
+   Desktop hierarchy: .hdr absolute z5 > notch z4 pocket pill
+   ke PEECHE, pill fixed z50 sab se UPAR; notch 612 pill 514
+   se 98 chaura (49/side), curve hero top edge se slide karke
+   pill ke BAHAR rehti hai, pocket bottom pill bottom corner
+   ke neeche merge hota hai.
+   Mobile par bhi bilkul wahi: desktop wala .notch SVG hi
+   use hoga (notch-m band), notch hero-width (100vw-2rem),
+   pill 72vw — notch pill se ~77px chaura 390 par (~38/side,
+   desktop 49/side ka mobile scale), curve pill ke bahar
+   slide karke pocket bottom mein merge hoti hai, header ke
+   andar nahi jaati. Content fluid scale down taake tang
+   pill mein logo/CTA/burger fit rahen. Desktop untouched.
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .notch-m{display:none}
+ .hdr .notch{display:block;width:calc(100vw - 2rem);
+  height:2.75rem;top:-1px;z-index:4}
+ .hdr .pill{width:72vw;z-index:50}
+ .logo-flip{width:clamp(4.25rem,22vw,6.5rem)}
+ .hdr .pill .btn{padding:0 .625rem;font-size:.6875rem}
+ .hdr .pill .burger{width:2.25rem;height:2.25rem;flex:none}
+ .pill-top{padding:0 .5rem 0 .875rem;gap:.375rem}
+}
+/* ============================================================
+   [AMAN FIX20 2026-12-22] Mobile gap only (curves theek hain,
+   desktop untouched): FIX19 mein notch hero-width aur pill
+   72vw thi, curve pill se ~38px peeche se start ho rahi thi
+   — gap bohat zyada. Ab pill wapas chauri (82vw, FIX19 se
+   pehle wali perfect width ke qareeb) aur notch sirf pill se
+   1.25rem chaura hai, yani curve pill ke side se sirf
+   ~10px bahar (yellow mark) se start hoti hai. Hierarchy
+   desktop wali hi: notch z4 pocket pill ke PEECHE, pill
+   z50 UPAR, curves pill ke BAHAR, andar nahi. Mobile ke
+   liye purpose-drawn notch-m geometry (chhota inset taake
+   pocket bottom pill bottom corner ke qareeb merge ho).
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .notch{display:none}
+ .hdr .notch-m{display:block;position:absolute;top:-1px;left:50%;
+  translate:-50%;width:calc(82vw + 1.25rem);height:2.75rem;
+  z-index:4;pointer-events:none}
+ .hdr .pill{width:82vw;z-index:50}
+ .logo-flip{width:clamp(4.625rem,24vw,7.375rem)}
+}
+/* ============================================================
+   [AMAN FIX21 2026-12-22] Mobile curve steep fix (desktop
+   untouched): FIX20 mein curve ka horizontal run sirf ~11px
+   tha 44px depth par (desktop: 56 run / 48 depth) — is liye
+   steep wall/hook ban raha tha. Ab desktop geometry ka
+   mobile scale hai: notch pill se 4.5rem chaura, height
+   2.5rem (shallower), path run 44 / depth 40, lamba gentle
+   cubic horizontal tangent ke saath, dono sides symmetric.
+   Visible top gap phir bhi chhota hai kyunke notch hero se
+   bahar midnight par hai — hero edge se pill side tak 390
+   par ~19px hi hai (yellow mark), curve wahan se smooth
+   slide karke pocket bottom mein merge hoti hai. Hierarchy
+   desktop wali: notch z4 pocket pill ke PEECHE, pill z50
+   UPAR, curves pill ke BAHAR, andar nahi. 4+4 variants
+   prototype karke smoothest chuna hai.
+   ============================================================ */
+@media(max-width:56.25em){
+ .hdr .notch-m{width:calc(82vw + 4.5rem);height:2.5rem}
+}
+
+/* 320px burger fix: below 360px contents fluid-shrink, pill/curve untouched */
+@media (max-width:22.49em){
+ .pill-top{padding-left:.65rem;padding-right:.65rem;gap:.4rem}
+ .logo-flip{width:clamp(5.2rem,30vw,6.8rem)}
+ .pill-top .btn{padding:.45rem .6rem;font-size:.62rem;white-space:nowrap}
+ .burger{width:2rem;height:2rem;flex:none}
+}
+/* Sections below hero: CroJungle floating cards, varied widths */
+.fs-section{margin-left:clamp(.75rem,3.5vw,3rem);margin-right:clamp(.75rem,3.5vw,3rem);background:#fff;border-radius:2rem;padding:clamp(2rem,5vw,4.5rem);margin-top:clamp(1rem,3vw,3rem);color:var(--text)}
+.fs-section.narrow{width:min(92%,72rem);margin-left:auto;margin-right:auto}
+.fs-section.dark{background:#030927;color:#cbd3fb}
+.fs-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#0944f3;margin-bottom:1rem}
+.fs-section h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2rem,4.5vw,4rem);line-height:1.02}
+.fs-section.dark h2{color:#fff}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:clamp(2rem,6vw,5rem);width:max-content;animation:fs-marquee 28s linear infinite;padding:1.5rem 0}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes fs-marquee{to{transform:translateX(-50%)}}
+.logo-item{font-family:Anton,sans-serif;font-size:clamp(1.1rem,2vw,1.6rem);color:#9aa7c7;white-space:nowrap;text-transform:uppercase}
+.service-row{display:grid;grid-template-columns:auto 1fr 1.2fr;gap:clamp(1rem,4vw,3.5rem);padding:clamp(1.2rem,3vw,2.2rem) 0;border-top:1px solid #e6ebf8;align-items:start}
+.service-row .num{font-family:'JetBrains Mono',monospace;color:#0944f3}
+.service-row h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.4rem,3vw,2.4rem)}
+.service-row ul{display:flex;flex-wrap:wrap;gap:.5rem}
+.service-row li{background:#e8eeff;color:#1238c9;border-radius:999px;padding:.35rem .8rem;font-size:.82rem}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem;margin-top:2rem}
+.work-card{background:#f7f9ff;border:1px solid #e6ebf8;border-radius:1.25rem;padding:1.6rem}
+.work-card h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.5rem;margin:.6rem 0}
+.work-card .tagline{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#0944f3}
+.fs-footer{text-align:center;color:#8d9ff7;padding:2.5rem 1rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.1em}
+@media(max-width:48em){.service-row{grid-template-columns:auto 1fr}.service-row ul{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
