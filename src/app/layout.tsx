@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './hero.css';
 import './services.css';
+import './trusted.css';
 export const metadata: Metadata = { title: 'FlintSyntax — Software, AI Agents & Automation', description: 'Custom software, WhatsApp AI agents and automation.' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><head>

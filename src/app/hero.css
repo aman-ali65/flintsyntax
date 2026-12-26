@@ -1142,7 +1142,12 @@ body.nav-open .pill-line{height:1px}
  .burger{width:2rem;height:2rem;flex:none}
 }
 /* Sections below hero: CroJungle floating cards, varied widths */
-.fs-section{margin-left:clamp(.75rem,3.5vw,3rem);margin-right:clamp(.75rem,3.5vw,3rem);background:#fff;border-radius:2rem;padding:clamp(2rem,5vw,4.5rem);margin-top:clamp(1rem,3vw,3rem);color:var(--text)}
+/* [PEEK RULE Aman 2026-12-26] Saare full-width sections ki side peek EK
+   fluid variable --peek se, hero reference hai (1366 par 1.75rem=28px,
+   mobile 1rem). Fixed px nahi. Services/Trusted-by sab isi par. */
+:root{--peek:1rem}
+@media(min-width:56.3125em){:root{--peek:calc(1.75rem*var(--hs))}}
+.fs-section{margin-left:var(--peek);margin-right:var(--peek);background:#fff;border-radius:2rem;padding:clamp(2rem,5vw,4.5rem);margin-top:clamp(1rem,3vw,3rem);color:var(--text)}
 .fs-section.narrow{width:min(92%,72rem);margin-left:auto;margin-right:auto}
 .fs-section.dark{background:#030927;color:#cbd3fb}
 .fs-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#0944f3;margin-bottom:1rem}

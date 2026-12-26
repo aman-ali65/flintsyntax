@@ -1,17 +1,12 @@
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
+import TrustedBy from '@/components/TrustedBy';
 import data from '@/data/site-data.json';
 
 export default function Page() {
-  const logos = [...data.logos, ...data.logos];
   return (<main>
     <Hero />
-    <section className="fs-section narrow" aria-label="Client logos">
-      <div className="fs-eyebrow">// Trusted by</div>
-      <div className="marquee"><div className="marquee-track">
-        {logos.map((l, i) => <span key={i} className="logo-item">{l.name}</span>)}
-      </div></div>
-    </section>
+    <TrustedBy />
     <Services />
     <section className="fs-section narrow" id="work">
       <div className="fs-eyebrow">// Selected work</div><h2>Work that runs businesses</h2>
