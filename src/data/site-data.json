@@ -214,19 +214,32 @@
   ],
   "work": [
     {
-      "tag": "School Management",
-      "text": "Multi-campus school management system built for a four-campus academy: roles, fees, exams, results and parent portal.",
-      "title": "EduDesk"
+      "title": "EduDesk",
+      "category": "School ERP",
+      "tags": "Custom Software • Web App",
+      "description": "Multi-campus school management for a four-campus academy: roles, fees, exams, results and a parent portal.",
+      "meta": "4 campuses • 5 roles",
+      "image": "/assets/work/edudesk.webp",
+      "slug": "edudesk",
+      "featured": true
     },
     {
-      "tag": "AI + ERP",
-      "text": "Student portal over a university ERP with a per-student WhatsApp AI agent that answers from live records.",
-      "title": "SuperiorX"
+      "title": "SuperiorX",
+      "category": "AI Agent",
+      "tags": "Web App • WhatsApp AI",
+      "description": "Student portal over a university ERP, with a per-student WhatsApp AI agent answering from live records.",
+      "meta": "Live ERP • 24/7 agent",
+      "image": "/assets/work/superiorx.webp",
+      "slug": "superiorx"
     },
     {
-      "tag": "Web Design",
-      "text": "Redesigned society website for Superior University with events, council, gallery and certificate verification.",
-      "title": "ACM Society"
+      "title": "ACM Society",
+      "category": "Website",
+      "tags": "Web Design • Development",
+      "description": "Redesigned society website for Superior University: events, council, gallery and certificate verification.",
+      "meta": "9 pages • Admin demo",
+      "image": "/assets/work/acm-society.webp",
+      "slug": "acm-society"
     }
   ]
 }
