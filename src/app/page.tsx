@@ -1,4 +1,5 @@
 import Hero from '@/components/Hero';
+import Services from '@/components/Services';
 import data from '@/data/site-data.json';
 
 export default function Page() {
@@ -11,14 +12,7 @@ export default function Page() {
         {logos.map((l, i) => <span key={i} className="logo-item">{l.name}</span>)}
       </div></div>
     </section>
-    <section className="fs-section" id="services">
-      <div className="fs-eyebrow">// What we build</div><h2>Services</h2>
-      <div>{data.services.map((s, i) => (
-        <div key={s.title} className="service-row">
-          <span className="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3>
-          <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
-        </div>))}</div>
-    </section>
+    <Services />
     <section className="fs-section narrow" id="work">
       <div className="fs-eyebrow">// Selected work</div><h2>Work that runs businesses</h2>
       <div className="work-grid">{data.work.map((w) => (
