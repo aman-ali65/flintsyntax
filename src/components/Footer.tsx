@@ -5,8 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import data from '@/data/site-data.json';
 
 /* Footer (Aman 2026-12-27): logo+naam description ke upar; copyright patti
-   wordmark ke UPAR; wordmark 5% hidden bottom, GSAP scrub reveal, A slow
-   X slowest (ms delay only), X final 2% hidden; no colour, stroke/transparency. */
+   wordmark ke UPAR. Wordmark start par neeche clipped/chhupa, footer
+   ScrollTrigger scrub par neeche se bahir nikal kar final mein POORA visible
+   (kuch hidden nahi); A slow, X slowest (ms delay only), X final halka upar
+   uniqueness ke liye; Option 1 white stroke, fill nahi. */
 const WORD = 'FLINTSYNTAX';
 
 export default function Footer() {
@@ -34,7 +36,7 @@ export default function Footer() {
     letters.forEach((el) => {
       const rest = Number(el.dataset.rest);
       const delay = Number(el.dataset.delay);
-      tl.fromTo(el, { yPercent: rest + 55 }, { yPercent: rest, duration: 1, ease: 'none' }, delay);
+      tl.fromTo(el, { yPercent: rest + 115 }, { yPercent: rest, duration: 1, ease: 'none' }, delay);
     });
     return () => { tl.scrollTrigger?.kill(); tl.kill(); };
   }, []);
@@ -60,7 +62,7 @@ export default function Footer() {
         <div className="foot-word">
           {WORD.split('').map((ch, n) => (
             <span key={n} className="foot-letter"
-              data-rest={ch === 'X' ? 2 : ch === 'A' ? 3.5 : 5}
+              data-rest={ch === 'X' ? 0.2 : ch === 'A' ? 1.0 : 1.7}
               data-delay={ch === 'X' ? 0.08 : ch === 'A' ? 0.04 : 0}>{ch}</span>
           ))}
         </div>

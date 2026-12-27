@@ -5,8 +5,8 @@
 .proc-heading{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;max-width:46rem}
 .proc-heading span{color:#0944f3}
 .proc-sub{color:#4a5578;line-height:1.65;margin-top:1rem;max-width:36rem;font-size:clamp(.95rem,1.3vw,1.05rem)}
-.proc-track{position:relative;margin-top:clamp(2rem,4vw,3.2rem)}
-.proc-line{height:.28rem;border-radius:99px;background:#e3e9ff;overflow:hidden}
+.proc-track{position:relative;height:1.6rem;margin-top:clamp(2rem,4vw,3.2rem)}
+.proc-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:.28rem;border-radius:99px;background:#e3e9ff;overflow:hidden}
 .proc-dots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,3vw,2.6rem)}
 .proc-dot{justify-self:start;align-self:center;width:1.15rem;height:1.15rem;border-radius:50%;background:#c3d0fb;border:.22rem solid #fff;box-shadow:0 0 0 1px #dbe4ff;transition:background .4s ease,transform .4s ease,box-shadow .4s ease}
 .proc-dot.done{background:#0944f3}
