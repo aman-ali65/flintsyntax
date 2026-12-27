@@ -7,7 +7,10 @@
 .cta-heading{color:#fff;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.0;margin-top:.6rem}
 .cta-heading span{color:#cbd3fb}
 .cta-sub{color:#dbe2ff;line-height:1.65;margin-top:1rem;max-width:32rem}
-.cta-btn{position:relative;margin-top:clamp(1.6rem,3vw,2.2rem);background:#030927;color:#fff;border:0;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;padding:1.05rem 2rem;border-radius:99rem}
+/* Strike Flint button — EXACT saved demo style (saved-effects/strike-flint/demo.html, Aman 2026-12-27) */
+.cta-btn{position:relative;overflow:visible;margin-top:clamp(1.6rem,3vw,2.2rem);background:#0a1030;color:#fdba74;border:1px solid rgba(249,115,22,.55);cursor:pointer;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.95rem;line-height:1;letter-spacing:.04em;padding:1rem 2rem;border-radius:999px;transition:border-color .2s,color .2s,background .2s}
+.cta-btn:hover{border-color:#f97316;color:#ffedd5;background:#141038}
+.cta-btn:active{transform:scale(.97)}
 .cta-mail{font-family:'JetBrains Mono',monospace;font-size:.9rem;color:#dbe2ff;text-decoration:none;margin-top:1.2rem;word-break:break-all}
 .foot{container-type:inline-size;margin-top:clamp(2.5rem,6vw,5rem);margin-bottom:calc(-1*var(--stage) + .3vw);padding:0 clamp(.5rem,3vw,3rem) 0;color:#aab4dd}
 .foot-top{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:clamp(1.6rem,4vw,3.5rem)}
