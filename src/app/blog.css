@@ -1,0 +1,70 @@
+/* Blog Option C asymmetric bento LOCKED (Aman 2026-12-27): midnight,
+   Process ke baad FAQ se pehle, one fluid --peek, frame cap 105rem.
+   Tall featured white + dark cover, wide tint, unequal royal/white. */
+.blog{width:min(calc(100% - calc(2*var(--peek))),105rem);margin-left:auto;margin-right:auto;margin-top:var(--section-gap);color:#fff;scroll-margin-top:clamp(4.5rem,10vw,6.5rem)}
+.blog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(1rem,3vw,2rem);margin-bottom:clamp(1.4rem,2.8vw,2.2rem)}
+.blog-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#8e7dfc}
+.blog-heading{color:#fff;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1;margin-top:.55rem}
+.blog-heading span{color:#8e7dfc}
+.blog-sub{color:#aab4e8;line-height:1.6;margin-top:.7rem;font-size:clamp(.95rem,1.3vw,1.05rem)}
+.blog-viewall{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap;padding-bottom:.4rem}
+.blog-viewall:hover{color:#8e7dfc}
+
+.blog-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(.8rem,1.6vw,1.4rem);align-items:stretch}
+.blog-featured{display:flex;flex-direction:column;background:#fff;color:#0b1026;border-radius:2rem;padding:clamp(1.1rem,2vw,1.6rem);text-decoration:none;transition:transform .35s ease}
+.blog-featured:hover{transform:translateY(-.25rem)}
+.blog-cover{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(1.4rem,3vw,2.6rem);background:#030927;color:#fff;border-radius:1.4rem;padding:clamp(1.3rem,2.6vw,2.2rem);min-height:clamp(15rem,26vw,21rem)}
+.blog-cover-top,.blog-cover-foot{display:flex;justify-content:space-between;gap:1rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#8d9ff7}
+.blog-cover-top{border-bottom:1px solid rgba(141,159,247,.35);padding-bottom:.9rem}
+.blog-cover-title{position:relative;display:block;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.98}
+.blog-cover-title>span{display:block}
+.blog-cover-title i{position:absolute;right:0;top:.2em;font-style:normal;font-size:.45em;color:#8e7dfc}
+.blog-cover-foot span:first-child{color:#8e7dfc}
+.blog-meta{display:flex;justify-content:space-between;gap:1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#0944f3;margin-top:clamp(1.1rem,2vw,1.5rem)}
+.blog-featured-title{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;line-height:1.22;margin-top:.8rem}
+.blog-excerpt{display:block;color:#4a5578;line-height:1.65;margin-top:.7rem}
+.blog-read{margin-top:auto;padding-top:clamp(1.2rem,2.4vw,2rem);font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#0944f3}
+
+.blog-side{display:grid;grid-template-rows:1fr 1.25fr;gap:clamp(.8rem,1.6vw,1.4rem);min-width:0}
+.blog-pair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(.8rem,1.6vw,1.4rem);min-width:0}
+.blog-card{position:relative;display:flex;flex-direction:column;border-radius:2rem;padding:clamp(1.4rem,2.6vw,2.2rem);text-decoration:none;overflow:hidden;transition:transform .35s ease;min-width:0}
+.blog-card:hover{transform:translateY(-.25rem)}
+.blog-theme-tint{background:#0d1642;color:#fff}
+.blog-theme-royal{background:#0944f3;color:#fff}
+.blog-theme-white{background:#fff;color:#0b1026}
+.blog-card-meta{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;opacity:.75}
+.blog-theme-white .blog-card-meta{color:#0944f3;opacity:1}
+.blog-card-title{display:block;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:600;line-height:1.28;margin-top:clamp(.9rem,1.8vw,1.3rem);max-width:22ch}
+.blog-card-wide .blog-card-title{max-width:26ch}
+.blog-card-foot{margin-top:auto;padding-top:clamp(1.4rem,3vw,2.4rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}
+.blog-arrow{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:1rem;opacity:.85}
+.blog-ghost{position:absolute;right:clamp(1rem,2.4vw,2rem);top:50%;transform:translateY(-50%);font-family:Anton,sans-serif;font-size:clamp(4rem,8vw,7rem);line-height:1;color:rgba(141,159,247,.16);pointer-events:none}
+
+.blog-more{margin-top:clamp(.8rem,1.6vw,1.4rem);border-top:1px solid rgba(141,159,247,.3)}
+.blog-row{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2rem);padding:clamp(1.1rem,2.2vw,1.6rem) .2rem;border-bottom:1px solid rgba(141,159,247,.3);color:#fff;text-decoration:none}
+.blog-row-num{font-family:'JetBrains Mono',monospace;color:#8e7dfc;font-size:.85rem}
+.blog-row-title{flex:1;font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:600;line-height:1.35}
+.blog-row-meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8d9ff7;white-space:nowrap}
+
+@media(max-width:56.25em){
+  .blog-grid{grid-template-columns:1fr}
+  .blog-side{grid-template-rows:none}
+  .blog-card-wide{min-height:clamp(11rem,34vw,14rem)}
+  .blog-pair .blog-card{min-height:clamp(13rem,44vw,17rem)}
+  .blog-cover{min-height:clamp(13rem,52vw,17rem)}
+  .blog-cover-title{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .blog-heading{font-size:clamp(2.3rem,11vw,3.2rem)}
+  .blog-row-meta{display:none}
+  .blog-pair .blog-card{padding:1.15rem}
+  .blog-pair .blog-card-title{font-size:1.18rem;line-height:1.32}
+  .blog-card-foot{flex-wrap:nowrap}
+  .blog-card-foot>span:first-child{white-space:nowrap}
+  .blog-pair .blog-arrow{width:1.7rem;height:1.7rem;font-size:.85rem}
+  .blog-pair .blog-card-foot{font-size:.62rem;letter-spacing:.06em;gap:.4rem}
+}
+@media(max-width:24em){
+  .blog-pair{grid-template-columns:1fr}
+  .blog-pair .blog-card{min-height:0}
+  .blog-ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){.blog-card,.blog-featured{transition:none}}

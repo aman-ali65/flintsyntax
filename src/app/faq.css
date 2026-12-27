@@ -1,7 +1,7 @@
 /* FAQ B dual-card LOCKED (Aman 2026-12-27, faq-b-final-v6): left white
    heading card + Reply blue + First Call white mini cards, right white
    questions card, on midnight, peek width, just above CTA. */
-.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(.8rem,1.6vw,1.4rem);margin-top:clamp(1rem,3vw,3rem);scroll-margin-top:clamp(4.5rem,10vw,6.5rem);align-items:stretch}
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(.8rem,1.6vw,1.4rem);margin-top:var(--section-gap);scroll-margin-top:clamp(4.5rem,10vw,6.5rem);align-items:stretch}
 .faq-left{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,1.6vw,1.4rem);align-content:start}
 .faq-head-card{grid-column:1/-1;background:#fff;color:#0b1026;border-radius:2rem;padding:clamp(1.8rem,3.5vw,3rem)}
 .faq .fs-eyebrow{color:#0944f3}

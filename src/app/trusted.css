@@ -1,6 +1,6 @@
 /* Trusted-by — full-width = hero wali peek width (Aman peek rule
    2026-12-26), edge-to-edge nahi. React Bits LogoLoop inside. */
-.trusted{width:calc(100% - calc(2*var(--peek)));margin-left:auto;margin-right:auto;border-radius:2rem;background:#fff;color:var(--text);margin-top:clamp(1rem,3vw,3rem);padding:clamp(1.6rem,3.5vw,2.6rem) 0 clamp(1.8rem,4vw,3rem)}
+.trusted{width:calc(100% - calc(2*var(--peek)));margin-left:auto;margin-right:auto;border-radius:2rem;background:#fff;color:var(--text);margin-top:var(--section-gap);padding:clamp(1.6rem,3.5vw,2.6rem) 0 clamp(1.8rem,4vw,3rem)}
 .trusted-head{padding:0 clamp(1.25rem,5vw,4.5rem)}
 .trusted .fs-eyebrow{margin-bottom:clamp(.8rem,2vw,1.4rem)}
 .trusted .logoloop{width:100%}

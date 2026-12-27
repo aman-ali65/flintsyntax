@@ -242,6 +242,24 @@
       "slug": "acm-society"
     }
   ],
+  "tech": {
+    "rowA": [
+      "React",
+      "Next.js",
+      "Node",
+      "Python",
+      "Flask",
+      "TypeScript"
+    ],
+    "rowB": [
+      "AI Agents",
+      "RAG",
+      "WhatsApp API",
+      "n8n",
+      "PostgreSQL",
+      "WordPress"
+    ]
+  },
   "testimonials": [
     {
       "quote": "EduDesk brought our four campuses into one clear system — admissions, fees and attendance finally feel simple for every branch.",
@@ -297,6 +315,47 @@
       "title": "Launch & Support",
       "text": "Deployment, training and maintenance handled end to end, long after go-live.",
       "get": "A system that keeps improving after launch."
+    }
+  ],
+  "blog": [
+    {
+      "title": "How a WhatsApp AI agent answers students at 2am",
+      "category": "AI Agents",
+      "excerpt": "A student asks at night, the agent answers from real ERP data. Here is how that loop is built.",
+      "readTime": "5 min read",
+      "slug": "whatsapp-ai-agent-2am",
+      "coverEyebrow": "The night shift ledger",
+      "coverTitle": "2AM\nANSWERS",
+      "coverFoot": "2:00 AM",
+      "featured": true,
+      "demo": true
+    },
+    {
+      "title": "The follow-up your leads never got, automated",
+      "category": "Automation",
+      "excerpt": "Demo post — real article will replace this before launch.",
+      "readTime": "4 min read",
+      "slug": "lead-follow-up-automated",
+      "theme": "tint",
+      "demo": true
+    },
+    {
+      "title": "POS, inventory, billing: one system, zero chaos",
+      "category": "Custom Software",
+      "excerpt": "Demo post — real article will replace this before launch.",
+      "readTime": "6 min read",
+      "slug": "pos-inventory-billing",
+      "theme": "royal",
+      "demo": true
+    },
+    {
+      "title": "Why your landing page loads slow, and what actually fixes it",
+      "category": "Development",
+      "excerpt": "Demo post — real article will replace this before launch.",
+      "readTime": "5 min read",
+      "slug": "landing-page-speed",
+      "theme": "white",
+      "demo": true
     }
   ],
   "faq": [

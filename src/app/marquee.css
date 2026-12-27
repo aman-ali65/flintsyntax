@@ -1,0 +1,12 @@
+/* Tech marquee V3: full-bleed dual tilted bands, Work ke baad.
+   Peek break sirf is band ka intentional hai. Lower row hidden/clip nahi:
+   container ki vertical padding rotation drop ko cover karti hai. */
+.tmq{margin-top:var(--section-gap);overflow:hidden;padding:clamp(1.2rem,3vw,2.2rem) 0}
+.tmq-band{width:112%;margin-left:-6%;overflow:hidden}
+.tmq-rear{background:#0944f3;color:#fff}
+.tmq-front{background:#f6f7fe;color:#030927;transform:rotate(-1.6deg);margin-top:clamp(-1.1rem,-1.4vw,-.6rem);box-shadow:0 .8rem 2.4rem rgba(3,9,39,.45)}
+.tmq-track{display:flex;width:max-content;will-change:transform}
+.tmq-seq{display:flex;align-items:center}
+.tmq-item{display:inline-flex;align-items:center;gap:clamp(.9rem,2.4vw,1.8rem);padding:.42em clamp(.9rem,2.4vw,1.8rem) .42em 0;font-family:Anton,sans-serif;font-size:clamp(1.55rem,4.2vw,3.1rem);line-height:1.05;text-transform:none;white-space:nowrap}
+.tmq-item i{font-style:normal;font-size:.42em;opacity:.85}
+@media(max-width:56.25em){.tmq-front{transform:rotate(-2deg)}}
