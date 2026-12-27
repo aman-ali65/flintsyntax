@@ -36,6 +36,7 @@ export default function Work() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    el.classList.add('js-reveal');
     const items = el.querySelectorAll('.wk-reveal');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {

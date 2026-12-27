@@ -35,8 +35,8 @@
 .wk-card:hover .wk-arrow{background:#0944f3;border-color:#0944f3;transform:translate(.15rem,-.15rem)}
 
 /* Scroll reveal, staggered */
-.wk-reveal{opacity:0;transform:translateY(1.6rem);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
-.wk-reveal.in{opacity:1;transform:none}
+.wk.js-reveal .wk-reveal{opacity:0;transform:translateY(1.6rem);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.wk.js-reveal .wk-reveal.in{opacity:1;transform:none}
 
 @media(max-width:52em){
   .wk-grid{grid-template-columns:1.3fr 1fr}

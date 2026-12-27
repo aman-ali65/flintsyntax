@@ -1,0 +1,36 @@
+/* Our Process Variant A (Aman 2026-12-27): peek-width white rounded
+   card on midnight, baaki sections jaisa frame. Full-width band
+   rejected. Fluid units, one --peek. */
+.proc{--proc:.25;margin-top:clamp(1rem,3vw,3rem);background:#fff;color:#0b1026;border-radius:2rem;padding:clamp(2.2rem,5vw,4.5rem);scroll-margin-top:clamp(4.5rem,10vw,6.5rem)}
+.proc-heading{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;max-width:46rem}
+.proc-heading span{color:#0944f3}
+.proc-sub{color:#4a5578;line-height:1.65;margin-top:1rem;max-width:36rem;font-size:clamp(.95rem,1.3vw,1.05rem)}
+.proc-track{position:relative;margin-top:clamp(2rem,4vw,3.2rem)}
+.proc-line{height:.28rem;border-radius:99px;background:#e3e9ff;overflow:hidden}
+.proc-dots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,3vw,2.6rem)}
+.proc-dot{justify-self:start;align-self:center;width:1.15rem;height:1.15rem;border-radius:50%;background:#c3d0fb;border:.22rem solid #fff;box-shadow:0 0 0 1px #dbe4ff;transition:background .4s ease,transform .4s ease,box-shadow .4s ease}
+.proc-dot.done{background:#0944f3}
+.proc-dot.on{background:#0944f3;transform:scale(1.35);box-shadow:0 0 0 .45rem rgba(9,68,243,.16)}
+.proc-line i{display:block;height:100%;width:calc(var(--proc)*100%);background:#0944f3;border-radius:99px;transition:width .35s ease}
+.proc-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,3vw,2.6rem);margin-top:clamp(1.8rem,3.5vw,2.8rem);padding:0}
+.proc-step{opacity:.38;transition:opacity .4s ease,transform .4s ease}
+.proc-step.done{opacity:.72}
+.proc-step.on{opacity:1;transform:translateY(-.35rem)}
+.proc-num{font-family:Anton,sans-serif;font-size:clamp(2.6rem,4.5vw,4rem);line-height:1;color:#c3d0fb;transition:color .4s ease}
+.proc-step.on .proc-num{color:#0944f3}
+.proc-step h3{font-size:clamp(1.15rem,1.8vw,1.45rem);margin-top:.9rem}
+.proc-step p{color:#4a5578;line-height:1.62;margin-top:.6rem;font-size:.98rem}
+.proc-get{color:#0b1026}
+.proc-get strong{color:#0944f3}
+.proc-count{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.22em;color:#7280b8;margin-top:clamp(1.8rem,3.5vw,2.8rem)}
+@media(max-width:56.25em){
+  .proc{padding:2rem 1.4rem}
+  .proc-heading{font-size:clamp(2.2rem,10.5vw,3rem)}
+  .proc-steps{grid-template-columns:1fr;gap:1.9rem;margin-top:1.6rem}
+  .proc-step{opacity:.45}
+  .proc-step.on{transform:none}
+  .proc-num{font-size:2.4rem}
+  .proc-track{margin-top:1.6rem}
+  .proc-dot{width:.95rem;height:.95rem}
+}
+@media(prefers-reduced-motion:reduce){.proc-step,.proc-line i,.proc-dot{transition:none}}

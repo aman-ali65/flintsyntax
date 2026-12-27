@@ -1,0 +1,46 @@
+/* FAQ B dual-card LOCKED (Aman 2026-12-27, faq-b-final-v6): left white
+   heading card + Reply blue + First Call white mini cards, right white
+   questions card, on midnight, peek width, just above CTA. */
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(.8rem,1.6vw,1.4rem);margin-top:clamp(1rem,3vw,3rem);scroll-margin-top:clamp(4.5rem,10vw,6.5rem);align-items:stretch}
+.faq-left{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,1.6vw,1.4rem);align-content:start}
+.faq-head-card{grid-column:1/-1;background:#fff;color:#0b1026;border-radius:2rem;padding:clamp(1.8rem,3.5vw,3rem)}
+.faq .fs-eyebrow{color:#0944f3}
+.faq-heading{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1.02;color:#0b1026;margin-top:.6rem}
+.faq-heading span{color:#0944f3}
+.faq-intro{color:#4a5578;line-height:1.65;margin-top:1rem;max-width:24rem}
+.faq-ask-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:clamp(1.4rem,2.5vw,2rem)}
+.faq-ask-btn{display:inline-flex;gap:.6rem;align-items:center;background:#0944f3;color:#fff;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 1.6rem;border-radius:99rem}
+.faq-ask-mail{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#4a5578;word-break:break-all}
+.faq-mini{border-radius:1.6rem;padding:clamp(1.2rem,2.2vw,1.7rem)}
+.faq-mini-eyebrow{display:block;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.faq-mini strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;margin-top:.5rem}
+.faq-mini p{line-height:1.55;margin-top:.35rem;font-size:.95rem}
+.faq-mini-reply{background:#0944f3;color:#fff}
+.faq-mini-reply .faq-mini-eyebrow{color:#fff}
+.faq-mini-reply p{color:#dbe2ff}
+.faq-mini-call{background:#fff;color:#0b1026}
+.faq-mini-call .faq-mini-eyebrow{color:#0944f3}
+.faq-mini-call p{color:#4a5578}
+.faq-list{background:#fff;color:#0b1026;border-radius:2rem;padding:clamp(1.2rem,2.5vw,2.2rem);display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid #e3e8fb;border-radius:1.4rem;transition:background .35s ease}
+.faq-item.on{background:#eef1fe;border-bottom-color:transparent}
+.faq-q{width:100%;display:flex;align-items:center;gap:clamp(.9rem,2vw,1.6rem);background:none;border:0;color:#0b1026;cursor:pointer;text-align:left;font:inherit;font-weight:600;font-size:clamp(1.05rem,1.7vw,1.35rem);padding:clamp(1.1rem,2.2vw,1.5rem) clamp(.9rem,2vw,1.6rem)}
+.faq-num{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#0944f3;flex:none}
+.faq-qtext{flex:1}
+.faq-sign{color:#0944f3;font-size:1.5rem;line-height:1;flex:none}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.faq-item.on .faq-a{grid-template-rows:1fr}
+.faq-a p{overflow:hidden;color:#4a5578;line-height:1.68;padding:0 clamp(.9rem,2vw,1.6rem) 0 calc(clamp(.9rem,2vw,1.6rem) + 2.2rem)}
+.faq-item.on .faq-a p{padding-bottom:clamp(1.1rem,2.2vw,1.5rem)}
+.faq-still{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:clamp(1.2rem,2.5vw,1.8rem) clamp(.9rem,2vw,1.6rem) .4rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#0944f3}
+.faq-still a{color:#0b1026;text-decoration:none}
+@media(max-width:56.25em){.faq{grid-template-columns:1fr}.faq-heading{font-size:clamp(2.3rem,11vw,3.2rem)}.faq-intro{max-width:none}.faq-list{order:2}}
+@media(prefers-reduced-motion:reduce){.faq-a,.faq-item{transition:none}}
+
+/* Wide-screen frame cap (2026-12-26 responsive audit): 105rem cap +
+   centre, peek sab sections ki barabar. Process ab peek-width white
+   rounded card hai (Variant A, full-width band rejected 2026-12-27),
+   is liye woh bhi isi width rule mein hai. */
+:root{--frame:105rem}
+.hero{max-width:var(--frame)}
+.fs-section,.trusted,.tm,.faq,.proc{width:min(calc(100% - calc(2*var(--peek))),var(--frame));margin-left:auto;margin-right:auto}

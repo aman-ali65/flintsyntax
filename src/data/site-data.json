@@ -241,5 +241,111 @@
       "image": "/assets/work/acm-society.webp",
       "slug": "acm-society"
     }
-  ]
+  ],
+  "testimonials": [
+    {
+      "quote": "EduDesk brought our four campuses into one clear system — admissions, fees and attendance finally feel simple for every branch.",
+      "highlight": "one clear system",
+      "name": "Demo Client Name",
+      "company": "Akhtar Science Academy",
+      "project": "EduDesk Project",
+      "voiceSrc": "",
+      "voiceDuration": "0:42",
+      "caseStudySlug": "edudesk",
+      "demo": true
+    },
+    {
+      "quote": "Demo quote — replace with the client's real words from the review form, written or recorded in their own voice.",
+      "highlight": "their own voice",
+      "name": "Demo Client Name",
+      "company": "SuperiorX",
+      "project": "Student Portal + WhatsApp AI",
+      "voiceSrc": "",
+      "voiceDuration": "0:00",
+      "caseStudySlug": "superiorx",
+      "demo": true
+    },
+    {
+      "quote": "Demo quote — real testimonials arrive through the client form and are approved before they appear here.",
+      "highlight": "approved before",
+      "name": "Demo Client Name",
+      "company": "ACM Society",
+      "project": "Society Website",
+      "voiceSrc": "",
+      "voiceDuration": "0:00",
+      "caseStudySlug": "acm-society",
+      "demo": true
+    }
+  ],
+  "process": [
+    {
+      "title": "Discover",
+      "text": "We map your business, users and the exact problem before writing a line of code.",
+      "get": "A clear scope, timeline and fixed quote."
+    },
+    {
+      "title": "Design",
+      "text": "Screens and flows you can click through, shaped around how your team actually works.",
+      "get": "A design you approve before build starts."
+    },
+    {
+      "title": "Build",
+      "text": "Weekly working builds, not promises — you watch the product grow in your hands.",
+      "get": "A live staging link from week one."
+    },
+    {
+      "title": "Launch & Support",
+      "text": "Deployment, training and maintenance handled end to end, long after go-live.",
+      "get": "A system that keeps improving after launch."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does a project cost?",
+      "a": "Fixed quote after a short discovery call. No hourly surprises — you approve the number before we write a line of code."
+    },
+    {
+      "q": "How long will it take?",
+      "a": "A landing page or business website usually ships in 1–2 weeks. Custom software and AI agents depend on scope — you get a clear timeline in the quote before we start, and a live staging link from week one."
+    },
+    {
+      "q": "Do you support it after launch?",
+      "a": "Yes, we stay. Maintenance, SEO, speed, VPS and SSL are handled by us, and small changes do not mean chasing a new developer."
+    },
+    {
+      "q": "Can you build an AI agent for us?",
+      "a": "Usually yes. WhatsApp, voice and RAG chatbots can sit on top of your current website, CRM or database without rebuilding everything."
+    },
+    {
+      "q": "Can you redesign our existing site?",
+      "a": "Yes. We keep what already works, rebuild what slows you down, and migrate content without losing your search rankings."
+    }
+  ],
+  "cta": {
+    "email": "hello@flintsyntax.com",
+    "replyTime": "Same day",
+    "firstCall": "Free · 30 min",
+    "quote": "Fixed, in writing"
+  },
+  "footer": {
+    "services": [
+      "Development",
+      "Custom Software",
+      "AI Agents",
+      "Automation",
+      "Maintenance"
+    ],
+    "company": [
+      "Work",
+      "Process",
+      "FAQ",
+      "Contact"
+    ],
+    "socials": [
+      "LinkedIn",
+      "GitHub",
+      "X",
+      "Instagram"
+    ]
+  }
 }

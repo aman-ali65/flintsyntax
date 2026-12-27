@@ -33,9 +33,9 @@
 .svc-midnight .svc-more{color:#b9c1fe}
 .svc-tint{background:#e3e9ff}
 /* Scroll reveal (SplitText-style words + staggered cards) */
-.svc-reveal{opacity:0;transform:translateY(1.6rem);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.svc.js-reveal .svc-reveal{opacity:0;transform:translateY(1.6rem);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
 .svc-card.svc-reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease}
-.svc-reveal.in{opacity:1;transform:none}
+.svc.js-reveal .svc-reveal.in{opacity:1;transform:none}
 .svc-card.svc-reveal.in:hover{transform:translateY(-.3rem)}
 @media(max-width:52em){
   .svc-grid{grid-template-columns:1fr 1fr}
@@ -64,4 +64,10 @@
 @media(prefers-reduced-motion:reduce){
   .svc-reveal{opacity:1;transform:none;transition:none}
   .svc-card,.svc-art,.svc-btn{transition:none}
+}
+/* 300px audit fix: icon+title row card se bahar ja rahi thi */
+@media(max-width:22.5em){
+  .svc-top{gap:.65rem}
+  .svc-art,.svc-royal .svc-art{width:2.6rem;height:2.6rem}
+  .svc-card h3{font-size:1.12rem}
 }

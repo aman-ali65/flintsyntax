@@ -1170,3 +1170,6 @@ body.nav-open .pill-line{height:1px}
 .fs-footer{text-align:center;color:#8d9ff7;padding:2.5rem 1rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.1em}
 @media(max-width:48em){.service-row{grid-template-columns:auto 1fr}.service-row ul{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+/* Tablet peek fix (2026-12-26 responsive audit): 761-900px hero peek
+   1.75rem thi, sections 1rem — ab sab barabar. */
+@media(min-width:47.5625em) and (max-width:56.25em){:root{--peek:1.75rem}}

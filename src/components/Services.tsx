@@ -10,6 +10,7 @@ export default function Services() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    el.classList.add('js-reveal');
     const items = el.querySelectorAll('.svc-reveal');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       items.forEach((i) => i.classList.add('in'));

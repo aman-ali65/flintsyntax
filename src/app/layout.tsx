@@ -3,6 +3,10 @@ import './hero.css';
 import './services.css';
 import './trusted.css';
 import './work.css';
+import './testimonials.css';
+import './process.css';
+import './faq.css';
+import './cta.css';
 export const metadata: Metadata = { title: 'FlintSyntax — Software, AI Agents & Automation', description: 'Custom software, WhatsApp AI agents and automation.' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><head>
