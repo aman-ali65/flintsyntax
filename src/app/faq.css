@@ -22,8 +22,14 @@
 .faq-mini-call .faq-mini-eyebrow{color:#0944f3}
 .faq-mini-call p{color:#4a5578}
 .faq-list{background:#fff;color:#0b1026;border-radius:2rem;padding:clamp(1.2rem,2.5vw,2.2rem);display:flex;flex-direction:column}
-.faq-item{border-bottom:1px solid #e3e8fb;border-radius:1.4rem;transition:background .35s ease}
-.faq-item.on{background:#eef1fe;border-bottom-color:transparent}
+/* Divider line seedhi hai, radius nahi; sirf open fill par border
+   radius hai (Aman 2026-12-28). Open fill divider se thora gap le
+   kar float karta hai; us ki divider alag seedhi line hai jo gap
+   ke neeche halki si show hoti hai. */
+.faq-item{--faq-open-gap:clamp(.5rem,1.2vw,.75rem);position:relative;border-bottom:1px solid #e3e8fb;border-radius:0;transition:background .35s ease,border-color .35s ease,border-radius .35s ease,margin .35s ease}
+.faq-item::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#c3cff6;opacity:0;transition:opacity .35s ease,bottom .35s ease;pointer-events:none}
+.faq-item.on{background:#eef1fe;border-bottom-color:transparent;border-radius:clamp(1rem,2vw,1.4rem);margin:var(--faq-open-gap) 0}
+.faq-item.on::after{opacity:1;bottom:calc(-1px - var(--faq-open-gap))}
 .faq-q{width:100%;display:flex;align-items:center;gap:clamp(.9rem,2vw,1.6rem);background:none;border:0;color:#0b1026;cursor:pointer;text-align:left;font:inherit;font-weight:600;font-size:clamp(1.05rem,1.7vw,1.35rem);padding:clamp(1.1rem,2.2vw,1.5rem) clamp(.9rem,2vw,1.6rem)}
 .faq-num{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#0944f3;flex:none}
 .faq-qtext{flex:1}

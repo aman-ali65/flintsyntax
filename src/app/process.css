@@ -37,7 +37,12 @@
      (--proc-card-h JS measure karta hai) taake cover exact ho. */
   .proc-track{position:sticky;top:6.4rem;z-index:10;background:#fff;
     margin-top:1.6rem;padding-bottom:.5rem}
-  .proc-steps{grid-template-columns:1fr;gap:0;margin-top:1.4rem}
+  /* display:block zaroori hai: grid mein sticky step apni hi row
+     (apni height) ke andar qaid rehta hai, travel ki jagah nahi
+     milti, is liye live scroll par stacking kaam nahi karta tha.
+     Block flow mein har step poori list ki height mein sticky
+     travel karta hai aur agla text usay cover karta hai. */
+  .proc-steps{display:block;margin-top:1.4rem}
   .proc-step{position:sticky;top:8.9rem;background:#fff;
     padding:0 0 2.2rem;min-height:var(--proc-card-h,0px);opacity:1}
   .proc-step.done{opacity:1}
