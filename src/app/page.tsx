@@ -9,6 +9,7 @@ import Blog from '@/components/Blog';
 import Faq from '@/components/Faq';
 import Cta from '@/components/Cta';
 import Footer from '@/components/Footer';
+import PageAnimations from '@/components/PageAnimations';
 
 export default function Page() {
   return (<main>
@@ -23,5 +24,6 @@ export default function Page() {
     <Faq />
     <Cta />
     <Footer />
+    <PageAnimations />
   </main>);
 }

@@ -8,7 +8,7 @@ type WorkItem = (typeof data.work)[number];
 function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
   return (
     <a
-      className={`wk-card${big ? ' wk-big' : ''} wk-reveal`}
+      className={`wk-card${big ? ' wk-big' : ''}`}
       style={{ transitionDelay: `${i * 110}ms` }}
       href={`/work/${w.slug}`}
       aria-label={`${w.title} case study`}
@@ -52,21 +52,7 @@ export default function Work() {
     );
     items.forEach((i) => io.observe(i));
 
-    /* Light parallax: flagship image drifts a touch slower than scroll. */
-    const img = el.querySelector<HTMLElement>('.wk-big .wk-img');
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        if (!img) return;
-        const r = el.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
-        img.style.transform = `scale(1.12) translateY(${(p - 0.5) * -3}%)`;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => { io.disconnect(); window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+    return () => io.disconnect();
   }, []);
 
   const [featured, ...rest] = data.work;
@@ -78,7 +64,7 @@ export default function Work() {
       <div className="wk-head">
         <div>
           <div className="fs-eyebrow wk-reveal">{'// Selected work'}</div>
-          <h2 className="wk-heading wk-reveal">Work that <span>ships</span></h2>
+          <h2 className="wk-heading">Work that <span>ships</span></h2>
           <p className="wk-sub wk-reveal">
             Real systems, live for real clients — each with its own case study,
             live preview and client review.

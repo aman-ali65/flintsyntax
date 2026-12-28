@@ -3,8 +3,6 @@ import { useEffect, useRef } from 'react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
 
-const HEADLINE = ['Everything', 'your', 'business', 'needs', 'to'];
-
 export default function Services() {
   const ref = useRef<HTMLElement>(null);
 
@@ -32,12 +30,7 @@ export default function Services() {
       <div className="svc-head">
         <div>
           <div className="fs-eyebrow svc-reveal">{'// Our services'}</div>
-          <h2 className="svc-title">
-            {HEADLINE.map((w, i) => (
-              <span key={w} className="svc-word svc-reveal" style={{ transitionDelay: `${i * 70}ms` }}>{w}&nbsp;</span>
-            ))}
-            <span className="svc-word svc-reveal svc-accent" style={{ transitionDelay: `${HEADLINE.length * 70}ms` }}>grow</span>
-          </h2>
+          <h2 className="svc-title">Everything your business needs to <span className="svc-accent">grow</span></h2>
           <p className="svc-sub svc-reveal">From first idea to daily operations — software, AI agents and automation under one roof.</p>
         </div>
         <a className="svc-btn svc-reveal roll-btn" href="#contact"><RollingLabel>View All Services</RollingLabel></a>
@@ -46,7 +39,7 @@ export default function Services() {
         {data.services.map((s, i) => (
           <article
             key={s.title}
-            className={`svc-card svc-${s.theme} svc-reveal`}
+            className={`svc-card svc-${s.theme}`}
             style={{ transitionDelay: `${i * 90}ms` }}
           >
             <div className="svc-top">
