@@ -6,7 +6,7 @@
 .wk-heading{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:.98;letter-spacing:.01em}
 .wk-heading span{color:#0944f3}
 .wk-sub{color:#4b5578;max-width:36rem;line-height:1.65;font-size:clamp(.95rem,1.4vw,1.05rem);margin-top:.9rem}
-.wk-btn{background:#0a0f2e;color:#fff;padding:.95rem 1.45rem;border-radius:.85rem;font-weight:700;white-space:nowrap;font-size:.95rem;text-decoration:none;transition:background .25s ease,transform .25s ease}
+.wk-btn{background:#0a0f2e;color:#fff;padding:.95rem 1.45rem;border-radius:.85rem;font-weight:700;white-space:nowrap;font-size:.95rem;text-decoration:none;transition:background .45s ease,transform .25s ease}
 .wk-btn:hover{background:#0944f3;transform:translateY(-.12rem)}
 
 .wk-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(.8rem,1.4vw,1.1rem)}

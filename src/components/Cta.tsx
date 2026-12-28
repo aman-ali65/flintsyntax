@@ -1,6 +1,7 @@
 'use client';
 import data from '@/data/site-data.json';
 import StrikeFlintButton from '@/components/StrikeFlintButton';
+import RollingLabel from '@/components/RollingLabel';
 
 /* CTA centre (Aman 2026-12-27): content centre align, right contact
    dabba removed — khali khali acha lagta hai jaisa pehle tha. */
@@ -15,8 +16,8 @@ export default function Cta() {
         {/* Exact saved Strike Flint (Aman 2026-12-27): spark burst pehle
             dikhe, mailto burst ke baad khule — foran mailto se effect
             nazar hi nahi aata tha. */}
-        <StrikeFlintButton className="cta-btn" onClick={() => { window.setTimeout(() => { window.location.href = `mailto:${c.email}`; }, 380); }}>
-          <span aria-hidden="true">⚒</span> Strike Flint
+        <StrikeFlintButton className="cta-btn roll-btn" onClick={() => { window.setTimeout(() => { window.location.href = `mailto:${c.email}`; }, 580); }}>
+          <RollingLabel><span aria-hidden="true">⚒</span> Strike Flint</RollingLabel>
         </StrikeFlintButton>
         <a className="cta-mail" href={`mailto:${c.email}`}>{c.email}</a>
       </div>

@@ -35,8 +35,8 @@ export interface StrikeFlintOptions {
   colors?: string[];
 }
 
-const DEFAULT_COLORS = ['#f97316', '#fb923c', '#f59e0b', '#fbbf24', '#fde68a'];
-const GLOW = '0 0 6px rgba(249,115,22,0.9), 0 0 2px rgba(251,191,36,0.9)';
+const DEFAULT_COLORS = ['#e0f2fe', '#7dd3fc', '#38bdf8', '#2563eb', '#93c5fd'];
+const GLOW = '0 0 10px rgba(56,189,248,0.95), 0 0 3px rgba(147,197,253,0.95)';
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
@@ -48,9 +48,9 @@ export function strikeFlint(
 ) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const count = options.count ?? [20, 28];
-  const distance = options.distance ?? [6, 18];
-  const duration = options.duration ?? 300;
+  const count = options.count ?? [30, 42];
+  const distance = options.distance ?? [20, 48];
+  const duration = options.duration ?? 540;
   const colors = options.colors ?? DEFAULT_COLORS;
 
   const rect = host.getBoundingClientRect();
@@ -78,8 +78,8 @@ export function strikeFlint(
       position: 'absolute',
       left: `${cx}px`,
       top: `${cy}px`,
-      width: `${rand(4, 9)}px`,
-      height: '1.5px',
+      width: `${rand(9, 18)}px`,
+      height: '2.5px',
       borderRadius: '999px',
       background: colors[Math.floor(Math.random() * colors.length)],
       boxShadow: GLOW,

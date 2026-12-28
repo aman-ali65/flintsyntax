@@ -9,6 +9,8 @@ import './process.css';
 import './blog.css';
 import './faq.css';
 import './cta.css';
+import './rolling.css';
+import './arrows.css';
 export const metadata: Metadata = { title: 'FlintSyntax — Software, AI Agents & Automation', description: 'Custom software, WhatsApp AI agents and automation.' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><head>

@@ -1,0 +1,16 @@
+/* Rolling button text — exact timing Aman ki ROLLING_EFFECT.txt se:
+   pehla label rotateX(90deg) translate3d(0,-10px,0) opacity 0,
+   dusra rotateX(-90deg) se rotateX(0), .55s/.75s
+   cubic-bezier(.645,.045,.355,1), opacity .35s delays ke saath.
+   Sirf .roll-btn (background-colour buttons) par. */
+.roll-label{position:relative;display:inline-block;overflow:hidden;vertical-align:top;perspective:600px}
+.roll-face{display:block;white-space:nowrap;transform-origin:top;transition:transform .55s cubic-bezier(.645,.045,.355,1),opacity .35s linear .2s}
+.roll-face-a{opacity:1;transform:rotateX(0deg)}
+.roll-face-b{position:absolute;inset:0;opacity:0;transform:rotateX(-90deg) translate3d(0,10px,0);transform-origin:bottom}
+.roll-btn:hover .roll-face-a,.roll-btn:focus-visible .roll-face-a,.roll-btn:active .roll-face-a{opacity:0;transform:rotateX(90deg) translate3d(0,-10px,0)}
+.roll-btn:hover .roll-face-b,.roll-btn:focus-visible .roll-face-b,.roll-btn:active .roll-face-b{opacity:1;transform:rotateX(0deg);transition:transform .75s cubic-bezier(.645,.045,.355,1),opacity .35s linear .3s}
+@media (prefers-reduced-motion:reduce){
+  .roll-face{transition:none}
+  .roll-btn:hover .roll-face-a,.roll-btn:focus-visible .roll-face-a,.roll-btn:active .roll-face-a{opacity:1;transform:none}
+  .roll-btn:hover .roll-face-b,.roll-btn:focus-visible .roll-face-b,.roll-btn:active .roll-face-b{opacity:0;transform:none}
+}

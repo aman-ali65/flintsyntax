@@ -25,7 +25,7 @@ export default function Blog() {
           <h2 className="blog-heading">From the <span>Flint.</span></h2>
           <p className="blog-sub">Notes on building software, AI agents and automation.</p>
         </div>
-        <a className="blog-viewall" href="#blog">View all <span aria-hidden="true">→</span></a>
+        <a className="blog-viewall u-link" href="#blog">View all <span aria-hidden="true">→</span></a>
       </div>
 
       <div className="blog-grid">
@@ -62,7 +62,7 @@ export default function Blog() {
               <span className="blog-card-title">{bento[0].title}</span>
               <span className="blog-card-foot">
                 <span>{bento[0].readTime}</span>
-                <span className="blog-arrow" aria-hidden="true">↗</span>
+                <span className="blog-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
               </span>
               <span className="blog-ghost" aria-hidden="true">02</span>
             </a>
@@ -78,7 +78,7 @@ export default function Blog() {
                 <span className="blog-card-title">{post.title}</span>
                 <span className="blog-card-foot">
                   <span>{post.readTime}</span>
-                  <span className="blog-arrow" aria-hidden="true">↗</span>
+                  <span className="blog-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
                 </span>
               </a>
             ))}
@@ -93,7 +93,7 @@ export default function Blog() {
               <span className="blog-row-num">{num(i + 4)}</span>
               <span className="blog-row-title">{post.title}</span>
               <span className="blog-row-meta">{post.category} · {post.readTime}</span>
-              <span className="blog-arrow" aria-hidden="true">↗</span>
+              <span className="blog-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
             </a>
           ))}
         </div>

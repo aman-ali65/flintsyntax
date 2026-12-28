@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import data from '@/data/site-data.json';
+import RollingLabel from '@/components/RollingLabel';
 
 const HEADLINE = ['Everything', 'your', 'business', 'needs', 'to'];
 
@@ -39,7 +40,7 @@ export default function Services() {
           </h2>
           <p className="svc-sub svc-reveal">From first idea to daily operations — software, AI agents and automation under one roof.</p>
         </div>
-        <a className="svc-btn svc-reveal" href="#contact">View All Services →</a>
+        <a className="svc-btn svc-reveal roll-btn" href="#contact"><RollingLabel>View All Services</RollingLabel></a>
       </div>
       <div className="svc-grid">
         {data.services.map((s, i) => (
@@ -56,7 +57,7 @@ export default function Services() {
               <h3>{s.title}</h3>
             </div>
             <p>{s.description}</p>
-            <a className="svc-more" href={s.href}>Learn More&nbsp;&nbsp;→</a>
+            <a className="svc-more u-link" href={s.href}><span>Learn More</span><span className="u-arrow" aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>

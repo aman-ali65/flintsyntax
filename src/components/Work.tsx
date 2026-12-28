@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import data from '@/data/site-data.json';
+import RollingLabel from '@/components/RollingLabel';
 
 type WorkItem = (typeof data.work)[number];
 
@@ -24,7 +25,7 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
             : <span className="wk-tags">{w.tags}</span>}
           <span className="wk-meta">{w.meta}</span>
         </span>
-        <span className="wk-arrow" aria-hidden="true">↗</span>
+        <span className="wk-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
       </span>
     </a>
   );
@@ -83,7 +84,7 @@ export default function Work() {
             live preview and client review.
           </p>
         </div>
-        <a className="wk-btn wk-reveal" href="#work">View All Projects →</a>
+        <a className="wk-btn wk-reveal roll-btn" href="#work"><RollingLabel>View All Projects</RollingLabel></a>
       </div>
       <div className="wk-grid">
         {featured && <Card w={featured} i={0} big />}

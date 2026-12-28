@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import data from '@/data/site-data.json';
+import RollingLabel from '@/components/RollingLabel';
 
 const ICONS: Record<string, string> = {
   target: "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4.5'/><circle cx='12' cy='12' r='1' fill='#fff'/></svg>",
@@ -121,7 +122,7 @@ export default function Hero() {
               <span className="logo-face logo-text"><img src="/assets/flintsyntax-wordmark-on-dark.svg" alt="FlintSyntax" /></span>
               <span className="logo-face logo-icon"><img src="/assets/flintsyntax-symbol-on-dark.svg" alt="" aria-hidden="true" /></span>
             </span></a>
-            <div className="right"><a className="btn" href="#contact">Let&apos;s Talk</a>
+            <div className="right"><a className="btn roll-btn" href="#contact"><RollingLabel>Let&apos;s Talk</RollingLabel></a>
               <button className="burger" aria-label="Menu" aria-expanded="false"><span></span></button></div>
           </div>
           <div className="pill-line"></div>

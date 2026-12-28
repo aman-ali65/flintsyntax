@@ -5,7 +5,7 @@
 .svc-word{display:inline-block}
 .svc-accent{color:#0944f3}
 .svc-sub{color:#4b5578;max-width:36rem;line-height:1.65;font-size:clamp(.95rem,1.4vw,1.05rem);margin-top:.9rem}
-.svc-btn{background:#0a0f2e;color:#fff;padding:.95rem 1.45rem;border-radius:.85rem;font-weight:700;white-space:nowrap;font-size:.95rem;text-decoration:none;transition:background .25s ease,transform .25s ease}
+.svc-btn{background:#0a0f2e;color:#fff;padding:.95rem 1.45rem;border-radius:.85rem;font-weight:700;white-space:nowrap;font-size:.95rem;text-decoration:none;transition:background .45s ease,transform .25s ease}
 .svc-btn:hover{background:#0944f3;transform:translateY(-.12rem)}
 .svc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.8rem,1.4vw,1.1rem)}
 .svc-card{border-radius:1.4rem;padding:clamp(1.4rem,2.2vw,1.9rem);background:#f4f6ff;border:1px solid #dbe4ff;position:relative;overflow:hidden;min-height:15.5rem;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}

@@ -46,7 +46,7 @@ export default function Testimonials() {
           <div className="tm-meta">
             <span className="tm-avatar" aria-hidden="true">{t.name.charAt(0)}</span>
             <span className="tm-who"><strong>{t.name}</strong><small>{t.company} · {t.project}</small></span>
-            <a className="tm-continue" href={`/work/${t.caseStudySlug}`}>Continue to case study <span>↗</span></a>
+            <a className="tm-continue u-link" href={`/work/${t.caseStudySlug}`}><span>Continue to case study</span><span className="takeoff" aria-hidden="true"><span>↗</span><span>↗</span></span></a>
           </div>
           <div className="tm-voice">
             <button className="tm-play" onClick={toggle} aria-label={playing ? 'Pause voice note' : 'Play voice note'}>
