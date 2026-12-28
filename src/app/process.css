@@ -26,11 +26,29 @@
 @media(max-width:56.25em){
   .proc{padding:2rem 1.4rem}
   .proc-heading{font-size:clamp(2.2rem,10.5vw,3rem)}
-  .proc-steps{grid-template-columns:1fr;gap:1.9rem;margin-top:1.6rem}
-  .proc-step{opacity:.45}
+  /* Aman 2026-12-28 correction: text waisa hi original plain —
+     koi border, radius, shadow ya blue tint NAHI, number title ke
+     UPAR. Shuru mein koi overlap nahi, steps normal flow mein
+     ek ke neeche ek. Line (track) header pill ke neeche sticky
+     rehti hai, us ke neeche text 01 rukta hai; scroll par text 02
+     upar aa kar sirf safed background se 01 ko POORA hide kar
+     deta hai, phir 03, 04, section khatam. Reverse scroll par
+     waisa hi unstack. Har text block same height
+     (--proc-card-h JS measure karta hai) taake cover exact ho. */
+  .proc-track{position:sticky;top:6.4rem;z-index:10;background:#fff;
+    margin-top:1.6rem;padding-bottom:.5rem}
+  .proc-steps{grid-template-columns:1fr;gap:0;margin-top:1.4rem}
+  .proc-step{position:sticky;top:8.9rem;background:#fff;
+    padding:0 0 2.2rem;min-height:var(--proc-card-h,0px);opacity:1}
+  .proc-step.done{opacity:1}
   .proc-step.on{transform:none}
-  .proc-num{font-size:2.4rem}
-  .proc-track{margin-top:1.6rem}
+  .proc-step:nth-child(1){z-index:1}
+  .proc-step:nth-child(2){z-index:2}
+  .proc-step:nth-child(3){z-index:3}
+  .proc-step:nth-child(4){z-index:4}
   .proc-dot{width:.95rem;height:.95rem}
 }
 @media(prefers-reduced-motion:reduce){.proc-step,.proc-line i,.proc-dot{transition:none}}
+@media(max-width:56.25em) and (prefers-reduced-motion:reduce){
+  .proc-track,.proc-step{position:static}
+}

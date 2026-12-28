@@ -7,7 +7,9 @@ import data from '@/data/site-data.json';
 /* Our Process — white floating card (peek width) so it reads as its own
    light section after the midnight testimonials, never merged with it.
    Desktop: GSAP pin + scrub, active step advances with scroll.
-   Mobile: vertical steps, active follows scroll into view. */
+   Mobile: plain text stacking — line sticky, us ke neeche text 01
+   rukta hai, scroll par agla text safed background se pichle ko
+   poora hide karta hai, reverse par unstack (Aman 2026-12-28). */
 export default function Process() {
   const steps = data.process;
   const [active, setActive] = useState(0);
@@ -25,7 +27,7 @@ export default function Process() {
         start: () => {
           const steps = root.querySelector('.proc-steps');
           const offset = steps ? steps.getBoundingClientRect().top - root.getBoundingClientRect().top : 0;
-          return `top top+=${Math.round(window.innerHeight * 0.68 - offset)}`;
+          return `top top+=${Math.round(window.innerHeight * 0.6 - offset)}`;
         },
         end: () => `+=${window.innerHeight * 1.6}`,
         pin: true,
@@ -38,18 +40,45 @@ export default function Process() {
       });
       return () => { st.kill(); };
     }
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => {
-        if (e.isIntersecting) {
-          const n = Number((e.target as HTMLElement).dataset.i);
-          setActive(n);
-          root.style.setProperty('--proc', String((n + 1) / steps.length));
-        }
-      }),
-      { rootMargin: '-40% 0px -40% 0px' },
-    );
-    root.querySelectorAll('.proc-step').forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    /* Mobile stacking: sab text blocks ki height barabar karo
+       (sab se lambe jitni) taake cover karne wala text pichle ko
+       poora chhupa le, number samet. Koi negative margin nahi —
+       shuru mein steps normal flow mein ek ke neeche ek hain. */
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.proc-step'));
+    const list = root.querySelector<HTMLElement>('.proc-steps');
+    const measure = () => {
+      root.style.removeProperty('--proc-card-h');
+      const content = Math.max(...cards.map((c) => c.offsetHeight));
+      root.style.setProperty('--proc-card-h', `${content}px`);
+    };
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!cards.length || !list) return;
+      const stickTop = parseFloat(getComputedStyle(cards[0]).top) || 0;
+      const cardH = cards[0].offsetHeight;
+      /* Active = sab se aakhri card jo aadha se zyada cover kar chuka */
+      let n = 0;
+      cards.forEach((c, i) => {
+        if (c.getBoundingClientRect().top <= stickTop + cardH * 0.5) n = i;
+      });
+      setActive(n);
+      const travel = Math.max(1, list.offsetHeight - cardH);
+      const done = Math.min(1, Math.max(0, (stickTop - list.getBoundingClientRect().top) / travel));
+      root.style.setProperty('--proc', String(0.25 + done * 0.75));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onResize = () => { measure(); update(); };
+    measure();
+    update();
+    if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); update(); });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, [steps.length]);
 
   return (
