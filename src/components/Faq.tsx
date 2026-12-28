@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import data from '@/data/site-data.json';
+import RollingLabel from '@/components/RollingLabel';
 
 /* FAQ B dual-card LOCKED (Aman 2026-12-27, faq-b-final-v6): left bara
    white heading card + Reply Time royal blue + First Call white chhote
@@ -16,7 +17,7 @@ export default function Faq() {
           <h2 className="faq-heading">Questions,<br />answered<br /><span>straight.</span></h2>
           <p className="faq-intro">Everything clients ask us before the first call — answered the way we&apos;d answer on it.</p>
           <div className="faq-ask-row">
-            <a className="faq-ask-btn" href={`mailto:${data.cta.email}`}>Ask us <span aria-hidden="true">→</span></a>
+            <a className="faq-ask-btn roll-btn" href={`mailto:${data.cta.email}`}><RollingLabel>Ask us</RollingLabel></a>
             <span className="faq-ask-mail">{data.cta.email}</span>
           </div>
         </div>
@@ -44,7 +45,7 @@ export default function Faq() {
         ))}
         <div className="faq-still">
           <span>Still unsure?</span>
-          <a href={`mailto:${data.cta.email}`}>Ask us <span aria-hidden="true">→</span></a>
+          <a className="u-link" href={`mailto:${data.cta.email}`}>Ask us <span className="u-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

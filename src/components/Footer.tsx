@@ -53,9 +53,9 @@ export default function Footer() {
           <p>Software, AI agents and automation — built end to end, supported after launch.</p>
           <span className="foot-mail">{data.cta.email}</span>
         </div>
-        <nav aria-label="Services"><h3>Services</h3>{f.services.map(s => <a key={s} href="#services">{s}</a>)}</nav>
-        <nav aria-label="Company"><h3>Company</h3>{f.company.map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}</nav>
-        <nav aria-label="Socials"><h3>Follow</h3>{f.socials.map(s => <a key={s} href="#contact">{s}</a>)}</nav>
+        <nav aria-label="Services"><h3>Services</h3>{f.services.map(s => <a key={s} className="foot-link" href="#services"><span className="foot-link-label">{s}</span><span className="takeoff" aria-hidden="true"><span>↗</span><span>↗</span></span></a>)}</nav>
+        <nav aria-label="Company"><h3>Company</h3>{f.company.map(s => <a key={s} className="foot-link" href={`#${s.toLowerCase()}`}>{/* Blog link baad mein, case-study pages ke saath */}<span className="foot-link-label">{s}</span><span className="takeoff" aria-hidden="true"><span>↗</span><span>↗</span></span></a>)}</nav>
+        <nav aria-label="Socials"><h3>Follow</h3>{f.socials.map(s => <a key={s} className="foot-link" href="#contact"><span className="foot-link-label">{s}</span><span className="takeoff" aria-hidden="true"><span>↗</span><span>↗</span></span></a>)}</nav>
       </div>
       <div className="foot-base"><span>© {new Date().getFullYear()} FlintSyntax</span><span>Privacy · Terms</span></div>
       <div className="foot-word-wrap" aria-hidden="true">

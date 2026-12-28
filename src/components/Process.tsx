@@ -22,7 +22,11 @@ export default function Process() {
       gsap.registerPlugin(ScrollTrigger);
       const st = ScrollTrigger.create({
         trigger: root,
-        start: 'top top+=72',
+        start: () => {
+          const steps = root.querySelector('.proc-steps');
+          const offset = steps ? steps.getBoundingClientRect().top - root.getBoundingClientRect().top : 0;
+          return `top top+=${Math.round(window.innerHeight * 0.68 - offset)}`;
+        },
         end: () => `+=${window.innerHeight * 1.6}`,
         pin: true,
         scrub: 0.6,

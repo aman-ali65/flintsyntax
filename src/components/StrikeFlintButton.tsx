@@ -48,9 +48,9 @@ export function strikeFlint(
 ) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const count = options.count ?? [30, 42];
-  const distance = options.distance ?? [20, 48];
-  const duration = options.duration ?? 540;
+  const count = options.count ?? [52, 68];
+  const distance = options.distance ?? [38, 96];
+  const duration = options.duration ?? 760;
   const colors = options.colors ?? DEFAULT_COLORS;
 
   const rect = host.getBoundingClientRect();
@@ -69,6 +69,10 @@ export function strikeFlint(
   } as CSSStyleDeclaration);
   host.appendChild(layer);
 
+  const flash = document.createElement('span');
+  Object.assign(flash.style,{position:'absolute',left:`${cx}px`,top:`${cy}px`,width:'18px',height:'18px',borderRadius:'50%',background:'radial-gradient(circle,#fff 0%,#7dd3fc 35%,rgba(37,99,235,.55) 65%,transparent 72%)',boxShadow:'0 0 34px 12px rgba(56,189,248,.85)',transform:'translate(-50%,-50%) scale(.4)',opacity:'1',transition:`transform ${duration}ms ease-out,opacity ${duration}ms ease-out`} as CSSStyleDeclaration);
+  layer.appendChild(flash);
+  requestAnimationFrame(()=>{flash.style.transform='translate(-50%,-50%) scale(2.1)';flash.style.opacity='0';});
   const n = Math.round(rand(count[0], count[1]));
   for (let i = 0; i < n; i++) {
     const angle = (i / n) * Math.PI * 2 + rand(-0.25, 0.25);
@@ -78,8 +82,8 @@ export function strikeFlint(
       position: 'absolute',
       left: `${cx}px`,
       top: `${cy}px`,
-      width: `${rand(9, 18)}px`,
-      height: '2.5px',
+      width: `${rand(16, 30)}px`,
+      height: '3.5px',
       borderRadius: '999px',
       background: colors[Math.floor(Math.random() * colors.length)],
       boxShadow: GLOW,

@@ -41,3 +41,18 @@
 @media(prefers-reduced-motion:reduce){
   .u-link::after,.u-arrow,.takeoff>span,.circle-arrow,.circle-arrow>span{transition:none}
 }
+
+/* Blog featured Read the essay underline grow on card hover */
+.blog-read{position:relative;display:inline-flex;align-items:center;gap:.85rem;align-self:flex-start;padding-bottom:.35rem;transition:color .3s ease}
+.blog-read::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.3}
+.blog-read::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.645,.045,.355,1)}
+.blog-featured:hover .blog-read,.blog-featured:focus-visible .blog-read{color:#5b3df0}
+.blog-featured:hover .blog-read::after,.blog-featured:focus-visible .blog-read::after{transform:scaleX(1)}
+.blog-read span{transition:transform .35s cubic-bezier(.645,.045,.355,1)}
+.blog-featured:hover .blog-read span{transform:translateX(.3rem)}
+.swap-btn{transition:background .3s ease,color .3s ease,border-color .3s ease}
+.swap-btn.dark:hover{background:#0944f3}
+.swap-btn.light:hover{background:#0a0f2e;color:#fff;border-color:#0a0f2e}
+.faq-ask-btn{transition:background .3s ease}
+.faq-ask-btn:hover{background:#0a0f2e}
+@media(prefers-reduced-motion:reduce){.blog-read::after,.blog-read span{transition:none}}

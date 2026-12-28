@@ -141,7 +141,7 @@ export default function Hero() {
           <div className="eyebrow">{h.eyebrow}</div>
           <h1>{h.headlineTop} <span>{h.headlineAccent}</span></h1>
           <p>{h.subtext}</p>
-          <div className="swap-btns">{h.buttons.map((b) => <a key={b.label} className={`swap-btn ${b.style}`} href={b.href}>{b.label}</a>)}</div>
+          <div className="swap-btns">{h.buttons.map((b) => <a key={b.label} className={`swap-btn roll-btn ${b.style}`} href={b.href}><RollingLabel>{b.label}</RollingLabel></a>)}</div>
           <div className="swap-stats">{h.stats.map((s) => <div key={s.title}><b>{s.title}</b><span>{s.text}</span></div>)}</div>
         </div>
         <div className="visual" aria-label="Layered glass cards">
