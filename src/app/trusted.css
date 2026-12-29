@@ -4,5 +4,6 @@
 .trusted-head{padding:0 clamp(1.25rem,5vw,4.5rem)}
 .trusted .fs-eyebrow{margin-bottom:clamp(.8rem,2vw,1.4rem)}
 .trusted .logoloop{width:100%}
-.trusted .logoloop__item img{height:clamp(2.5rem,4.5vw,3.25rem);width:auto;max-width:min(10rem,52vw);object-fit:contain;filter:grayscale(1);opacity:.62}
-.trusted .logoloop__item:hover img{opacity:.92}
+.trusted .logoloop__item img{height:clamp(2.5rem,4.5vw,3.25rem);width:auto;max-width:min(10rem,52vw);object-fit:contain;filter:grayscale(1);opacity:.62;transition:filter .35s ease,opacity .35s ease}
+/* Hover par loop rukta hai, logo bara hota hai (LogoLoop) aur asal rang mein aata hai */
+.trusted .logoloop__item:hover img{filter:grayscale(0);opacity:1}
