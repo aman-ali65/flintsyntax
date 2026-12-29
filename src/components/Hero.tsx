@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
+import { ChevronDown } from 'lucide-react';
 
 const ICONS: Record<string, string> = {
   target: "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4.5'/><circle cx='12' cy='12' r='1' fill='#fff'/></svg>",
@@ -10,18 +11,52 @@ const ICONS: Record<string, string> = {
   nodes: "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round'><circle cx='5' cy='6' r='2.5'/><circle cx='19' cy='6' r='2.5'/><circle cx='12' cy='18' r='2.5'/><path d='M7.5 6h9M6.5 8l4 7.5M17.5 8l-4 7.5'/></svg>",
 };
 
+type PanelItem = { label: string; sub?: string; href: string; image?: string };
+type NavPanel = { type: 'image' | 'list' | 'cards'; heading?: string; sub?: string; image?: string; href?: string; items?: PanelItem[] };
+type NavItem = { eye: string; href: string; label: string; mobileChevron?: boolean; panel?: NavPanel };
+/* Left menu bhi object keys se: site-data.json > menu.items
+   { home: {...}, services: {...}, ... } — har key ke andar
+   eye/label/href + panel (right side). Kuch hardcoded nahi;
+   admin panel baad mein isi object ko edit/sync karega. */
+const NAV = Object.values(data.menu.items) as NavItem[];
+const NAV_SMALL = data.menu.small as { label: string; href: string }[];
+
+/* Panel content ek hi jagah: desktop par right side, mobile par
+   chevron accordion ke andar. Dono object se, items apne links. */
+function PanelContent({ n, tabbable }: { n: NavItem; tabbable: boolean }) {
+  const p = n.panel; if (!p) return null;
+  const ti = tabbable ? 0 : -1;
+  if (p.type === 'image') return (
+    <a className="panel-image" href={p.href || n.href} tabIndex={ti}>
+      <img data-src={p.image} width={465} height={348} alt="" loading="lazy" fetchPriority="low" decoding="async" />
+      {p.heading && <span className="panel-image-text"><b>{p.heading}</b>{p.sub && <small>{p.sub}</small>}</span>}
+    </a>);
+  return (<>
+    {p.heading && <div className="panel-heading">{p.heading}</div>}
+    <div className="panel-items">{(p.items || []).map((it) => (
+      <a key={it.label} className="panel-item" href={it.href} tabIndex={ti}>
+        {it.image && <img data-src={it.image} width={480} height={270} alt="" loading="lazy" decoding="async" />}
+        <span className="panel-item-text"><b>{it.label}</b>{it.sub && <small>{it.sub}</small>}</span>
+        <span className="panel-arrow" aria-hidden="true">↗</span>
+      </a>))}
+    </div></>);
+}
+
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  const [activeNav, setActiveNav] = useState(0);
+  /* Mobile accordion: chevron tap par khulta hai, label apna link hai. */
+  const [openAcc, setOpenAcc] = useState<number | null>(null);
   useEffect(() => {
     const root = rootRef.current; if (!root) return;
     const cleanups: (() => void)[] = [];
     const burger = root.querySelector<HTMLButtonElement>('.burger')!;
     const setNav = (o: boolean) => { document.body.classList.toggle('nav-open', o); burger.setAttribute('aria-expanded', String(o));
       /* Menu image sirf pehli baar menu khulne par load ho (perf). */
-      if (o) { const mi = root.querySelector<HTMLImageElement>('.pill-visual img[data-src]'); if (mi) { mi.src = mi.dataset.src || ''; mi.removeAttribute('data-src'); } } };
+      if (o) { root.querySelectorAll<HTMLImageElement>('.pill-menu img[data-src]').forEach((mi) => { mi.src = mi.dataset.src || ''; mi.removeAttribute('data-src'); }); } };
     const onBurger = () => setNav(!document.body.classList.contains('nav-open'));
     burger.addEventListener('click', onBurger); cleanups.push(() => burger.removeEventListener('click', onBurger));
-    root.querySelectorAll('[data-nav-close],.pill-menu a,.pill-top .btn').forEach((el) => {
+    root.querySelectorAll('[data-nav-close],.pill-panel a,.pill-acc a,.pill-small a,.pill-top .btn').forEach((el) => {
       const h = () => setNav(false); el.addEventListener('click', h); cleanups.push(() => el.removeEventListener('click', h));
     });
     let ticking = false;
@@ -134,11 +169,37 @@ export default function Hero() {
           </div>
           <div className="pill-line"></div>
           <div className="pill-bottom"><div className="pill-bottom-in"><div className="pill-menu">
-            <ul className="pill-links">{data.nav.map((n) => (
-              <li key={n.label}><a href={n.href}><span className="eye">{n.eye}</span><span className="big">{n.label}</span></a></li>))}
+            <ul className="pill-links">{NAV.map((n, i) => (
+              <li key={n.label} className={`${i === activeNav ? 'on' : ''}${openAcc === i ? ' acc-open' : ''}`}>
+                <div className="pill-row">
+                  {/* Label hamesha apna link hai (object href) — desktop
+                      hover sirf right panel badalta hai, click link par. */}
+                  <a href={n.href}
+                    onMouseEnter={() => { if (matchMedia('(hover: hover)').matches) setActiveNav(i); }}
+                    onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setActiveNav(i); }}
+                    onClick={() => document.body.classList.remove('nav-open')}>
+                    <span className="eye">{n.eye}</span><span className="big">{n.label}</span></a>
+                  {/* Mobile: row ke samne chevron, tap par accordion list. */}
+                  {n.panel && n.mobileChevron !== false && (
+                    <button type="button" className="pill-chev" aria-expanded={openAcc === i}
+                      aria-label={`${n.label} items`}
+                      onClick={() => setOpenAcc(openAcc === i ? null : i)}>
+                      <ChevronDown aria-hidden="true" />
+                    </button>)}
+                </div>
+                {n.panel && n.mobileChevron !== false && (
+                  <div className={`pill-acc panel-${n.panel.type}`} aria-hidden={openAcc !== i}>
+                    <div className="pill-acc-in"><PanelContent n={n} tabbable={openAcc === i} /></div>
+                  </div>)}
+              </li>))}
             </ul>
-            <div className="pill-visual"><img data-src="/assets/hero-home.webp" width={465} height={348} alt="" loading="lazy" fetchPriority="low" decoding="async" />
-              <div className="pill-small">{data.navSmall.map((s) => <a key={s} href="#">{s}</a>)}</div></div>
+            <div className="pill-small-m">{NAV_SMALL.map((s) => <a key={s.label} href={s.href}>{s.label}</a>)}</div>
+            <div className="pill-visual">
+              {NAV.map((n, i) => n.panel && (
+                <div key={n.label} className={`pill-panel panel-${n.panel.type}${i === activeNav ? ' on' : ''}`} aria-hidden={i !== activeNav}>
+                  <PanelContent n={n} tabbable={i === activeNav} />
+                </div>))}
+              <div className="pill-small">{NAV_SMALL.map((s) => <a key={s.label} href={s.href}>{s.label}</a>)}</div></div>
           </div></div></div>
         </div>
       </header>

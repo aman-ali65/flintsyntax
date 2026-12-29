@@ -58,7 +58,7 @@
         ]
       }
     ],
-    "eyebrow": "// SOFTWARE \u00b7 AI AGENTS \u00b7 AUTOMATION",
+    "eyebrow": "// SOFTWARE · AI AGENTS · AUTOMATION",
     "headlineAccent": "Converts",
     "headlineTop": "We Build Software That Inspires &",
     "stats": [
@@ -109,39 +109,162 @@
       "height": 104
     }
   ],
-  "nav": [
-    {
-      "eye": "Start here",
-      "href": "#",
-      "label": "Home"
+  "menu": {
+    "items": {
+      "home": {
+        "eye": "Start here",
+        "href": "#",
+        "label": "Home",
+        "mobileChevron": false,
+        "panel": {
+          "type": "image",
+          "image": "/assets/hero-home.webp",
+          "heading": "Digital Experiences That Drive Results",
+          "sub": "Custom software, WhatsApp AI agents and automation.",
+          "href": "#"
+        }
+      },
+      "services": {
+        "eye": "What we build",
+        "href": "#services",
+        "label": "Services",
+        "mobileChevron": true,
+        "panel": {
+          "type": "list",
+          "heading": "What we build",
+          "items": [
+            {
+              "label": "Development",
+              "sub": "Python, React + Node, WordPress",
+              "href": "#services"
+            },
+            {
+              "label": "Custom Software",
+              "sub": "POS, school, inventory, CRM",
+              "href": "#services"
+            },
+            {
+              "label": "AI Agents",
+              "sub": "WhatsApp, voice & RAG chatbots",
+              "href": "#services"
+            },
+            {
+              "label": "Automation",
+              "sub": "n8n workflows & follow-ups",
+              "href": "#services"
+            },
+            {
+              "label": "Maintenance",
+              "sub": "SEO, speed, VPS & SSL",
+              "href": "#services"
+            }
+          ]
+        }
+      },
+      "work": {
+        "eye": "Selected projects",
+        "href": "#work",
+        "label": "Work",
+        "mobileChevron": true,
+        "panel": {
+          "type": "cards",
+          "heading": "Selected projects",
+          "items": [
+            {
+              "label": "EduDesk",
+              "sub": "School ERP",
+              "href": "#work",
+              "image": "/assets/work/edudesk-480.webp"
+            },
+            {
+              "label": "SuperiorX",
+              "sub": "AI Agent",
+              "href": "#work",
+              "image": "/assets/work/superiorx-480.webp"
+            },
+            {
+              "label": "ACM Society",
+              "sub": "Website",
+              "href": "#work",
+              "image": "/assets/work/acm-society-480.webp"
+            }
+          ]
+        }
+      },
+      "about": {
+        "eye": "Who we are",
+        "href": "#about",
+        "label": "About",
+        "mobileChevron": false,
+        "panel": {
+          "type": "list",
+          "heading": "Who we are",
+          "items": [
+            {
+              "label": "Python + React",
+              "sub": "Backends, APIs, full-stack",
+              "href": "#about"
+            },
+            {
+              "label": "24/7 Agents",
+              "sub": "WhatsApp, voice & RAG",
+              "href": "#about"
+            },
+            {
+              "label": "End to End",
+              "sub": "Build, deploy, maintain",
+              "href": "#about"
+            }
+          ]
+        }
+      },
+      "contact": {
+        "eye": "Say hello",
+        "href": "#contact",
+        "label": "Contact",
+        "mobileChevron": false,
+        "panel": {
+          "type": "cards",
+          "heading": "Say hello",
+          "items": [
+            {
+              "label": "hello@flintsyntax.com",
+              "sub": "Reply time: same day",
+              "href": "#contact"
+            },
+            {
+              "label": "First call",
+              "sub": "Free · 30 min",
+              "href": "#contact"
+            },
+            {
+              "label": "Quote",
+              "sub": "Fixed, in writing",
+              "href": "#contact"
+            }
+          ]
+        }
+      }
     },
-    {
-      "eye": "What we build",
-      "href": "#services",
-      "label": "Services"
-    },
-    {
-      "eye": "Selected projects",
-      "href": "#work",
-      "label": "Work"
-    },
-    {
-      "eye": "Who we are",
-      "href": "#about",
-      "label": "About"
-    },
-    {
-      "eye": "Say hello",
-      "href": "#contact",
-      "label": "Contact"
-    }
-  ],
-  "navSmall": [
-    "Blog",
-    "LinkedIn",
-    "Instagram",
-    "GitHub"
-  ],
+    "small": [
+      {
+        "label": "Blog",
+        "href": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "#"
+      },
+      {
+        "label": "Instagram",
+        "href": "#"
+      },
+      {
+        "label": "GitHub",
+        "href": "#"
+      }
+    ]
+  },
   "services": [
     {
       "items": [
@@ -155,7 +278,7 @@
       "title": "Development",
       "theme": "royal",
       "icon": "monitor",
-      "description": "Websites and products built fast, clean and ready to scale \u2014 Python backends and APIs, React + Node full-stack, WordPress, landing pages and Chrome extensions.",
+      "description": "Websites and products built fast, clean and ready to scale — Python backends and APIs, React + Node full-stack, WordPress, landing pages and Chrome extensions.",
       "href": "#contact",
       "image": "/assets/services/development.webp"
     },
@@ -185,7 +308,7 @@
       "title": "AI Agents",
       "theme": "midnight",
       "icon": "bot",
-      "description": "Agents that answer, book and follow up while you sleep \u2014 WhatsApp, voice and RAG chatbots.",
+      "description": "Agents that answer, book and follow up while you sleep — WhatsApp, voice and RAG chatbots.",
       "href": "#contact",
       "image": "/assets/services/ai-agents.webp"
     },
@@ -222,9 +345,9 @@
     {
       "title": "EduDesk",
       "category": "School ERP",
-      "tags": "Custom Software \u2022 Web App",
+      "tags": "Custom Software • Web App",
       "description": "Multi-campus school management for a four-campus academy: roles, fees, exams, results and a parent portal.",
-      "meta": "4 campuses \u2022 5 roles",
+      "meta": "4 campuses • 5 roles",
       "image": "/assets/work/edudesk.webp",
       "slug": "edudesk",
       "featured": true,
@@ -233,9 +356,9 @@
     {
       "title": "SuperiorX",
       "category": "AI Agent",
-      "tags": "Web App \u2022 WhatsApp AI",
+      "tags": "Web App • WhatsApp AI",
       "description": "Student portal over a university ERP, with a per-student WhatsApp AI agent answering from live records.",
-      "meta": "Live ERP \u2022 24/7 agent",
+      "meta": "Live ERP • 24/7 agent",
       "image": "/assets/work/superiorx.webp",
       "slug": "superiorx",
       "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoADSzBTEgvh3OyIN9QUAP7CnqwNOsqZb4GJcEqeWZGDWLRn0ACLV3N1H8gJ+NPamQR3zaMeB/bNwYoKIUP8wtpLfhSZ56c+HZC7pO6Bpp9DX3ICX6wqz/epo/UH916UwWeM9ZpdVSFob2EQnKgVT099/Rb11jEQns/t+3DAqt9colObYgBkAA=="
@@ -243,9 +366,9 @@
     {
       "title": "ACM Society",
       "category": "Website",
-      "tags": "Web Design \u2022 Development",
+      "tags": "Web Design • Development",
       "description": "Redesigned society website for Superior University: events, council, gallery and certificate verification.",
-      "meta": "9 pages \u2022 Admin demo",
+      "meta": "9 pages • Admin demo",
       "image": "/assets/work/acm-society.webp",
       "slug": "acm-society",
       "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZACdMoMxg+gcm6fZVWimvPOCEiRpxwAA/u0YBAImj5/YsocYj188IsXNyCf5sCFhGv3nLOK6x3sXPrssRCCQTPiRVFUV+kAEPCtQ2t/zH0KbdXYD7bznpIdmnFemfX4J6mnenEf5iMUILYA9HrYeyKGBhPJP8/OQGqTmME9OJyjZVkDDNdpl7evvHLAYWkUODDJC+7LHuqMsAAA="
@@ -271,7 +394,7 @@
   },
   "testimonials": [
     {
-      "quote": "EduDesk brought our four campuses into one clear system \u2014 admissions, fees and attendance finally feel simple for every branch.",
+      "quote": "EduDesk brought our four campuses into one clear system — admissions, fees and attendance finally feel simple for every branch.",
       "highlight": "one clear system",
       "name": "Demo Client Name",
       "company": "Akhtar Science Academy",
@@ -282,7 +405,7 @@
       "demo": true
     },
     {
-      "quote": "Demo quote \u2014 replace with the client's real words from the review form, written or recorded in their own voice.",
+      "quote": "Demo quote — replace with the client's real words from the review form, written or recorded in their own voice.",
       "highlight": "their own voice",
       "name": "Demo Client Name",
       "company": "SuperiorX",
@@ -293,7 +416,7 @@
       "demo": true
     },
     {
-      "quote": "Demo quote \u2014 real testimonials arrive through the client form and are approved before they appear here.",
+      "quote": "Demo quote — real testimonials arrive through the client form and are approved before they appear here.",
       "highlight": "approved before",
       "name": "Demo Client Name",
       "company": "ACM Society",
@@ -317,7 +440,7 @@
     },
     {
       "title": "Build",
-      "text": "Weekly working builds, not promises \u2014 you watch the product grow in your hands.",
+      "text": "Weekly working builds, not promises — you watch the product grow in your hands.",
       "get": "A live staging link from week one."
     },
     {
@@ -342,7 +465,7 @@
     {
       "title": "The follow-up your leads never got, automated",
       "category": "Automation",
-      "excerpt": "Demo post \u2014 real article will replace this before launch.",
+      "excerpt": "Demo post — real article will replace this before launch.",
       "readTime": "4 min read",
       "slug": "lead-follow-up-automated",
       "theme": "tint",
@@ -351,7 +474,7 @@
     {
       "title": "POS, inventory, billing: one system, zero chaos",
       "category": "Custom Software",
-      "excerpt": "Demo post \u2014 real article will replace this before launch.",
+      "excerpt": "Demo post — real article will replace this before launch.",
       "readTime": "6 min read",
       "slug": "pos-inventory-billing",
       "theme": "royal",
@@ -360,7 +483,7 @@
     {
       "title": "Why your landing page loads slow, and what actually fixes it",
       "category": "Development",
-      "excerpt": "Demo post \u2014 real article will replace this before launch.",
+      "excerpt": "Demo post — real article will replace this before launch.",
       "readTime": "5 min read",
       "slug": "landing-page-speed",
       "theme": "white",
@@ -370,11 +493,11 @@
   "faq": [
     {
       "q": "How much does a project cost?",
-      "a": "Fixed quote after a short discovery call. No hourly surprises \u2014 you approve the number before we write a line of code."
+      "a": "Fixed quote after a short discovery call. No hourly surprises — you approve the number before we write a line of code."
     },
     {
       "q": "How long will it take?",
-      "a": "A landing page or business website usually ships in 1\u20132 weeks. Custom software and AI agents depend on scope \u2014 you get a clear timeline in the quote before we start, and a live staging link from week one."
+      "a": "A landing page or business website usually ships in 1–2 weeks. Custom software and AI agents depend on scope — you get a clear timeline in the quote before we start, and a live staging link from week one."
     },
     {
       "q": "Do you support it after launch?",
@@ -392,7 +515,7 @@
   "cta": {
     "email": "hello@flintsyntax.com",
     "replyTime": "Same day",
-    "firstCall": "Free \u00b7 30 min",
+    "firstCall": "Free · 30 min",
     "quote": "Fixed, in writing"
   },
   "footer": {

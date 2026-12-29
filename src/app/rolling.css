@@ -1,16 +1,38 @@
-/* Rolling button text — exact timing Aman ki ROLLING_EFFECT.txt se:
-   pehla label rotateX(90deg) translate3d(0,-10px,0) opacity 0,
-   dusra rotateX(-90deg) se rotateX(0), .55s/.75s
-   cubic-bezier(.645,.045,.355,1), opacity .35s delays ke saath.
-   Sirf .roll-btn (background-colour buttons) par. */
-.roll-label{position:relative;display:inline-block;overflow:hidden;vertical-align:top;perspective:600px}
-.roll-face{display:block;white-space:nowrap;transform-origin:top;transition:transform .55s cubic-bezier(.645,.045,.355,1),opacity .35s linear .2s}
-.roll-face-a{opacity:1;transform:rotateX(0deg)}
-.roll-face-b{position:absolute;inset:0;opacity:0;transform:rotateX(-90deg) translate3d(0,10px,0);transform-origin:bottom}
-.roll-btn:hover .roll-face-a,.roll-btn:focus-visible .roll-face-a,.roll-btn:active .roll-face-a{opacity:0;transform:rotateX(90deg) translate3d(0,-10px,0)}
-.roll-btn:hover .roll-face-b,.roll-btn:focus-visible .roll-face-b,.roll-btn:active .roll-face-b{opacity:1;transform:rotateX(0deg);transition:transform .75s cubic-bezier(.645,.045,.355,1),opacity .35s linear .3s}
+/* Rolling buttons — Aman 2026-12-29: sirf text nahi, POORA button
+   cube flip hota hai, aur dusri (neeche wali) face ka rang pehli
+   face se ALAG hota hai — flip ke saath colour bhi badalta hai.
+   Sirf .roll-btn walay buttons; baaki arrow/underline links aur
+   aam buttons bilkul nahi. Cube faces RollingLabel banata hai,
+   button ki styling faces par copy hoti hai, dusri face ka rang
+   --roll-b-* variables se aata hai, button transparent wrapper
+   reh jata hai. */
+.roll-btn{perspective:37.5rem;
+  --roll-b-bg:#0944f3;--roll-b-color:#fff;--roll-b-border:#0944f3}
+/* Har button ki dusri face ka apna rang (pehli face se alag): */
+.hdr .pill .btn.roll-btn{--roll-b-bg:#fff;--roll-b-color:#030927;--roll-b-border:#fff}
+.swap-btn.dark.roll-btn{--roll-b-bg:#0944f3;--roll-b-color:#fff;--roll-b-border:#0944f3}
+.swap-btn.light.roll-btn{--roll-b-bg:#0a0f2e;--roll-b-color:#fff;--roll-b-border:#0a0f2e}
+.svc-btn.roll-btn,.wk-btn.roll-btn{--roll-b-bg:#0944f3;--roll-b-color:#fff;--roll-b-border:#0944f3}
+.faq-ask-btn.roll-btn{--roll-b-bg:#0a0f2e;--roll-b-color:#fff;--roll-b-border:#0a0f2e}
+.cta-btn.roll-btn{--roll-b-bg:#0944f3;--roll-b-color:#fff;--roll-b-border:#0944f3}
+.roll-btn.roll-cube-btn{background:transparent!important;border:0!important;
+  padding:0!important;box-shadow:none!important}
+.roll-cube{position:relative;display:block;transform-style:preserve-3d;
+  transform:rotateX(0deg);
+  transition:transform .8s cubic-bezier(.22,.61,.21,1)}
+.roll-face{display:flex;align-items:center;justify-content:center;gap:.5rem;
+  white-space:nowrap;backface-visibility:hidden}
+.roll-face-a{transform:translateZ(var(--roll-d,1.375rem))}
+.roll-face-b{position:absolute;inset:0;
+  background:var(--roll-b-bg);color:var(--roll-b-color);
+  border-color:var(--roll-b-border);
+  transform:rotateX(-90deg) translateZ(var(--roll-d,1.375rem))}
+.roll-btn:hover .roll-cube,.roll-btn:focus-visible .roll-cube{
+  transform:translateY(-.12rem) rotateX(90deg)}
+.roll-btn:active .roll-cube{transform:rotateX(90deg) scale(.98)}
 @media (prefers-reduced-motion:reduce){
-  .roll-face{transition:none}
-  .roll-btn:hover .roll-face-a,.roll-btn:focus-visible .roll-face-a,.roll-btn:active .roll-face-a{opacity:1;transform:none}
-  .roll-btn:hover .roll-face-b,.roll-btn:focus-visible .roll-face-b,.roll-btn:active .roll-face-b{opacity:0;transform:none}
+  .roll-cube{transition:none}
+  .roll-btn:hover .roll-cube,.roll-btn:focus-visible .roll-cube,
+  .roll-btn:active .roll-cube{transform:none}
+  .roll-face-b{display:none}
 }
