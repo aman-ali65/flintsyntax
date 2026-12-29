@@ -25,18 +25,20 @@ body:has(.preloader){overflow:hidden}
 .pl-wordwrap{margin-top:1.1rem;overflow:hidden;padding:.08em 0}
 .pl-word{font-family:Anton,sans-serif;font-size:clamp(1.9rem,7vw,3.625rem);letter-spacing:.14em;display:flex;color:#fff;line-height:1.1}
 .pl-word span{display:inline-block;transform:translateY(115%)}
-/* Naam tabhi uthta hai jab Anton load ho jaye (script ye rule inject karti hai) — font swap nahi dikhta. */
-.pl-word span:nth-child(1){--d:0.05s}
-.pl-word span:nth-child(2){--d:0.10s}
-.pl-word span:nth-child(3){--d:0.15s}
-.pl-word span:nth-child(4){--d:0.20s}
-.pl-word span:nth-child(5){--d:0.25s}
-.pl-word span:nth-child(6){--d:0.30s}
-.pl-word span:nth-child(7){--d:0.35s}
-.pl-word span:nth-child(8){--d:0.40s}
-.pl-word span:nth-child(9){--d:0.45s}
-.pl-word span:nth-child(10){--d:0.50s}
-.pl-word span:nth-child(11){--d:0.55s}
+/* Naam tabhi uthta hai jab Anton load ho jaye — font swap nahi dikhta.
+   Rise kul 0.44s delay + 0.65s = 1.09s; script exit ko is ke poora honay
+   tak rokti hai taake animation beech mein na katay (Aman 2026-12-29). */
+.pl-word span:nth-child(1){--d:0.04s}
+.pl-word span:nth-child(2){--d:0.08s}
+.pl-word span:nth-child(3){--d:0.12s}
+.pl-word span:nth-child(4){--d:0.16s}
+.pl-word span:nth-child(5){--d:0.20s}
+.pl-word span:nth-child(6){--d:0.24s}
+.pl-word span:nth-child(7){--d:0.28s}
+.pl-word span:nth-child(8){--d:0.32s}
+.pl-word span:nth-child(9){--d:0.36s}
+.pl-word span:nth-child(10){--d:0.40s}
+.pl-word span:nth-child(11){--d:0.44s}
 .pl-word .v{color:#8E7DFC}
 @keyframes pl-rise{to{transform:translateY(0)}}
 .pl-countwrap{min-width:3.2em;text-align:right;position:absolute;right:clamp(1.25rem,4vw,3.25rem);bottom:clamp(1rem,4vh,1.875rem)}
@@ -53,6 +55,6 @@ body:has(.preloader){overflow:hidden}
 
 /* Fast-feel: inline script classes (style rewrite ki jagah) */
 .preloader.pl-live .pl-path,.preloader.pl-live .pl-num{animation:none}
-.preloader.pl-word-in .pl-word span{animation:pl-rise .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}
+.preloader.pl-word-in .pl-word span{animation:pl-rise .65s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}
 .preloader.pl-exit{transform:translateY(-102%);animation:none}
 @media (prefers-reduced-motion:reduce){.preloader.pl-word-in .pl-word span{animation-duration:.01s;animation-delay:0s}}

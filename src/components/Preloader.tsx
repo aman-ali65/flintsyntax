@@ -7,8 +7,13 @@ import { useEffect, useState } from 'react';
    below-fold fonts aur JS chunks tak rukta tha, is liye normal net
    par bhi reveal ~2.5s aur 3G par ~10s ho jata tha, jabke hero
    bohat pehle tayyar hota tha. Ab exit hero-ready par hai:
-   DOM + Anton + Inter + rock image, minimum 420ms (logo draw saaf dikhe,
-   fast net par user intezaar na kare), hard cap 5s (slow net par user phansa na rahe). Baaki
+   DOM + Anton + Inter + rock image. Aman 2026-12-29 raat: preloader
+   "full bhag raha hai" — page load ho jaye to bhi animation ek baar
+   POORI dikhni chahiye. Is liye progress 1.25s ki animation timeline
+   se bandhi hai (time-ceiling): fast net par bhi logo draw+fill, naam
+   ki rise aur counter 0->100 poora chalta hai, phir shutter. Slow net
+   par milestone cap timeline se peeche rehta hai, yani extra wait
+   nahi — jo dair hai wo asal load ki hai. Hard cap 6s. Baaki
    cheezen peeche load hoti rehti hain, user ko site mil jati hai.
    Progress render bhi halka hai: har 50ms poora <style> rewrite
    nahi hota (wo har dafa style recalc karata tha), sirf CSS
@@ -18,11 +23,11 @@ var w=window;w.__plLive=true;
 var el=document.querySelector('.preloader');if(!el)return;
 el.classList.add('pl-live');
 var num=el.querySelector('.pl-num');
-var t0=performance.now(),p=0.07,dom=false,anton=false,inter=false,rock=false,exiting=false,lastShown=-1;
+var t0=performance.now(),p=0.07,dom=false,anton=false,inter=false,rock=false,exiting=false,lastShown=-1,wordAt=0;
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ready(){var r=dom&&anton&&inter&&rock;if(r&&!w.__plReadyAt)w.__plReadyAt=Math.round(performance.now());w.__plFlags=[dom,anton,inter,rock];return r}
 function cap(){if(ready())return 1;var c=0.45;if(dom)c=0.68;if(dom&&anton)c=0.80;if(dom&&anton&&rock)c=0.90;return c}
-function showWord(){el.classList.add('pl-word-in')}
+function showWord(){if(!wordAt)wordAt=performance.now();el.classList.add('pl-word-in')}
 document.addEventListener('DOMContentLoaded',function(){dom=true;
  var img=document.querySelector('.rock img');
  if(!img||img.complete)rock=true;
@@ -41,14 +46,16 @@ render();
 var last=performance.now();
 var iv=setInterval(function(){
  var now=performance.now(),elap=now-t0,c=cap();
+ if(!reduced){var tt=Math.min(1,elap/1250);c=Math.min(c,0.07+0.93*(tt*tt*(3-2*tt)))}
  var dt=Math.min(500,Math.max(1,now-last));last=now;
  if(exiting)return;
  var f=1-Math.pow(0.88,dt/50);
  if(p<c){p+=(c-p)*f+0.0006*(dt/50);if(p>c)p=c}
  else if(!ready()&&p<0.94){p=Math.min(0.94,p+0.0008*(dt/50))}
- if((ready()&&elap>=(reduced?200:420))||elap>5000){
+ var wordDone=reduced||(wordAt&&now-wordAt>=1090);
+ if((ready()&&wordDone&&elap>=(reduced?200:1250))||elap>6000){
   exiting=true;w.__plExited=true;w.__plExitAt=Math.round(performance.now());
-  var from=p,ft=performance.now(),dur=reduced?60:Math.min(260,Math.max(140,(1-from)*1200));
+  var from=p,ft=performance.now(),dur=reduced?60:Math.min(220,Math.max(80,(1-from)*900));
   var fv=setInterval(function(){
    var k=Math.min(1,(performance.now()-ft)/dur);
    p=from+(1-from)*k;render();
