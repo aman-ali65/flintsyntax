@@ -3,11 +3,11 @@ import LogoLoop from './LogoLoop';
 import data from '@/data/site-data.json';
 
 /* Trusted-by: React Bits LogoLoop (registry TS-CSS), full-width band.
-   Placeholder text logos until Aman shares the real logo files —
-   swap node for { src, alt } in site-data when files arrive. */
+   Real client logos from site-data, shown in one grey tone. */
 export default function TrustedBy() {
   const logos = data.logos.map((l) => ({
-    node: <span className="logo-item">{l.name}</span>,
+    src: l.src,
+    alt: l.name,
     title: l.name,
     ariaLabel: l.name,
   }));
@@ -21,7 +21,7 @@ export default function TrustedBy() {
         speed={70}
         direction="left"
         width="100%"
-        logoHeight={30}
+        logoHeight={52}
         gap={72}
         pauseOnHover
         fadeOut

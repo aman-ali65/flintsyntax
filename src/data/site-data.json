@@ -79,28 +79,24 @@
   },
   "logos": [
     {
-      "name": "Client Logo 1",
-      "placeholder": true
+      "name": "Recover",
+      "src": "/assets/logos/recover.png"
     },
     {
-      "name": "Client Logo 2",
-      "placeholder": true
+      "name": "The EdTech Podcast",
+      "src": "/assets/logos/edtech-podcast.png"
     },
     {
-      "name": "Client Logo 3",
-      "placeholder": true
+      "name": "EdRuption",
+      "src": "/assets/logos/edruption.png"
     },
     {
-      "name": "Client Logo 4",
-      "placeholder": true
+      "name": "Coventry Cars",
+      "src": "/assets/logos/coventry-cars.png"
     },
     {
-      "name": "Client Logo 5",
-      "placeholder": true
-    },
-    {
-      "name": "Client Logo 6",
-      "placeholder": true
+      "name": "Innovation Egg",
+      "src": "/assets/logos/innovation-egg.png"
     }
   ],
   "nav": [
