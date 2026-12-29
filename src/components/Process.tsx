@@ -108,6 +108,17 @@ export default function Process() {
         if (c.getBoundingClientRect().top <= stickTop + cardH * 0.5) n = i;
       });
       setActive(n);
+      /* Bar stack ke saath exit kare (Aman 2026-12-29 screenshot):
+         steps list khatam honay par stack upar nikal jata tha lekin
+         sticky track section ke aakhir tak ruki rehti thi — bar
+         step 04 ke upar akeli ghoomti lagti thi. Ab jab stack
+         release ho, track utna hi upar translate ho jati hai,
+         bar apni jagah (text ke bilkul upar) fix rehti hai. */
+      const track = root.querySelector<HTMLElement>('.proc-track');
+      if (track) {
+        const delta = Math.max(-(stickTop + 60), Math.min(0, cards[0].getBoundingClientRect().top - stickTop));
+        track.style.transform = delta ? `translateY(${delta}px)` : '';
+      }
       const travel = Math.max(1, list.offsetHeight - cardH);
       const done = Math.min(1, Math.max(0, (stickTop - list.getBoundingClientRect().top) / travel));
       const marks = [0, ...steps.slice(1).map((_, i) => (i + 0.5) / (steps.length - 1)), 1];
