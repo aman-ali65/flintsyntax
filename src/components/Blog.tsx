@@ -1,4 +1,5 @@
 import data from '@/data/site-data.json';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 /* Blog Option C asymmetric bento LOCKED (Aman 2026-12-27): midnight par,
    Process ke baad FAQ se pehle. Tall featured white card dark cover ke
@@ -25,7 +26,7 @@ export default function Blog() {
           <h2 className="blog-heading">From the <span>Flint.</span></h2>
           <p className="blog-sub">Notes on building software, AI agents and automation.</p>
         </div>
-        <a className="blog-viewall u-link" href="#blog">View all <span aria-hidden="true">→</span></a>
+        <a className="blog-viewall u-link" href="#blog">View all <span className="u-arrow" aria-hidden="true"><ArrowRight size="1.05em" strokeWidth={2.2} /></span></a>
       </div>
 
       <div className="blog-grid">
@@ -52,7 +53,7 @@ export default function Blog() {
           </span>
           <span className="blog-featured-title">{featured.title}</span>
           <span className="blog-excerpt">{featured.excerpt}</span>
-          <span className="blog-read">Read the essay <span aria-hidden="true">→</span></span>
+          <span className="blog-read">Read the essay <span aria-hidden="true"><ArrowRight size="1.05em" strokeWidth={2.2} /></span></span>
         </a>
 
         <div className="blog-side">
@@ -62,7 +63,7 @@ export default function Blog() {
               <span className="blog-card-title">{bento[0].title}</span>
               <span className="blog-card-foot">
                 <span>{bento[0].readTime}</span>
-                <span className="blog-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+                <span className="blog-arrow circle-arrow" aria-hidden="true"><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span></span>
               </span>
               <span className="blog-ghost" aria-hidden="true">02</span>
             </a>
@@ -78,7 +79,7 @@ export default function Blog() {
                 <span className="blog-card-title">{post.title}</span>
                 <span className="blog-card-foot">
                   <span>{post.readTime}</span>
-                  <span className="blog-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+                  <span className="blog-arrow circle-arrow" aria-hidden="true"><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span></span>
                 </span>
               </a>
             ))}
@@ -93,7 +94,7 @@ export default function Blog() {
               <span className="blog-row-num">{num(i + 4)}</span>
               <span className="blog-row-title">{post.title}</span>
               <span className="blog-row-meta">{post.category} · {post.readTime}</span>
-              <span className="blog-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+              <span className="blog-arrow circle-arrow" aria-hidden="true"><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span></span>
             </a>
           ))}
         </div>

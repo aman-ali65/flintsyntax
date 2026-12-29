@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
 
@@ -45,7 +46,7 @@ export default function Faq() {
         ))}
         <div className="faq-still">
           <span>Still unsure?</span>
-          <a className="u-link" href={`mailto:${data.cta.email}`}>Ask us <span className="u-arrow" aria-hidden="true">→</span></a>
+          <a className="u-link" href={`mailto:${data.cta.email}`}>Ask us <span className="u-arrow" aria-hidden="true"><ArrowRight size="1.05em" strokeWidth={2.2} /></span></a>
         </div>
       </div>
     </section>

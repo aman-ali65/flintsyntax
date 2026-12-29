@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
 
@@ -25,7 +26,7 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
             : <span className="wk-tags">{w.tags}</span>}
           <span className="wk-meta">{w.meta}</span>
         </span>
-        <span className="wk-arrow circle-arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+        <span className="wk-arrow circle-arrow" aria-hidden="true"><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span></span>
       </span>
     </a>
   );

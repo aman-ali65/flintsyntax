@@ -35,7 +35,11 @@ export default function Process() {
         onUpdate: (self) => {
           const n = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
           setActive(n);
-          root.style.setProperty('--proc', String(self.progress));
+          /* Line shuru mein .25 par hoti hai (step 01 ka segment), is liye
+             progress ko .25 se 1 tak map karo — warna pin start par line
+             wapas peeche ja kar phir aage aati thi, bug feel hota tha
+             (Aman QA 2026-12-29). Mobile mapping bhi yehi hai. */
+          root.style.setProperty('--proc', String(0.25 + self.progress * 0.75));
         },
       });
       return () => { st.kill(); };

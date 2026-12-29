@@ -56,3 +56,11 @@
 .faq-ask-btn{transition:background .3s ease}
 .faq-ask-btn:hover{background:#0a0f2e}
 @media(prefers-reduced-motion:reduce){.blog-read::after,.blog-read span{transition:none}}
+
+/* Lucide icons (Aman: font-icon use karo, khud mat banao) */
+.u-arrow,.blog-read>span{display:inline-flex;align-items:center}
+.takeoff svg,.circle-arrow svg{display:block}
+.tm-nav>button{display:grid;place-items:center}
+.circle-arrow svg{width:1.45rem;height:1.45rem;transform:translate(.06rem,-.06rem)}
+.blog-pair .blog-arrow svg{width:1.15rem;height:1.15rem}
+.takeoff svg{width:1.15em;height:1.15em}

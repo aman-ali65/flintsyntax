@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
 
@@ -50,7 +51,7 @@ export default function Services() {
               <h3>{s.title}</h3>
             </div>
             <p>{s.description}</p>
-            <a className="svc-more u-link" href={s.href}><span>Learn More</span><span className="u-arrow" aria-hidden="true">→</span></a>
+            <a className="svc-more u-link" href={s.href}><span>Learn More</span><span className="u-arrow" aria-hidden="true"><ArrowRight size="1.05em" strokeWidth={2.2} /></span></a>
           </article>
         ))}
       </div>

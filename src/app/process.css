@@ -11,7 +11,7 @@
 .proc-dot{justify-self:start;align-self:center;width:1.15rem;height:1.15rem;border-radius:50%;background:#c3d0fb;border:.22rem solid #fff;box-shadow:0 0 0 1px #dbe4ff;transition:background .4s ease,transform .4s ease,box-shadow .4s ease}
 .proc-dot.done{background:#0944f3}
 .proc-dot.on{background:#0944f3;transform:scale(1.35);box-shadow:0 0 0 .45rem rgba(9,68,243,.16)}
-.proc-line i{display:block;height:100%;width:calc(var(--proc)*100%);background:#0944f3;border-radius:99px;transition:width .35s ease}
+.proc-line i{display:block;height:100%;width:calc(var(--proc)*100%);background:#0944f3;border-radius:99px}
 .proc-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,3vw,2.6rem);margin-top:clamp(1.8rem,3.5vw,2.8rem);padding:0}
 .proc-step{opacity:.38;transition:opacity .4s ease,transform .4s ease}
 .proc-step.done{opacity:.72}

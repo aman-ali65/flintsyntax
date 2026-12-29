@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 
 const BARS = [10,18,26,14,32,22,38,16,28,34,12,24,40,20,30,15,36,25,11,29,33,17,27,39,13,23,31,19,35,21,26,14,30,18,24,12];
@@ -28,8 +29,8 @@ export default function Testimonials() {
           <h2 className="tm-heading">Clients say it <span>Better.</span></h2>
           <p className="tm-sub">Real projects, real outcomes — told by the people who run them every day.</p>
           <div className="tm-nav">
-              <button onClick={() => go(i - 1)} aria-label="Previous testimonial">←</button>
-              <button onClick={() => go(i + 1)} aria-label="Next testimonial">→</button>
+              <button onClick={() => go(i - 1)} aria-label="Previous testimonial"><ArrowLeft size={18} strokeWidth={2.2} /></button>
+              <button onClick={() => go(i + 1)} aria-label="Next testimonial"><ArrowRight size={18} strokeWidth={2.2} /></button>
               <span className="tm-dots">
                 {items.map((_, n) => (
                   <button key={n} className={n === i ? 'on' : ''} onClick={() => go(n)} aria-label={`Testimonial ${n + 1}`} />
@@ -46,7 +47,7 @@ export default function Testimonials() {
           <div className="tm-meta">
             <span className="tm-avatar" aria-hidden="true">{t.name.charAt(0)}</span>
             <span className="tm-who"><strong>{t.name}</strong><small>{t.company} · {t.project}</small></span>
-            <a className="tm-continue u-link" href={`/work/${t.caseStudySlug}`}><span>Continue to case study</span><span className="takeoff" aria-hidden="true"><span>↗</span><span>↗</span></span></a>
+            <a className="tm-continue u-link" href={`/work/${t.caseStudySlug}`}><span>Continue to case study</span><span className="takeoff" aria-hidden="true"><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span><span><ArrowUpRight size="1.05em" strokeWidth={2.2} /></span></span></a>
           </div>
           <div className="tm-voice">
             <button className="tm-play" onClick={toggle} aria-label={playing ? 'Pause voice note' : 'Play voice note'}>
