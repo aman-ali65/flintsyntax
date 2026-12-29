@@ -1176,3 +1176,19 @@ body.nav-open .pill-line{height:1px}
 /* Tablet peek fix (2026-12-26 responsive audit): 761-900px hero peek
    1.75rem thi, sections 1rem — ab sab barabar. */
 @media(min-width:47.5625em) and (max-width:56.25em){:root{--peek:1.75rem}}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Custom scrollbar (Aman 2026-12-29): chhota pyara, background sync,
+   Muse jaisa chhuppu sa — bara blue nahi. Sirf desktop. */
+@media (hover:hover) and (pointer:fine){
+  html{scrollbar-width:thin;scrollbar-color:rgba(141,159,247,.28) transparent}
+  ::-webkit-scrollbar{width:.375rem;height:.375rem}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(141,159,247,.28);border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(141,159,247,.55)}
+  ::-webkit-scrollbar-corner{background:transparent}
+}

@@ -10,6 +10,7 @@ import Faq from '@/components/Faq';
 import Cta from '@/components/Cta';
 import Footer from '@/components/Footer';
 import PageAnimations from '@/components/PageAnimations';
+import SmoothScroll from '@/components/SmoothScroll';
 
 export default function Page() {
   return (<main>
@@ -25,5 +26,6 @@ export default function Page() {
     <Cta />
     <Footer />
     <PageAnimations />
+    <SmoothScroll />
   </main>);
 }
