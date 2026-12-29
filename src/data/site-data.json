@@ -80,23 +80,23 @@
   "logos": [
     {
       "name": "Recover",
-      "src": "/assets/logos/recover.webp?v=4"
+      "src": "/assets/logos/recover.webp?v=5"
     },
     {
       "name": "The EdTech Podcast",
-      "src": "/assets/logos/edtech-podcast.webp?v=4"
+      "src": "/assets/logos/edtech-podcast.webp?v=5"
     },
     {
       "name": "EdRuption",
-      "src": "/assets/logos/edruption.webp?v=4"
+      "src": "/assets/logos/edruption.webp?v=5"
     },
     {
       "name": "Coventry Cars",
-      "src": "/assets/logos/coventry-cars.webp?v=4"
+      "src": "/assets/logos/coventry-cars.webp?v=5"
     },
     {
       "name": "Innovation Egg",
-      "src": "/assets/logos/innovation-egg.webp?v=4"
+      "src": "/assets/logos/innovation-egg.webp?v=5"
     }
   ],
   "nav": [
