@@ -4,7 +4,7 @@
    script aanay par injected style unhein band kar deti hai. */
 @property --pl-n{syntax:'<integer>';initial-value:0;inherits:false}
 body:has(.preloader){overflow:hidden}
-.preloader{--pl-p:0;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s;animation:pl-safety .6s ease 11s forwards}
+.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s;animation:pl-safety .6s ease 16s forwards}
 @keyframes pl-safety{to{transform:translateY(-102%);visibility:hidden}}
 .pl-sym{width:clamp(9rem,34vw,15rem);height:auto}
 /* Logo border-draw load ke 80-90% ke andar complete (Aman
@@ -12,23 +12,35 @@ body:has(.preloader){overflow:hidden}
    saaf aur slow dikhna chahiye). Har path --a start, --b span;
    aakhri fill p~0.85 par poora. Fill draw khatam honay ke baad
    hi shuru hota hai taake border pehle saaf nazar aaye. */
-.pl-path{--a:0;--b:.62;stroke-dasharray:100;
+.pl-path{--a:-.12;--b:.74;stroke-dasharray:100;
  stroke-dashoffset:calc(100*(1 - clamp(0,(var(--pl-p) - var(--a))/var(--b),1)));
  fill-opacity:calc(clamp(0,(var(--pl-p) - var(--a) - var(--b) + .02)/.12,1));
  stroke-opacity:calc(1 - clamp(0,(var(--pl-p) - var(--a) - var(--b) + .02)/.12,1));
  animation:pl-draw 2.6s ease forwards,pl-fill .8s ease forwards}
-.pl-path.p1{--a:0;--b:.62;animation-delay:0s,2.3s}
-.pl-path.p2{--a:.1;--b:.62;animation-delay:.35s,2.65s}
-.pl-path.p3{--a:.2;--b:.55;animation-delay:.7s,2.9s}
+.pl-path.p1{--a:-.12;--b:.74;animation-delay:0s,2.3s}
+.pl-path.p2{--a:-.02;--b:.74;animation-delay:.35s,2.65s}
+.pl-path.p3{--a:.08;--b:.67;animation-delay:.7s,2.9s}
 @keyframes pl-draw{to{stroke-dashoffset:0}}
 @keyframes pl-fill{to{fill-opacity:1;stroke-opacity:0}}
 .pl-wordwrap{margin-top:1.1rem;overflow:hidden;padding:.08em 0}
 .pl-word{font-family:Anton,sans-serif;font-size:clamp(1.9rem,7vw,3.625rem);letter-spacing:.14em;display:flex;color:#fff;line-height:1.1}
-.pl-word span{display:inline-block;transform:translateY(115%);animation:pl-rise .8s cubic-bezier(.22,1,.36,1) forwards}
+.pl-word span{display:inline-block;transform:translateY(115%)}
+/* Naam tabhi uthta hai jab Anton load ho jaye (script ye rule inject karti hai) — font swap nahi dikhta. */
+.pl-word span:nth-child(1){--d:0.05s}
+.pl-word span:nth-child(2){--d:0.10s}
+.pl-word span:nth-child(3){--d:0.15s}
+.pl-word span:nth-child(4){--d:0.20s}
+.pl-word span:nth-child(5){--d:0.25s}
+.pl-word span:nth-child(6){--d:0.30s}
+.pl-word span:nth-child(7){--d:0.35s}
+.pl-word span:nth-child(8){--d:0.40s}
+.pl-word span:nth-child(9){--d:0.45s}
+.pl-word span:nth-child(10){--d:0.50s}
+.pl-word span:nth-child(11){--d:0.55s}
 .pl-word .v{color:#8E7DFC}
 @keyframes pl-rise{to{transform:translateY(0)}}
 .pl-countwrap{position:absolute;right:clamp(1.25rem,4vw,3.25rem);bottom:clamp(1rem,4vh,1.875rem)}
-.pl-count{font-family:Anton,sans-serif;font-size:clamp(3.5rem,14vw,7.375rem);line-height:1;color:#fff}
+.pl-count{font-family:AntonDigits,Anton,sans-serif;font-size:clamp(3.5rem,14vw,7.375rem);line-height:1;color:#fff}
 .pl-num{--pl-n:0;counter-reset:pln var(--pl-n);animation:pl-count 12s cubic-bezier(.22,1,.36,1) forwards}
 .pl-num::after{content:counter(pln)}
 @keyframes pl-count{to{--pl-n:92}}

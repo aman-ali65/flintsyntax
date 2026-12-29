@@ -2,46 +2,46 @@
 import { useEffect, useState } from 'react';
 
 /* Preloader — Exit B shutter (Aman approved 2026-12-29).
-   Fix 2026-12-29 (Aman QA): pehle logo trace/counter sirf CSS timer par thay
-   aur exit React bundle ke aanay par atka tha — 3G par logo flash mein ban
-   jata tha aur counter 90 par ruk jata tha jabke page load ho raha hota tha.
-   Ab ek chhoti inline script (bundle se pehle, parse ke waqt) asal load
-   milestones se progress chalati hai: DOMContentLoaded, fonts, hero rock
-   image, window load. Logo trace aur counter dono usi progress se juray
-   hain, counter kisi number par lamba nahi rukta (milestone ke darmiyan
-   dheere dheere creep karta hai). Exit par 'pl:reveal' event jata hai jab
-   shutter guzar chuka ho — hero title animation us ke baad start hoti hai.
-   Script React DOM ko mutate nahi karti (hydration safe): sirf ek injected
-   <style> se CSS vars badalti hai. */
+   Approved fix (Aman 2026-12-29): logo border-draw pehle frame se
+   dikhta hai (progress 0.07 se shuru, font/script ka intezaar nahi,
+   khaali neeli screen nahi). FLINTSYNTAX tabhi neeche se uthta hai
+   jab Anton load ho jaye — font swap nahi dikhta. Counter sirf
+   digits wala chhota local subset (anton-digits, ~1.3KB, preload)
+   use karta hai. Exit sirf asal window load complete honay par
+   (hard cap 15s), logo fill ~85-89% par poora. Script React DOM
+   mutate nahi karti: injected <style> se CSS vars badalti hai. */
 const PL_SCRIPT = `(function(){
 var w=window;w.__plLive=true;
 var st=document.createElement('style');st.id='pl-live';document.head.appendChild(st);
-var t0=performance.now(),p=0,dom=false,fonts=false,rock=false,loaded=false,exiting=false,res=0,logos=false;
+var t0=performance.now(),p=0.07,dom=false,fonts=false,rock=false,exiting=false,res=0,wordCss='';
+var loaded=document.readyState==='complete';
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{new PerformanceObserver(function(l){res+=l.getEntries().length}).observe({type:'resource',buffered:true})}catch(e){}
-function cap(){if(loaded)return 1;var c=0.42;if(dom)c=0.66;if(dom&&fonts)c=0.8;if(dom&&fonts&&rock)c=0.93;return c}
+function cap(){if(loaded)return 1;var c=0.45;if(dom)c=0.68;if(dom&&fonts)c=0.82;if(dom&&fonts&&rock)c=0.96;return c}
+function showWord(){if(wordCss)return;
+ wordCss=reduced?'.preloader .pl-word span{transform:none}'
+  :'.preloader .pl-word span{animation:pl-rise .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}';
+ render()}
 document.addEventListener('DOMContentLoaded',function(){dom=true;
- var limgs=[].slice.call(document.querySelectorAll('.trusted .logoloop__item img'));
- var seen={},uniq=limgs.filter(function(i){var s=i.getAttribute('src');if(seen[s])return false;seen[s]=1;return true});
- var left=uniq.length;if(!left)logos=true;
- uniq.forEach(function(i){function done(){if(--left<=0)logos=true}
-  if(i.complete&&i.naturalWidth)done();else{i.addEventListener('load',done);i.addEventListener('error',done)}});
  var img=document.querySelector('.rock img');
  if(!img||img.complete)rock=true;
  else{img.addEventListener('load',function(){rock=true});img.addEventListener('error',function(){rock=true})}});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fonts=true});else fonts=true;
-window.addEventListener('load',function(){loaded=true;dom=true;fonts=true;rock=true;logos=true});
+if(document.fonts&&document.fonts.load){
+ document.fonts.load('1em Anton').then(function(){fonts=true;showWord()});
+ document.fonts.ready.then(function(){fonts=true});
+}else{fonts=true;showWord()}
+setTimeout(showWord,8000);
+window.addEventListener('load',function(){loaded=true;dom=true;fonts=true;rock=true;showWord()});
 var exitCss='';
 function render(){st.textContent='.preloader .pl-path,.preloader .pl-num{animation:none}'
  +'.preloader{--pl-p:'+p.toFixed(4)+'}'
- +'.preloader .pl-num{--pl-n:'+Math.floor(p*100)+'}'+exitCss}
+ +'.preloader .pl-num{--pl-n:'+Math.floor(p*100)+'}'+wordCss+exitCss}
 render();
 var iv=setInterval(function(){
  var el=performance.now()-t0,c=cap();
  if(!exiting){
-  if(p<c){p+=(c-p)*(0.065+Math.min(res,40)*0.002)+0.0002;if(p>c)p=c}
-  var ready=(loaded||(dom&&rock&&(fonts||el>2500)))&&(logos||el>4500);
-  if((ready&&el>=(reduced?300:1050))||el>10000){
+  if(p<c){p+=(c-p)*(0.06+Math.min(res,40)*0.0012)+0.0003;if(p>c)p=c}
+  if((loaded&&el>=(reduced?300:1050))||el>15000){
    exiting=true;w.__plExited=true;
    var from=p,ft=performance.now();
    var fv=setInterval(function(){
@@ -75,7 +75,7 @@ export default function Preloader() {
     }
     const onReveal = () => setTimeout(() => setGone(true), 450);
     window.addEventListener('pl:reveal', onReveal);
-    const safety = setTimeout(() => setGone(true), 12000);
+    const safety = setTimeout(() => setGone(true), 17000);
     return () => {
       window.removeEventListener('pl:reveal', onReveal);
       clearTimeout(safety);
@@ -96,7 +96,7 @@ export default function Preloader() {
         <div className="pl-wordwrap">
           <div className="pl-word">
             {'FLINTSYNTAX'.split('').map((c, i) => (
-              <span key={i} className={i >= 5 ? 'v' : undefined} style={{ animationDelay: `${0.35 + i * 0.05}s` }}>{c}</span>
+              <span key={i} className={i >= 5 ? 'v' : undefined}>{c}</span>
             ))}
           </div>
         </div>
