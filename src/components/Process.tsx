@@ -55,7 +55,7 @@ export default function Process() {
         start: () => {
           const steps = root.querySelector('.proc-steps');
           const offset = steps ? steps.getBoundingClientRect().top - root.getBoundingClientRect().top : 0;
-          return `top top+=${Math.round(window.innerHeight * 0.55 - offset)}`;
+          return `top top+=${Math.round(window.innerHeight * 0.5 - offset)}`;
         },
         end: () => `+=${window.innerHeight * 1.6}`,
         pin: true,
