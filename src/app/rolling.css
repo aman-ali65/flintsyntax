@@ -16,9 +16,12 @@
 .faq-ask-btn.roll-btn{--roll-b-bg:#0a0f2e;--roll-b-color:#fff;--roll-b-border:#0a0f2e}
 .roll-btn.roll-cube-btn{background:transparent!important;border:0!important;
   padding:0!important;box-shadow:none!important}
+/* CroJungle jaisa exact flip (Aman 2026-12-29): fixed slot ke andar
+   do-faced cube, 450ms asymmetric easing — tez shuru, naram aakhir,
+   koi bounce/overshoot nahi, slot position/size nahi badalta. */
 .roll-cube{position:relative;display:block;transform-style:preserve-3d;
   transform:rotateX(0deg);
-  transition:transform .8s cubic-bezier(.22,.61,.21,1)}
+  transition:transform .45s cubic-bezier(.76,0,.24,1)}
 .roll-face{display:flex;align-items:center;justify-content:center;gap:.5rem;
   white-space:nowrap;backface-visibility:hidden}
 .roll-face-a{transform:translateZ(var(--roll-d,1.375rem))}
@@ -27,8 +30,8 @@
   border-color:var(--roll-b-border);
   transform:rotateX(-90deg) translateZ(var(--roll-d,1.375rem))}
 .roll-btn:hover .roll-cube,.roll-btn:focus-visible .roll-cube{
-  transform:translateY(-.12rem) rotateX(90deg)}
-.roll-btn:active .roll-cube{transform:rotateX(90deg) scale(.98)}
+  transform:rotateX(90deg)}
+.roll-btn:active .roll-cube{transform:rotateX(90deg)}
 @media (prefers-reduced-motion:reduce){
   .roll-cube{transition:none}
   .roll-btn:hover .roll-cube,.roll-btn:focus-visible .roll-cube,
