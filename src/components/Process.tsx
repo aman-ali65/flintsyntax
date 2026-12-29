@@ -20,6 +20,34 @@ export default function Process() {
     if (!root) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const desktop = window.matchMedia('(min-width: 56.3125em)').matches;
+    /* Line active dot tak hi jaye (Aman 2026-12-29): pehle line shuru
+       mein hi 25% par thi, yani step 01 par dot 02 tak pohanchi hui
+       lagti thi. Ab progress dot CENTERS se map hota hai — step 01 par
+       line dot 01 par, step 02 active hotay hi dot 02 par, isi tarah
+       aage, aur aakhir mein poori line. Dots grid gap ki wajah se exact
+       25/50/75 par nahi hotay, is liye asal positions measure karo.
+       Mapping monotonic hai, line kabhi peeche jump nahi karti. */
+    const lineAt = (progress: number, marks?: number[]) => {
+      const track = root.querySelector<HTMLElement>('.proc-track');
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('.proc-dot'));
+      if (!track || !dots.length) return progress;
+      const tr = track.getBoundingClientRect();
+      const points = dots.map((d) => {
+        const r = d.getBoundingClientRect();
+        return (r.left + r.width / 2 - tr.left) / tr.width;
+      });
+      points.push(1);
+      /* marks = woh progress jahan line har dot par pohanchti hai.
+         Desktop par step 25/50/75% par badalta hai, mobile par jab
+         agla text aadha cover kar le. */
+      const at = marks ?? points.map((_, i) => i / steps.length);
+      const p = Math.min(1, Math.max(0, progress));
+      let i = 0;
+      while (i < at.length - 2 && p > at[i + 1]) i += 1;
+      const span = Math.max(0.0001, at[i + 1] - at[i]);
+      return points[i] + (points[i + 1] - points[i]) * Math.min(1, Math.max(0, (p - at[i]) / span));
+    };
+    root.style.setProperty('--proc', String(lineAt(0)));
     if (desktop && !reduced) {
       gsap.registerPlugin(ScrollTrigger);
       const st = ScrollTrigger.create({
@@ -32,14 +60,14 @@ export default function Process() {
         end: () => `+=${window.innerHeight * 1.6}`,
         pin: true,
         scrub: 0.6,
+        invalidateOnRefresh: true,
+        onRefresh: (self) => {
+          root.style.setProperty('--proc', String(lineAt(self.progress)));
+        },
         onUpdate: (self) => {
           const n = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
           setActive(n);
-          /* Line shuru mein .25 par hoti hai (step 01 ka segment), is liye
-             progress ko .25 se 1 tak map karo — warna pin start par line
-             wapas peeche ja kar phir aage aati thi, bug feel hota tha
-             (Aman QA 2026-12-29). Mobile mapping bhi yehi hai. */
-          root.style.setProperty('--proc', String(0.25 + self.progress * 0.75));
+          root.style.setProperty('--proc', String(lineAt(self.progress)));
         },
       });
       return () => { st.kill(); };
@@ -69,7 +97,8 @@ export default function Process() {
       setActive(n);
       const travel = Math.max(1, list.offsetHeight - cardH);
       const done = Math.min(1, Math.max(0, (stickTop - list.getBoundingClientRect().top) / travel));
-      root.style.setProperty('--proc', String(0.25 + done * 0.75));
+      const marks = [0, ...steps.slice(1).map((_, i) => (i + 0.5) / (steps.length - 1)), 1];
+      root.style.setProperty('--proc', String(lineAt(done, marks)));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     const onResize = () => { measure(); update(); };
