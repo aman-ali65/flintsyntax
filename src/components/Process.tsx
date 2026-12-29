@@ -1,7 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import data from '@/data/site-data.json';
 
 /* Our Process — white floating card (peek width) so it reads as its own
@@ -49,8 +47,19 @@ export default function Process() {
     };
     root.style.setProperty('--proc', String(lineAt(0)));
     if (desktop && !reduced) {
-      gsap.registerPlugin(ScrollTrigger);
-      const st = ScrollTrigger.create({
+      /* Perf 2026-12-29: GSAP + pin setup tab jab section qareeb aaye
+         (rootMargin pin start se bohat pehle trigger karta hai, taake
+         pin waqt par tayyar ho). Line/pin behaviour bilkul waisa hi. */
+      let cancelled = false;
+      let kill: (() => void) | undefined;
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, stMod]) => {
+          if (cancelled) return;
+          const gsap = g.default;
+          gsap.registerPlugin(stMod.ScrollTrigger);
+          const st = stMod.ScrollTrigger.create({
         trigger: root,
         start: () => {
           const steps = root.querySelector('.proc-steps');
@@ -64,13 +73,17 @@ export default function Process() {
         onRefresh: (self) => {
           root.style.setProperty('--proc', String(lineAt(self.progress)));
         },
-        onUpdate: (self) => {
-          const n = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
-          setActive(n);
-          root.style.setProperty('--proc', String(lineAt(self.progress)));
-        },
-      });
-      return () => { st.kill(); };
+            onUpdate: (self) => {
+              const n = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
+              setActive(n);
+              root.style.setProperty('--proc', String(lineAt(self.progress)));
+            },
+          });
+          kill = () => { st.kill(); };
+        });
+      }, { rootMargin: '120% 0px 120% 0px' });
+      io.observe(root);
+      return () => { cancelled = true; io.disconnect(); kill?.(); };
     }
     /* Mobile stacking: sab text blocks ki height barabar karo
        (sab se lambe jitni) taake cover karne wala text pichle ko

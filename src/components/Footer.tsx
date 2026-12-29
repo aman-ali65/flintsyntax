@@ -1,8 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import data from '@/data/site-data.json';
 
 /* Footer (Aman 2026-12-27): logo+naam description ke upar; copyright patti
@@ -25,21 +23,34 @@ export default function Footer() {
       letters.forEach((el) => { el.style.transform = `translateY(${el.dataset.rest}%)`; });
       return;
     }
-    gsap.registerPlugin(ScrollTrigger);
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: root.querySelector('.foot-word-wrap'),
-        start: 'top bottom',
-        end: 'bottom bottom',
-        scrub: 0.6,
-      },
-    });
-    letters.forEach((el) => {
-      const rest = Number(el.dataset.rest);
-      const delay = Number(el.dataset.delay);
-      tl.fromTo(el, { yPercent: rest + 115 }, { yPercent: rest, duration: 1, ease: 'none' }, delay);
-    });
-    return () => { tl.scrollTrigger?.kill(); tl.kill(); };
+    /* Perf 2026-12-29: GSAP footer ke qareeb aane par hi load/setup. */
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([g, st]) => {
+        if (cancelled) return;
+        const gsap = g.default;
+        gsap.registerPlugin(st.ScrollTrigger);
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.querySelector('.foot-word-wrap'),
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.6,
+          },
+        });
+        letters.forEach((el) => {
+          const rest = Number(el.dataset.rest);
+          const delay = Number(el.dataset.delay);
+          tl.fromTo(el, { yPercent: rest + 115 }, { yPercent: rest, duration: 1, ease: 'none' }, delay);
+        });
+        cleanup = () => { tl.scrollTrigger?.kill(); tl.kill(); };
+      });
+    }, { rootMargin: '80% 0px 80% 0px' });
+    io.observe(root);
+    return () => { cancelled = true; io.disconnect(); cleanup?.(); };
   }, []);
 
   return (

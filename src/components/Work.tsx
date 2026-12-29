@@ -15,7 +15,7 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
       aria-label={`${w.title} case study`}
     >
       <span className="wk-imgwrap">
-        <img className="wk-img" src={w.image} alt={`${w.title} preview`} loading="lazy" />
+        <img className="wk-img" src={w.image} alt={`${w.title} preview`} loading="lazy" fetchPriority="low" decoding="async" />
       </span>
       <span className={`wk-pill${big ? ' wk-pill-royal' : ''}`}>{w.category}</span>
       <span className="wk-ov">

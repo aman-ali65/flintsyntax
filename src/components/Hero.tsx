@@ -16,7 +16,9 @@ export default function Hero() {
     const root = rootRef.current; if (!root) return;
     const cleanups: (() => void)[] = [];
     const burger = root.querySelector<HTMLButtonElement>('.burger')!;
-    const setNav = (o: boolean) => { document.body.classList.toggle('nav-open', o); burger.setAttribute('aria-expanded', String(o)); };
+    const setNav = (o: boolean) => { document.body.classList.toggle('nav-open', o); burger.setAttribute('aria-expanded', String(o));
+      /* Menu image sirf pehli baar menu khulne par load ho (perf). */
+      if (o) { const mi = root.querySelector<HTMLImageElement>('.pill-visual img[data-src]'); if (mi) { mi.src = mi.dataset.src || ''; mi.removeAttribute('data-src'); } } };
     const onBurger = () => setNav(!document.body.classList.contains('nav-open'));
     burger.addEventListener('click', onBurger); cleanups.push(() => burger.removeEventListener('click', onBurger));
     root.querySelectorAll('[data-nav-close],.pill-menu a,.pill-top .btn').forEach((el) => {
@@ -130,7 +132,7 @@ export default function Hero() {
             <ul className="pill-links">{data.nav.map((n) => (
               <li key={n.label}><a href={n.href}><span className="eye">{n.eye}</span><span className="big">{n.label}</span></a></li>))}
             </ul>
-            <div className="pill-visual"><img src="/assets/hero-home.png" alt="" />
+            <div className="pill-visual"><img data-src="/assets/hero-home.webp" alt="" loading="lazy" fetchPriority="low" decoding="async" />
               <div className="pill-small">{data.navSmall.map((s) => <a key={s} href="#">{s}</a>)}</div></div>
           </div></div></div>
         </div>

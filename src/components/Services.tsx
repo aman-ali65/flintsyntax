@@ -14,6 +14,9 @@ export default function Services() {
     const items = el.querySelectorAll('.svc-reveal');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       items.forEach((i) => i.classList.add('in'));
+      el.querySelectorAll<HTMLImageElement>('.svc-art[data-src]').forEach((img) => {
+        img.src = img.dataset.src || '';
+      });
       return;
     }
     const io = new IntersectionObserver(
@@ -23,7 +26,22 @@ export default function Services() {
       { threshold: 0.18 }
     );
     items.forEach((i) => io.observe(i));
-    return () => io.disconnect();
+    /* Perf 2026-12-29: icons ka src tab lage jab Services qareeb aaye —
+       sirf loading=lazy par Chrome unhein initial load mein hi utha
+       leta tha (235KB). Ab initial network mein icons nahi hain. */
+    const artIo = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        artIo.disconnect();
+        el.querySelectorAll<HTMLImageElement>('.svc-art[data-src]').forEach((img) => {
+          img.src = img.dataset.src || '';
+          img.removeAttribute('data-src');
+        });
+      }),
+      { rootMargin: '10% 0px 10% 0px' }
+    );
+    artIo.observe(el);
+    return () => { io.disconnect(); artIo.disconnect(); };
   }, []);
 
   return (
@@ -47,7 +65,7 @@ export default function Services() {
               <span className="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               {/* 3D glass icon: absolute corner art on desktop, sits beside the
                   heading on mobile where the plain icon used to be (Aman). */}
-              <img className="svc-art" src={s.image} alt="" loading="lazy" />
+              <img className="svc-art" data-src={s.image} alt="" loading="lazy" fetchPriority="low" decoding="async" />
               <h3>{s.title}</h3>
             </div>
             <p>{s.description}</p>
