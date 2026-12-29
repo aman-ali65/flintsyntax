@@ -78,8 +78,13 @@ export default function Hero() {
         gl.uniform1f(uTime, reduced ? 4 : (performance.now() - t0) / 1000 + idx * 13.7);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
     });
-    const loop = () => { frames.forEach((f) => f()); if (!reduced) raf = requestAnimationFrame(loop); };
+    /* Perf: WebGL sirf tab chale jab hero screen par ho — scroll ke
+       baad main thread/GPU free (TBT/long tasks kam). */
+    let heroVisible = true;
+    const loop = () => { if (heroVisible && !document.hidden) frames.forEach((f) => f()); if (!reduced) raf = requestAnimationFrame(loop); };
     loop(); cleanups.push(() => cancelAnimationFrame(raf));
+    const vio = new IntersectionObserver((es) => { heroVisible = es.some((e) => e.isIntersecting); }, { rootMargin: '10% 0px' });
+    vio.observe(root); cleanups.push(() => vio.disconnect());
 
     /* Card rotation 6s, black card sync — data-driven count */
     const cards = [...root.querySelectorAll<HTMLElement>('.gcard')];
@@ -121,8 +126,8 @@ export default function Hero() {
         <div className="pill">
           <div className="pill-top">
             <a className="logo-flip" href="#" aria-label="FlintSyntax home"><span className="logo-cube">
-              <span className="logo-face logo-text"><img src="/assets/flintsyntax-wordmark-on-dark.svg" alt="FlintSyntax" /></span>
-              <span className="logo-face logo-icon"><img src="/assets/flintsyntax-symbol-on-dark.svg" alt="" aria-hidden="true" /></span>
+              <span className="logo-face logo-text"><img src="/assets/flintsyntax-wordmark-on-dark.svg" width={504} height={120} alt="FlintSyntax" /></span>
+              <span className="logo-face logo-icon"><img src="/assets/flintsyntax-symbol-on-dark.svg" width={32} height={32} alt="" aria-hidden="true" /></span>
             </span></a>
             <div className="right"><a className="btn roll-btn" href="#contact"><RollingLabel>Let&apos;s Talk</RollingLabel></a>
               <button className="burger" aria-label="Menu" aria-expanded="false"><span></span></button></div>
@@ -132,7 +137,7 @@ export default function Hero() {
             <ul className="pill-links">{data.nav.map((n) => (
               <li key={n.label}><a href={n.href}><span className="eye">{n.eye}</span><span className="big">{n.label}</span></a></li>))}
             </ul>
-            <div className="pill-visual"><img data-src="/assets/hero-home.webp" alt="" loading="lazy" fetchPriority="low" decoding="async" />
+            <div className="pill-visual"><img data-src="/assets/hero-home.webp" width={465} height={348} alt="" loading="lazy" fetchPriority="low" decoding="async" />
               <div className="pill-small">{data.navSmall.map((s) => <a key={s} href="#">{s}</a>)}</div></div>
           </div></div></div>
         </div>
@@ -156,7 +161,7 @@ export default function Hero() {
           </div>
           <aside className="black" id="blackCard"><div className="swap"><div className="num"><span id="blackNum">01</span><span className="chip" id="blackIcon"></span></div>
             <h3 id="blackTitle">{h.cards[0].blackTitle}</h3><p id="blackText">{h.cards[0].blackText}</p></div></aside>
-          <div className="rock"><img src="/assets/rock.webp" width={1775} height={512} fetchPriority="high" decoding="async" alt="" /></div>
+          <div className="rock"><img src="/assets/rock-960.webp" srcSet="/assets/rock-640.webp 640w, /assets/rock-960.webp 960w, /assets/rock-1280.webp 1280w, /assets/rock-1600.webp 1600w" sizes="(max-width: 56.25em) 110vw, 62vw" width={1600} height={462} fetchPriority="high" decoding="async" alt="" /></div>
         </div>
       </div>
     </section>

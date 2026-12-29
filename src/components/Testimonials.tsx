@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 
-const BARS = [10,18,26,14,32,22,38,16,28,34,12,24,40,20,30,15,36,25,11,29,33,17,27,39,13,23,31,19,35,21,26,14,30,18,24,12];
+const BARS = [10,18,26,14,32,22,38,16,28,34,12,24,40,20,30,15,36,25,11,29,33,17,27,39,13,23];
 
 export default function Testimonials() {
   const items = data.testimonials;

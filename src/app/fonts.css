@@ -5,5 +5,5 @@
 @font-face{font-family:AntonDigits;font-style:normal;font-weight:400;font-display:block;src:url(/fonts/anton-digits.woff2) format('woff2')}
 @font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:block;src:url(/fonts/anton.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:block;src:url(/fonts/inter.woff2) format('woff2')}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:block;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}
-@font-face{font-family:Oswald;font-style:normal;font-weight:200 700;font-display:block;src:url(/fonts/oswald.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}
+@font-face{font-family:Oswald;font-style:normal;font-weight:200 700;font-display:swap;src:url(/fonts/oswald.woff2) format('woff2')}

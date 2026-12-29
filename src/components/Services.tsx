@@ -71,7 +71,7 @@ export default function Services() {
               <span className="svc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               {/* 3D glass icon: absolute corner art on desktop, sits beside the
                   heading on mobile where the plain icon used to be (Aman). */}
-              <img className="svc-art" data-src={s.image} alt="" loading="lazy" fetchPriority="low" decoding="async" />
+              <img className="svc-art" data-src={s.image} width={320} height={360} alt="" loading="lazy" fetchPriority="low" decoding="async" />
               <h3>{s.title}</h3>
             </div>
             <p>{s.description}</p>

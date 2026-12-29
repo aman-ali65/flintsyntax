@@ -56,8 +56,7 @@ var iv=setInterval(function(){
     var k=Math.min(1,(performance.now()-ft)/Math.min(1100,Math.max(400,(1-from)*3000)));
     p=from+(1-from)*k;render();
     if(k>=1){clearInterval(fv);
-     exitCss='.preloader{transform:translateY(-102%);border-bottom-left-radius:2.25rem;'
-      +'border-bottom-right-radius:2.25rem;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:none}'
+     exitCss='.preloader{transform:translateY(-102%);animation:none}'
       +'body{overflow:auto!important}';
      render();
      setTimeout(function(){w.__plReveal=true;window.dispatchEvent(new Event('pl:reveal'))},450);
@@ -68,7 +67,7 @@ var iv=setInterval(function(){
   }
  }
  render();
-},30);
+},50);
 })();`;
 
 export default function Preloader() {

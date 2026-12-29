@@ -23,6 +23,10 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
         <img
           className="wk-img"
           src={w.image}
+          srcSet={`${w.image.replace('.webp', '-480.webp')} 480w, ${w.image.replace('.webp', '-720.webp')} 720w, ${w.image} 960w`}
+          sizes="(max-width: 36em) 92vw, (max-width: 52em) 55vw, 48vw"
+          width={960}
+          height={720}
           alt={`${w.title} preview`}
           loading="lazy"
           fetchPriority="low"

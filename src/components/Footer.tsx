@@ -59,7 +59,7 @@ export default function Footer() {
         <div className="foot-intro">
           <a className="foot-brand" href="#" aria-label="FlintSyntax home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/flintsyntax-symbol-on-dark.svg" alt="" aria-hidden="true" />
+            <img src="/assets/flintsyntax-symbol-on-dark.svg" width={40} height={40} alt="" aria-hidden="true" />
             <span>Flint<em>Syntax</em></span>
           </a>
           <p>Software, AI agents and automation — built end to end, supported after launch.</p>

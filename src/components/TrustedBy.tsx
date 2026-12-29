@@ -31,6 +31,8 @@ export default function TrustedBy() {
     alt: l.name,
     title: l.name,
     ariaLabel: l.name,
+    width: l.width,
+    height: l.height,
   }));
   return (
     <section ref={ref} className="trusted" aria-label="Client logos">

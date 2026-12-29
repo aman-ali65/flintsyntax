@@ -4,7 +4,7 @@
    script aanay par injected style unhein band kar deti hai. */
 @property --pl-n{syntax:'<integer>';initial-value:0;inherits:false}
 body:has(.preloader){overflow:hidden}
-.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .6s cubic-bezier(.76,0,.24,1),border-radius .6s;animation:pl-safety .6s ease 16s forwards}
+.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;border-bottom-left-radius:2.25rem;border-bottom-right-radius:2.25rem;box-shadow:0 30px 80px rgba(0,0,0,.55);will-change:transform;transition:transform .6s cubic-bezier(.76,0,.24,1);animation:pl-safety .6s ease 16s forwards}
 @keyframes pl-safety{to{transform:translateY(-102%);visibility:hidden}}
 .pl-sym{width:clamp(9rem,34vw,15rem);height:auto}
 /* Logo border-draw load ke 80-90% ke andar complete (Aman
@@ -39,7 +39,7 @@ body:has(.preloader){overflow:hidden}
 .pl-word span:nth-child(11){--d:0.55s}
 .pl-word .v{color:#8E7DFC}
 @keyframes pl-rise{to{transform:translateY(0)}}
-.pl-countwrap{position:absolute;right:clamp(1.25rem,4vw,3.25rem);bottom:clamp(1rem,4vh,1.875rem)}
+.pl-countwrap{min-width:3.2em;text-align:right;position:absolute;right:clamp(1.25rem,4vw,3.25rem);bottom:clamp(1rem,4vh,1.875rem)}
 .pl-count{font-family:AntonDigits,Anton,sans-serif;font-size:clamp(3.5rem,14vw,7.375rem);line-height:1;color:#fff}
 .pl-num{--pl-n:0;counter-reset:pln var(--pl-n);animation:pl-count 12s cubic-bezier(.22,1,.36,1) forwards}
 .pl-num::after{content:counter(pln)}
