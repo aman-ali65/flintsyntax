@@ -6,9 +6,10 @@ import { useEffect, useRef, type ReactNode } from 'react';
    ki asal styling (background, padding, radius, border) computed
    style se faces par copy hoti hai, phir button khud transparent
    wrapper ban jata hai. Sirf .roll-btn walay buttons par. */
-export default function RollingLabel({ children }: { children: ReactNode }) {
+export default function RollingLabel({ children, textOnly = false }: { children: ReactNode; textOnly?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
+    if (textOnly) return;
     const cube = ref.current; const btn = cube?.closest<HTMLElement>('.roll-btn');
     if (!cube || !btn) return;
     const faces = cube.querySelectorAll<HTMLElement>('.roll-face');
@@ -38,7 +39,13 @@ export default function RollingLabel({ children }: { children: ReactNode }) {
     sync();
     const ro = new ResizeObserver(sync); ro.observe(faces[0]);
     return () => ro.disconnect();
-  }, []);
+  }, [textOnly]);
+  if (textOnly) return (
+    <span className="roll-text"><span className="roll-text-inner">
+      <span className="roll-text-line">{children}</span>
+      <span className="roll-text-line" aria-hidden="true">{children}</span>
+    </span></span>
+  );
   return (
     <span className="roll-cube" ref={ref}>
       <span className="roll-face roll-face-a">{children}</span>

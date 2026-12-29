@@ -14,7 +14,6 @@
 .swap-btn.light.roll-btn{--roll-b-bg:#0a0f2e;--roll-b-color:#fff;--roll-b-border:#0a0f2e}
 .svc-btn.roll-btn,.wk-btn.roll-btn{--roll-b-bg:#0944f3;--roll-b-color:#fff;--roll-b-border:#0944f3}
 .faq-ask-btn.roll-btn{--roll-b-bg:#0a0f2e;--roll-b-color:#fff;--roll-b-border:#0a0f2e}
-.cta-btn.roll-btn{--roll-b-bg:#0944f3;--roll-b-color:#fff;--roll-b-border:#0944f3}
 .roll-btn.roll-cube-btn{background:transparent!important;border:0!important;
   padding:0!important;box-shadow:none!important}
 .roll-cube{position:relative;display:block;transform-style:preserve-3d;
@@ -36,3 +35,11 @@
   .roll-btn:active .roll-cube{transform:none}
   .roll-face-b{display:none}
 }
+
+/* Strike Flint (Aman 2026-12-29): poora button flip NAHI, sirf
+   text roll hota hai; spark effect button par waisa hi rehta hai. */
+.roll-text{display:inline-block;overflow:hidden;vertical-align:middle;height:1.2em;line-height:1.2}
+.roll-text-inner{display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.645,.045,.355,1)}
+.roll-text-line{display:flex;align-items:center;justify-content:center;gap:.5rem;height:1.2em;white-space:nowrap}
+.cta-btn:hover .roll-text-inner,.cta-btn:focus-visible .roll-text-inner{transform:translateY(-50%)}
+@media (prefers-reduced-motion:reduce){.roll-text-inner{transition:none}.cta-btn:hover .roll-text-inner{transform:none}}
