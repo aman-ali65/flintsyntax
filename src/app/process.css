@@ -24,6 +24,12 @@
 .proc-get strong{color:#0944f3}
 .proc-count{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.22em;color:#7280b8;margin-top:clamp(1.8rem,3.5vw,2.8rem)}
 @media(max-width:56.25em){
+  /* Aman 2026-12-29: progress bar header ke UPAR se guzar rahi thi.
+     Wajah: .hdr apna stacking context banata hai (absolute + z5),
+     pill ka z50 sirf usi ke andar hai, is liye track ka z10 poore
+     header se jeet jata tha. Header ko track (z10) se upar rakho,
+     preloader (9999) phir bhi sab se upar hai. */
+  .hdr{z-index:60}
   .proc{padding:2rem 1.4rem}
   .proc-heading{font-size:clamp(2.2rem,10.5vw,3rem)}
   /* Aman 2026-12-28 correction: text waisa hi original plain —
