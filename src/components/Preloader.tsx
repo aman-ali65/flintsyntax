@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react';
    below-fold fonts aur JS chunks tak rukta tha, is liye normal net
    par bhi reveal ~2.5s aur 3G par ~10s ho jata tha, jabke hero
    bohat pehle tayyar hota tha. Ab exit hero-ready par hai:
-   DOM + Anton + Inter + rock image, minimum 650ms (logo draw saaf
-   dikhe), hard cap 5s (slow net par user phansa na rahe). Baaki
+   DOM + Anton + Inter + rock image, minimum 420ms (logo draw saaf dikhe,
+   fast net par user intezaar na kare), hard cap 5s (slow net par user phansa na rahe). Baaki
    cheezen peeche load hoti rehti hain, user ko site mil jati hai.
    Progress render bhi halka hai: har 50ms poora <style> rewrite
    nahi hota (wo har dafa style recalc karata tha), sirf CSS
@@ -46,16 +46,16 @@ var iv=setInterval(function(){
  var f=1-Math.pow(0.88,dt/50);
  if(p<c){p+=(c-p)*f+0.0006*(dt/50);if(p>c)p=c}
  else if(!ready()&&p<0.94){p=Math.min(0.94,p+0.0008*(dt/50))}
- if((ready()&&elap>=(reduced?250:650))||elap>5000){
+ if((ready()&&elap>=(reduced?200:420))||elap>5000){
   exiting=true;w.__plExited=true;w.__plExitAt=Math.round(performance.now());
-  var from=p,ft=performance.now(),dur=reduced?60:Math.min(350,Math.max(180,(1-from)*1600));
+  var from=p,ft=performance.now(),dur=reduced?60:Math.min(260,Math.max(140,(1-from)*1200));
   var fv=setInterval(function(){
    var k=Math.min(1,(performance.now()-ft)/dur);
    p=from+(1-from)*k;render();
    if(k>=1){clearInterval(fv);
     el.classList.add('pl-exit');window.dispatchEvent(new Event('pl:exiting'));
     document.body.style.overflow='auto';
-    setTimeout(function(){w.__plReveal=true;window.dispatchEvent(new Event('pl:reveal'))},reduced?60:320);
+    setTimeout(function(){w.__plReveal=true;window.dispatchEvent(new Event('pl:reveal'))},reduced?60:240);
     setTimeout(function(){el.style.visibility='hidden'},reduced?120:560);
    }
   },16);
