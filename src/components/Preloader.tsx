@@ -16,16 +16,21 @@ import { useEffect, useState } from 'react';
 const PL_SCRIPT = `(function(){
 var w=window;w.__plLive=true;
 var st=document.createElement('style');st.id='pl-live';document.head.appendChild(st);
-var t0=performance.now(),p=0,dom=false,fonts=false,rock=false,loaded=false,exiting=false,res=0;
+var t0=performance.now(),p=0,dom=false,fonts=false,rock=false,loaded=false,exiting=false,res=0,logos=false;
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{new PerformanceObserver(function(l){res+=l.getEntries().length}).observe({type:'resource',buffered:true})}catch(e){}
 function cap(){if(loaded)return 1;var c=0.42;if(dom)c=0.66;if(dom&&fonts)c=0.8;if(dom&&fonts&&rock)c=0.93;return c}
 document.addEventListener('DOMContentLoaded',function(){dom=true;
+ var limgs=[].slice.call(document.querySelectorAll('.trusted .logoloop__item img'));
+ var seen={},uniq=limgs.filter(function(i){var s=i.getAttribute('src');if(seen[s])return false;seen[s]=1;return true});
+ var left=uniq.length;if(!left)logos=true;
+ uniq.forEach(function(i){function done(){if(--left<=0)logos=true}
+  if(i.complete&&i.naturalWidth)done();else{i.addEventListener('load',done);i.addEventListener('error',done)}});
  var img=document.querySelector('.rock img');
  if(!img||img.complete)rock=true;
  else{img.addEventListener('load',function(){rock=true});img.addEventListener('error',function(){rock=true})}});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fonts=true});else fonts=true;
-window.addEventListener('load',function(){loaded=true;dom=true;fonts=true;rock=true});
+window.addEventListener('load',function(){loaded=true;dom=true;fonts=true;rock=true;logos=true});
 var exitCss='';
 function render(){st.textContent='.preloader .pl-path,.preloader .pl-num{animation:none}'
  +'.preloader{--pl-p:'+p.toFixed(4)+'}'
@@ -35,7 +40,7 @@ var iv=setInterval(function(){
  var el=performance.now()-t0,c=cap();
  if(!exiting){
   if(p<c){p+=(c-p)*(0.065+Math.min(res,40)*0.002)+0.0002;if(p>c)p=c}
-  var ready=loaded||(dom&&rock&&(fonts||el>2500));
+  var ready=(loaded||(dom&&rock&&(fonts||el>2500)))&&(logos||el>4500);
   if((ready&&el>=(reduced?300:1050))||el>10000){
    exiting=true;w.__plExited=true;
    var from=p,ft=performance.now();

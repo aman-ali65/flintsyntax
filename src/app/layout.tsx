@@ -18,6 +18,11 @@ export const metadata: Metadata = { title: 'FlintSyntax — Software, AI Agents 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (<html lang="en"><head>
     <link rel="preload" as="image" href="/assets/rock.webp" type="image/webp" fetchPriority="high" />
+    <link rel="preload" as="image" href="/assets/logos/recover.png?v=3" />
+    <link rel="preload" as="image" href="/assets/logos/edtech-podcast.png?v=3" />
+    <link rel="preload" as="image" href="/assets/logos/edruption.png?v=3" />
+    <link rel="preload" as="image" href="/assets/logos/coventry-cars.webp?v=3" />
+    <link rel="preload" as="image" href="/assets/logos/innovation-egg.png?v=3" />
     <link rel="icon" href="/assets/flintsyntax-symbol-colour.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
