@@ -1,28 +1,34 @@
-/* Preloader Exit B — shutter slide up. SSR + CSS animation, JS sirf exit
-   karta hai asal load par (min 0.3s). */
+/* Preloader Exit B — shutter slide up.
+   Logo trace + counter asal load progress (--pl-p, inline script chalati hai)
+   se juray hain. CSS animations sirf fallback hain agar script na chale;
+   script aanay par injected style unhein band kar deti hai. */
 @property --pl-n{syntax:'<integer>';initial-value:0;inherits:false}
 body:has(.preloader){overflow:hidden}
-.preloader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s;animation:pl-safety .6s ease 9s forwards}
+.preloader{--pl-p:0;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s;animation:pl-safety .6s ease 11s forwards}
 @keyframes pl-safety{to{transform:translateY(-102%);visibility:hidden}}
-.preloader.pl-exit{transform:translateY(-102%);border-bottom-left-radius:2.25rem;border-bottom-right-radius:2.25rem;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:none}
 .pl-sym{width:clamp(9rem,34vw,15rem);height:auto}
-.pl-path{stroke-dasharray:100;stroke-dashoffset:100;fill-opacity:0;animation:pl-draw .9s ease forwards,pl-fill .7s ease forwards}
-.pl-path.p2{animation-delay:.15s,.65s}
-.pl-path.p3{animation-delay:.3s,.8s}
-.pl-path.p1{animation-delay:0s,.5s}
+/* Har path ka trace progress ke apne hisse mein banta hai (--a start, --b span),
+   fill trace ke aakhir mein aata hai. */
+.pl-path{--a:0;--b:.55;stroke-dasharray:100;
+ stroke-dashoffset:calc(100*(1 - clamp(0,(var(--pl-p) - var(--a))/var(--b),1)));
+ fill-opacity:calc(clamp(0,(var(--pl-p) - var(--a) - var(--b) + .1)/.18,1));
+ stroke-opacity:calc(1 - clamp(0,(var(--pl-p) - var(--a) - var(--b) + .1)/.18,1));
+ animation:pl-draw 2.8s ease forwards,pl-fill 1s ease forwards}
+.pl-path.p1{--a:0;--b:.55;animation-delay:0s,2s}
+.pl-path.p2{--a:.12;--b:.56;animation-delay:.35s,2.4s}
+.pl-path.p3{--a:.24;--b:.56;animation-delay:.7s,2.8s}
 @keyframes pl-draw{to{stroke-dashoffset:0}}
 @keyframes pl-fill{to{fill-opacity:1;stroke-opacity:0}}
 .pl-wordwrap{margin-top:1.1rem;overflow:hidden;padding:.08em 0}
 .pl-word{font-family:Anton,sans-serif;font-size:clamp(1.9rem,7vw,3.625rem);letter-spacing:.14em;display:flex;color:#fff;line-height:1.1}
-.pl-word span{display:inline-block;transform:translateY(115%);animation:pl-rise .7s cubic-bezier(.22,1,.36,1) forwards}
+.pl-word span{display:inline-block;transform:translateY(115%);animation:pl-rise .8s cubic-bezier(.22,1,.36,1) forwards}
 .pl-word .v{color:#8E7DFC}
 @keyframes pl-rise{to{transform:translateY(0)}}
 .pl-countwrap{position:absolute;right:clamp(1.25rem,4vw,3.25rem);bottom:clamp(1rem,4vh,1.875rem)}
 .pl-count{font-family:Anton,sans-serif;font-size:clamp(3.5rem,14vw,7.375rem);line-height:1;color:#fff}
-.pl-num{--pl-n:0;counter-reset:pln var(--pl-n);animation:pl-count 5s cubic-bezier(.22,1,.36,1) forwards;transition:--pl-n .3s ease}
+.pl-num{--pl-n:0;counter-reset:pln var(--pl-n);animation:pl-count 12s cubic-bezier(.22,1,.36,1) forwards}
 .pl-num::after{content:counter(pln)}
-@keyframes pl-count{to{--pl-n:90}}
-.preloader.pl-exit .pl-num{--pl-n:100;animation:none}
+@keyframes pl-count{to{--pl-n:92}}
 .pl-count small{font-size:.36em;color:#8E7DFC}
 @media (prefers-reduced-motion:reduce){
  .pl-path,.pl-word span{animation-duration:.01s;animation-delay:0s}

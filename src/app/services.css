@@ -19,7 +19,7 @@
 .svc-card p{color:#4b5578;line-height:1.65;font-size:.98rem;margin-top:1rem;max-width:60%;position:relative;z-index:2}
 .svc-more{margin-top:auto;padding-top:1.4rem;font-weight:700;color:#0944f3;font-size:.95rem;position:relative;z-index:2;text-decoration:none;width:fit-content}
 .svc-more:hover{text-decoration:underline}
-.svc-art{position:absolute;right:.6rem;bottom:.5rem;width:clamp(5.5rem,8.5vw,7.6rem);height:auto;pointer-events:none;transition:transform .45s ease;filter:drop-shadow(0 .8rem 1.2rem rgba(6,34,158,.22))}
+.svc-art{position:absolute;right:.6rem;bottom:.5rem;width:clamp(5.5rem,8.5vw,7.6rem);height:auto;pointer-events:none;opacity:0;transition:opacity .55s ease,transform .45s ease;filter:drop-shadow(0 .8rem 1.2rem rgba(6,34,158,.22))}
 .svc-card:hover .svc-art{transform:translateY(-.35rem) rotate(-2deg)}
 .svc-royal{background:#0944f3;color:#fff;border-color:#0944f3}
 .svc-royal h3,.svc-midnight h3{color:#fff}
@@ -71,3 +71,6 @@
   .svc-art,.svc-royal .svc-art{width:2.6rem;height:2.6rem}
   .svc-card h3{font-size:1.12rem}
 }
+
+.svc-art.loaded{opacity:1}
+@media(scripting:none){.svc-art{opacity:1}}

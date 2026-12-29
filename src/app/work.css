@@ -16,8 +16,10 @@
 
 .wk-card{position:relative;display:block;border-radius:1.5rem;overflow:hidden;background:#0a0f2e;text-decoration:none;min-height:clamp(13rem,17vw,15rem);isolation:isolate}
 .wk-big{min-height:clamp(26rem,38vw,33rem)}
-.wk-imgwrap{position:absolute;inset:0;display:block;overflow:hidden}
-.wk-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.wk-imgwrap{position:absolute;inset:0;display:block;overflow:hidden;background-size:cover;background-position:center}
+.wk-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
+.wk-img.loaded{opacity:1}
+@media(scripting:none){.wk-img{opacity:1}}
 .wk-card:not(.wk-big):hover .wk-img{transform:scale(1.07)}
 .wk-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,39,0) 30%,rgba(3,9,39,.72) 62%,rgba(3,9,39,.94) 100%);z-index:1;pointer-events:none}
 

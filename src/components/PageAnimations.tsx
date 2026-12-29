@@ -50,6 +50,22 @@ export default function PageAnimations() {
     let cancelled = false;
     const splits: InstanceType<GsapBundle['SplitText']>[] = [];
 
+    /* Hero title animation preloader shutter guzarne ke BAAD start ho
+       (Aman QA 2026-12-29: pehle shutter aadha guzra hota tha aur title
+       animation pehle chal jati thi, user title dekh hi nahi pata tha).
+       Split setup pehle ho jata hai (lines chhupi hui), play 'pl:reveal'
+       par hota hai jo inline preloader script shutter exit ke ~620ms
+       baad bhejti hai. */
+    const w = window as unknown as { __plReveal?: boolean };
+    let revealed = !!w.__plReveal || !document.querySelector('.preloader');
+    let heroTween: { play: () => void } | null = null;
+    const onReveal = () => {
+      revealed = true;
+      heroTween?.play();
+    };
+    window.addEventListener('pl:reveal', onReveal);
+    const revealFallback = setTimeout(onReveal, 11000);
+
     const revealHeading = ({ gsap, SplitText }: GsapBundle, el: Element, hero = false) => {
       if (cancelled) return;
       const split = SplitText.create(el, {
@@ -58,8 +74,8 @@ export default function PageAnimations() {
         linesClass: 'mask-line',
         autoSplit: true,
         aria: 'auto',
-        onSplit: (self) =>
-          gsap.fromTo(
+        onSplit: (self) => {
+          const tween = gsap.fromTo(
             self.lines,
             { yPercent: 115 },
             {
@@ -68,11 +84,15 @@ export default function PageAnimations() {
               ease: 'power4.out',
               stagger: 0.11,
               delay: 0,
+              paused: hero && !revealed,
               scrollTrigger: hero
                 ? undefined
                 : { trigger: el, start: 'top 86%', once: true },
             },
-          ),
+          );
+          if (hero) heroTween = tween;
+          return tween;
+        },
       });
       splits.push(split);
     };
@@ -103,6 +123,8 @@ export default function PageAnimations() {
 
     return () => {
       cancelled = true;
+      window.removeEventListener('pl:reveal', onReveal);
+      clearTimeout(revealFallback);
       io.disconnect();
       splits.forEach((s) => { s.kill(); s.revert(); });
     };

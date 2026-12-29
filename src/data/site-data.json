@@ -217,7 +217,8 @@
       "meta": "4 campuses • 5 roles",
       "image": "/assets/work/edudesk.webp",
       "slug": "edudesk",
-      "featured": true
+      "featured": true,
+      "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JaAC7ACHu1if7CovPv2b2dLmjgAD+3a6vvLLwWATey9tKdYiz3R6QYw7iFY97bMeMm4A7S94khs4o3bMA1UrMR5sSTkqJ/zut02ygpw48F3e6hdrSkgxz4VaQqgxdCmUmVtaoAsgAAA=="
     },
     {
       "title": "SuperiorX",
@@ -226,7 +227,8 @@
       "description": "Student portal over a university ERP, with a per-student WhatsApp AI agent answering from live records.",
       "meta": "Live ERP • 24/7 agent",
       "image": "/assets/work/superiorx.webp",
-      "slug": "superiorx"
+      "slug": "superiorx",
+      "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoADSzBTEgvh3OyIN9QUAP7CnqwNOsqZb4GJcEqeWZGDWLRn0ACLV3N1H8gJ+NPamQR3zaMeB/bNwYoKIUP8wtpLfhSZ56c+HZC7pO6Bpp9DX3ICX6wqz/epo/UH916UwWeM9ZpdVSFob2EQnKgVT099/Rb11jEQns/t+3DAqt9colObYgBkAA=="
     },
     {
       "title": "ACM Society",
@@ -235,7 +237,8 @@
       "description": "Redesigned society website for Superior University: events, council, gallery and certificate verification.",
       "meta": "9 pages • Admin demo",
       "image": "/assets/work/acm-society.webp",
-      "slug": "acm-society"
+      "slug": "acm-society",
+      "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JZACdMoMxg+gcm6fZVWimvPOCEiRpxwAA/u0YBAImj5/YsocYj188IsXNyCf5sCFhGv3nLOK6x3sXPrssRCCQTPiRVFUV+kAEPCtQ2t/zH0KbdXYD7bznpIdmnFemfX4J6mnenEf5iMUILYA9HrYeyKGBhPJP8/OQGqTmME9OJyjZVkDDNdpl7evvHLAYWkUODDJC+7LHuqMsAAA="
     }
   ],
   "tech": {

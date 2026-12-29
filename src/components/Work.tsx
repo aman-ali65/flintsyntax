@@ -14,8 +14,22 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
       href={`/work/${w.slug}`}
       aria-label={`${w.title} case study`}
     >
-      <span className="wk-imgwrap">
-        <img className="wk-img" src={w.image} alt={`${w.title} preview`} loading="lazy" fetchPriority="low" decoding="async" />
+      {/* Blur-up (Aman QA 2026-12-29): 3G par image aadhi aadhi na dikhe —
+          tiny blur placeholder peeche, asal image load complete par fade-in. */}
+      <span
+        className="wk-imgwrap"
+        style={w.blur ? { backgroundImage: `url(${w.blur})` } : undefined}
+      >
+        <img
+          className="wk-img"
+          src={w.image}
+          alt={`${w.title} preview`}
+          loading="lazy"
+          fetchPriority="low"
+          decoding="async"
+          ref={(img) => { if (img?.complete && img.naturalWidth) img.classList.add('loaded'); }}
+          onLoad={(e) => e.currentTarget.classList.add('loaded')}
+        />
       </span>
       <span className={`wk-pill${big ? ' wk-pill-royal' : ''}`}>{w.category}</span>
       <span className="wk-ov">

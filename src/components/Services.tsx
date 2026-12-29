@@ -15,7 +15,9 @@ export default function Services() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       items.forEach((i) => i.classList.add('in'));
       el.querySelectorAll<HTMLImageElement>('.svc-art[data-src]').forEach((img) => {
+        img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
         img.src = img.dataset.src || '';
+        if (img.complete && img.naturalWidth) img.classList.add('loaded');
       });
       return;
     }
@@ -34,8 +36,12 @@ export default function Services() {
         if (!e.isIntersecting) return;
         artIo.disconnect();
         el.querySelectorAll<HTMLImageElement>('.svc-art[data-src]').forEach((img) => {
+          /* Blur-up fade (Aman QA 2026-12-29): icon aadha na dikhe,
+             load complete par fade-in ho. */
+          img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
           img.src = img.dataset.src || '';
           img.removeAttribute('data-src');
+          if (img.complete && img.naturalWidth) img.classList.add('loaded');
         });
       }),
       { rootMargin: '10% 0px 10% 0px' }
