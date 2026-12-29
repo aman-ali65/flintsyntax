@@ -8,7 +8,10 @@ import { useEffect, useState } from 'react';
    jab Anton load ho jaye — font swap nahi dikhta. Counter sirf
    digits wala chhota local subset (anton-digits, ~1.3KB, preload)
    use karta hai. Exit sirf asal window load complete honay par
-   (hard cap 15s), logo fill ~85-89% par poora. Script React DOM
+   (hard cap 15s), logo fill counter 80-90 ke andar poora.
+   Counter smooth creep karta hai, final ramp rate-limited hai
+   (70->97 jump nahi), normal net par minimum chhota hai taake
+   preloader load ke baad lamba na rukay. Script React DOM
    mutate nahi karti: injected <style> se CSS vars badalti hai. */
 const PL_SCRIPT = `(function(){
 var w=window;w.__plLive=true;
@@ -17,7 +20,7 @@ var t0=performance.now(),p=0.07,dom=false,fonts=false,rock=false,exiting=false,r
 var loaded=document.readyState==='complete';
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{new PerformanceObserver(function(l){res+=l.getEntries().length}).observe({type:'resource',buffered:true})}catch(e){}
-function cap(){if(loaded)return 1;var c=0.45;if(dom)c=0.68;if(dom&&fonts)c=0.82;if(dom&&fonts&&rock)c=0.96;return c}
+function cap(){if(loaded)return 1;var c=0.50;if(dom)c=0.72;if(dom&&fonts)c=0.84;if(dom&&fonts&&rock)c=0.92;return c}
 function showWord(){if(wordCss)return;
  wordCss=reduced?'.preloader .pl-word span{transform:none}'
   :'.preloader .pl-word span{animation:pl-rise .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}';
@@ -37,30 +40,35 @@ function render(){st.textContent='.preloader .pl-path,.preloader .pl-num{animati
  +'.preloader{--pl-p:'+p.toFixed(4)+'}'
  +'.preloader .pl-num{--pl-n:'+Math.floor(p*100)+'}'+wordCss+exitCss}
 render();
+var last=performance.now();
 var iv=setInterval(function(){
- var el=performance.now()-t0,c=cap();
+ var now=performance.now(),el=now-t0,c=cap();
+ var dt=Math.min(500,Math.max(1,now-last));last=now;
  if(!exiting){
-  if(p<c){p+=(c-p)*(0.06+Math.min(res,40)*0.0012)+0.0003;if(p>c)p=c}
-  if((loaded&&el>=(reduced?300:1050))||el>15000){
+  var base=0.10+Math.min(res,40)*0.002;
+  var f=1-Math.pow(1-base,dt/50);
+  if(p<c){p+=(c-p)*f+0.0004*(dt/50);if(p>c)p=c}
+  else if(!loaded&&p<0.94){p=Math.min(0.94,p+0.0006*(dt/50))}
+  if((loaded&&el>=(reduced?300:850))||el>15000){
    exiting=true;w.__plExited=true;
    var from=p,ft=performance.now();
    var fv=setInterval(function(){
-    var k=Math.min(1,(performance.now()-ft)/Math.max(320,(1-from)*900));
+    var k=Math.min(1,(performance.now()-ft)/Math.min(1100,Math.max(400,(1-from)*3000)));
     p=from+(1-from)*k;render();
     if(k>=1){clearInterval(fv);
      exitCss='.preloader{transform:translateY(-102%);border-bottom-left-radius:2.25rem;'
       +'border-bottom-right-radius:2.25rem;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:none}'
       +'body{overflow:auto!important}';
      render();
-     setTimeout(function(){w.__plReveal=true;window.dispatchEvent(new Event('pl:reveal'))},620);
-     setTimeout(function(){exitCss+='.preloader{visibility:hidden}';render()},950);
+     setTimeout(function(){w.__plReveal=true;window.dispatchEvent(new Event('pl:reveal'))},450);
+     setTimeout(function(){exitCss+='.preloader{visibility:hidden}';render()},700);
     }
-   },30);
+   },16);
    clearInterval(iv);
   }
  }
  render();
-},50);
+},30);
 })();`;
 
 export default function Preloader() {

@@ -4,7 +4,7 @@
    script aanay par injected style unhein band kar deti hai. */
 @property --pl-n{syntax:'<integer>';initial-value:0;inherits:false}
 body:has(.preloader){overflow:hidden}
-.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s;animation:pl-safety .6s ease 16s forwards}
+.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;will-change:transform;transition:transform .6s cubic-bezier(.76,0,.24,1),border-radius .6s;animation:pl-safety .6s ease 16s forwards}
 @keyframes pl-safety{to{transform:translateY(-102%);visibility:hidden}}
 .pl-sym{width:clamp(9rem,34vw,15rem);height:auto}
 /* Logo border-draw load ke 80-90% ke andar complete (Aman
@@ -14,8 +14,8 @@ body:has(.preloader){overflow:hidden}
    hi shuru hota hai taake border pehle saaf nazar aaye. */
 .pl-path{--a:-.12;--b:.74;stroke-dasharray:100;
  stroke-dashoffset:calc(100*(1 - clamp(0,(var(--pl-p) - var(--a))/var(--b),1)));
- fill-opacity:calc(clamp(0,(var(--pl-p) - var(--a) - var(--b) + .02)/.12,1));
- stroke-opacity:calc(1 - clamp(0,(var(--pl-p) - var(--a) - var(--b) + .02)/.12,1));
+ fill-opacity:calc(clamp(0,(var(--pl-p) - var(--a) - var(--b) + .02)/.15,1));
+ stroke-opacity:calc(1 - clamp(0,(var(--pl-p) - var(--a) - var(--b) + .02)/.15,1));
  animation:pl-draw 2.6s ease forwards,pl-fill .8s ease forwards}
 .pl-path.p1{--a:-.12;--b:.74;animation-delay:0s,2.3s}
 .pl-path.p2{--a:-.02;--b:.74;animation-delay:.35s,2.65s}
