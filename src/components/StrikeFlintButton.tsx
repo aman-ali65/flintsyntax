@@ -107,13 +107,15 @@ export interface StrikeFlintButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   sparkOptions?: StrikeFlintOptions;
+  /* Spark burst ke baad mailto khule (server parent ke liye). */
+  mailto?: string;
 }
 
 export const StrikeFlintButton = forwardRef<
   HTMLButtonElement,
   StrikeFlintButtonProps
 >(function StrikeFlintButton(
-  { children, sparkOptions, onClick, style, ...rest },
+  { children, sparkOptions, mailto, onClick, style, ...rest },
   ref,
 ) {
   const innerRef = useRef<HTMLButtonElement | null>(null);
@@ -137,6 +139,7 @@ export const StrikeFlintButton = forwardRef<
           sparkOptions,
         );
       }
+      if (mailto) window.setTimeout(() => { window.location.href = `mailto:${mailto}`; }, 820);
       onClick?.(e);
     },
     [onClick, sparkOptions],

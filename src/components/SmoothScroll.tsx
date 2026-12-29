@@ -13,7 +13,37 @@ export default function SmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cancelled = false;
     let destroy: (() => void) | undefined;
-    Promise.all([import('lenis'), import('gsap'), import('gsap/ScrollTrigger')]).then(
+    let started = false;
+    /* Fast-feel: Lenis/GSAP chunks reveal se pehle load/parse nahi
+       hote — pehla scroll ya reveal ke baad idle par aate hain,
+       taake hero reveal ke waqt main thread khaali ho. */
+    const start = () => {
+      if (started || cancelled) return;
+      started = true;
+      cleanupTriggers();
+      load();
+    };
+    const onInteract = () => start();
+    const idle = () => {
+      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: object) => number }).requestIdleCallback;
+      if (ric) ric(() => start(), { timeout: 1200 });
+      else setTimeout(start, 400);
+    };
+    const onRevealStart = () => idle();
+    window.addEventListener('wheel', onInteract, { passive: true, once: true });
+    window.addEventListener('touchstart', onInteract, { passive: true, once: true });
+    window.addEventListener('keydown', onInteract, { once: true });
+    window.addEventListener('pl:reveal', onRevealStart, { once: true });
+    const fallback = setTimeout(start, 6000);
+    const cleanupTriggers = () => {
+      window.removeEventListener('wheel', onInteract);
+      window.removeEventListener('touchstart', onInteract);
+      window.removeEventListener('keydown', onInteract);
+      window.removeEventListener('pl:reveal', onRevealStart);
+      clearTimeout(fallback);
+    };
+    if (!(window as unknown as { __plLive?: boolean }).__plLive) idle();
+    const load = () => Promise.all([import('lenis'), import('gsap'), import('gsap/ScrollTrigger')]).then(
       ([lenisMod, g, st]) => {
         if (cancelled) return;
         const gsap = g.default;
@@ -64,7 +94,7 @@ export default function SmoothScroll() {
         };
       },
     );
-    return () => { cancelled = true; destroy?.(); };
+    return () => { cancelled = true; cleanupTriggers(); destroy?.(); };
   }, []);
   return null;
 }

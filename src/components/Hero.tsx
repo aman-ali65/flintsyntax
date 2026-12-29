@@ -106,7 +106,11 @@ export default function Hero() {
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const uRes = gl.getUniformLocation(pr, 'uRes'), uTime = gl.getUniformLocation(pr, 'uTime'), uSeed = gl.getUniformLocation(pr, 'uSeed');
       gl.uniform1f(uSeed, idx + 1);
-      const size = () => { const r = cv.getBoundingClientRect(); cv.width = Math.max(2, r.width | 0); cv.height = Math.max(2, r.height | 0); gl.viewport(0, 0, cv.width, cv.height); };
+      /* Fast-feel: shader dhundla iridescence hai, 40% resolution par
+         bilkul waisa dikhta hai lekin pixel work ~6 guna kam.
+         Pehle 4 full-size canvases har frame main thread/GPU ko
+         65-75ms long tasks mein phansaye rakhte thay. */
+      const size = () => { const r = cv.getBoundingClientRect(); cv.width = Math.max(2, (r.width * 0.4) | 0); cv.height = Math.max(2, (r.height * 0.4) | 0); gl.viewport(0, 0, cv.width, cv.height); };
       size(); window.addEventListener('resize', size); cleanups.push(() => window.removeEventListener('resize', size));
       const t0 = performance.now() + idx * 7000;
       frames.push(() => { gl.useProgram(pr); gl.uniform2f(uRes, cv.width, cv.height);
@@ -116,8 +120,24 @@ export default function Hero() {
     /* Perf: WebGL sirf tab chale jab hero screen par ho — scroll ke
        baad main thread/GPU free (TBT/long tasks kam). */
     let heroVisible = true;
-    const loop = () => { if (heroVisible && !document.hidden) frames.forEach((f) => f()); if (!reduced) raf = requestAnimationFrame(loop); };
-    loop(); cleanups.push(() => cancelAnimationFrame(raf));
+    /* Preloader ke peeche WebGL nahi chalega (load/hydration se
+       muqabla karta tha), reveal ke baad start. 30fps cap: shader
+       slow drift hai, 60fps ka koi visual faida nahi tha. */
+    let started = reduced || !(window as unknown as { __plLive?: boolean }).__plLive
+      || !!(window as unknown as { __plReveal?: boolean }).__plReveal;
+    let lastDraw = 0;
+    const loop = (t: number) => {
+      if (started && heroVisible && !document.hidden && t - lastDraw >= 33) {
+        lastDraw = t; frames.forEach((f) => f());
+      }
+      if (!reduced) raf = requestAnimationFrame(loop);
+    };
+    if (reduced) frames.forEach((f) => f());
+    else raf = requestAnimationFrame(loop);
+    const onReveal = () => { started = true; };
+    window.addEventListener('pl:reveal', onReveal);
+    const startFallback = setTimeout(onReveal, 6000);
+    cleanups.push(() => { cancelAnimationFrame(raf); window.removeEventListener('pl:reveal', onReveal); clearTimeout(startFallback); });
     const vio = new IntersectionObserver((es) => { heroVisible = es.some((e) => e.isIntersecting); }, { rootMargin: '10% 0px' });
     vio.observe(root); cleanups.push(() => vio.disconnect());
 

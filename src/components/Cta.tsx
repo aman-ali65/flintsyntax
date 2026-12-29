@@ -1,4 +1,3 @@
-'use client';
 import data from '@/data/site-data.json';
 import StrikeFlintButton from '@/components/StrikeFlintButton';
 import RollingLabel from '@/components/RollingLabel';
@@ -16,7 +15,7 @@ export default function Cta() {
         {/* Exact saved Strike Flint (Aman 2026-12-27): spark burst pehle
             dikhe, mailto burst ke baad khule — foran mailto se effect
             nazar hi nahi aata tha. */}
-        <StrikeFlintButton className="cta-btn" onClick={() => { window.setTimeout(() => { window.location.href = `mailto:${c.email}`; }, 820); }}>
+        <StrikeFlintButton className="cta-btn" mailto={c.email}>
           <RollingLabel textOnly><span aria-hidden="true">⚒</span> Strike Flint</RollingLabel>
         </StrikeFlintButton>
         <a className="cta-mail" href={`mailto:${c.email}`}>{c.email}</a>

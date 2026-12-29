@@ -1188,6 +1188,7 @@ export const LogoLoop = memo<LogoLoopProps>(
                     alt={item.alt ?? ''}
                     title={item.title}
                     loading="eager"
+                    fetchPriority="low"
                     decoding="async"
                     draggable={false}
                   />

@@ -11,6 +11,7 @@ import Cta from '@/components/Cta';
 import Footer from '@/components/Footer';
 import PageAnimations from '@/components/PageAnimations';
 import SmoothScroll from '@/components/SmoothScroll';
+import RevealInit from '@/components/RevealInit';
 
 export default function Page() {
   return (<main>
@@ -27,5 +28,6 @@ export default function Page() {
     <Footer />
     <PageAnimations />
     <SmoothScroll />
+    <RevealInit />
   </main>);
 }

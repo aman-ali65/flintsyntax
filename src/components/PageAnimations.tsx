@@ -58,9 +58,11 @@ export default function PageAnimations() {
        baad bhejti hai. */
     const w = window as unknown as { __plReveal?: boolean };
     let revealed = !!w.__plReveal || !document.querySelector('.preloader');
+    let revealAt = revealed ? performance.now() : 0;
     let heroTween: { play: () => void } | null = null;
     const onReveal = () => {
       revealed = true;
+      revealAt = performance.now();
       heroTween?.play();
     };
     window.addEventListener('pl:reveal', onReveal);
@@ -97,8 +99,24 @@ export default function PageAnimations() {
       splits.push(split);
     };
 
+    /* Fast-feel: GSAP chunks preloader ke peeche load/parse nahi
+       hote (reveal se pehle long tasks banate thay). Exit shuru
+       hotay hi load shuru, split shutter ke dauran, play reveal par.
+       Agar GSAP reveal ke bohat baad aaye to title replay nahi hoga
+       — user pehle hi parh chuka hota hai, dobara chhupana jank hai. */
     const heroTitle = document.querySelector('.swap-left h1');
-    if (heroTitle) loadGsap().then((b) => revealHeading(b, heroTitle, true));
+    const loadHero = () => {
+      if (!heroTitle) return;
+      loadGsap().then((b) => {
+        if (revealed && performance.now() - revealAt > 700) return;
+        revealHeading(b, heroTitle, true);
+      });
+    };
+    if (revealed || !document.querySelector('.preloader')) loadHero();
+    else {
+      window.addEventListener('pl:exiting', loadHero, { once: true });
+      setTimeout(loadHero, 5500);
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -124,6 +142,7 @@ export default function PageAnimations() {
     return () => {
       cancelled = true;
       window.removeEventListener('pl:reveal', onReveal);
+      window.removeEventListener('pl:exiting', loadHero);
       clearTimeout(revealFallback);
       io.disconnect();
       splits.forEach((s) => { s.kill(); s.revert(); });

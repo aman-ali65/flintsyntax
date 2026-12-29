@@ -1,57 +1,11 @@
-'use client';
-import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
 
 export default function Services() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.classList.add('js-reveal');
-    const items = el.querySelectorAll('.svc-reveal');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      items.forEach((i) => i.classList.add('in'));
-      el.querySelectorAll<HTMLImageElement>('.svc-art[data-src]').forEach((img) => {
-        img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
-        img.src = img.dataset.src || '';
-        if (img.complete && img.naturalWidth) img.classList.add('loaded');
-      });
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }),
-      { threshold: 0.18 }
-    );
-    items.forEach((i) => io.observe(i));
-    /* Perf 2026-12-29: icons ka src tab lage jab Services qareeb aaye —
-       sirf loading=lazy par Chrome unhein initial load mein hi utha
-       leta tha (235KB). Ab initial network mein icons nahi hain. */
-    const artIo = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        artIo.disconnect();
-        el.querySelectorAll<HTMLImageElement>('.svc-art[data-src]').forEach((img) => {
-          /* Blur-up fade (Aman QA 2026-12-29): icon aadha na dikhe,
-             load complete par fade-in ho. */
-          img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
-          img.src = img.dataset.src || '';
-          img.removeAttribute('data-src');
-          if (img.complete && img.naturalWidth) img.classList.add('loaded');
-        });
-      }),
-      { rootMargin: '10% 0px 10% 0px' }
-    );
-    artIo.observe(el);
-    return () => { io.disconnect(); artIo.disconnect(); };
-  }, []);
 
   return (
-    <section className="fs-section svc" id="services" ref={ref} aria-label="Services">
+    <section className="fs-section svc" id="services" aria-label="Services">
       <div className="svc-head">
         <div>
           <div className="fs-eyebrow svc-reveal">{'// Our services'}</div>

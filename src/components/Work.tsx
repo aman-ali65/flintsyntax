@@ -1,5 +1,3 @@
-'use client';
-import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import data from '@/data/site-data.json';
 import RollingLabel from '@/components/RollingLabel';
@@ -31,8 +29,6 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
           loading="lazy"
           fetchPriority="low"
           decoding="async"
-          ref={(img) => { if (img?.complete && img.naturalWidth) img.classList.add('loaded'); }}
-          onLoad={(e) => e.currentTarget.classList.add('loaded')}
         />
       </span>
       <span className={`wk-pill${big ? ' wk-pill-royal' : ''}`}>{w.category}</span>
@@ -51,35 +47,13 @@ function Card({ w, i, big }: { w: WorkItem; i: number; big?: boolean }) {
 }
 
 export default function Work() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    el.classList.add('js-reveal');
-    const items = el.querySelectorAll('.wk-reveal');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      items.forEach((i) => i.classList.add('in'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }),
-      { threshold: 0.15 }
-    );
-    items.forEach((i) => io.observe(i));
-
-    return () => io.disconnect();
-  }, []);
 
   const [featured, ...rest] = data.work;
   const side = rest.slice(0, 2);
   const extra = rest.slice(2);
 
   return (
-    <section className="fs-section wk" id="work" ref={ref} aria-label="Selected work">
+    <section className="fs-section wk" id="work" aria-label="Selected work">
       <div className="wk-head">
         <div>
           <div className="fs-eyebrow wk-reveal">{'// Selected work'}</div>

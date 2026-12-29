@@ -4,7 +4,7 @@
    script aanay par injected style unhein band kar deti hai. */
 @property --pl-n{syntax:'<integer>';initial-value:0;inherits:false}
 body:has(.preloader){overflow:hidden}
-.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;border-bottom-left-radius:2.25rem;border-bottom-right-radius:2.25rem;box-shadow:0 30px 80px rgba(0,0,0,.55);will-change:transform;transition:transform .6s cubic-bezier(.76,0,.24,1);animation:pl-safety .6s ease 16s forwards}
+.preloader{--pl-p:.07;position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030927;border-bottom-left-radius:2.25rem;border-bottom-right-radius:2.25rem;box-shadow:0 30px 80px rgba(0,0,0,.55);will-change:transform;transition:transform .45s cubic-bezier(.76,0,.24,1);animation:pl-safety .45s ease 8s forwards}
 @keyframes pl-safety{to{transform:translateY(-102%);visibility:hidden}}
 .pl-sym{width:clamp(9rem,34vw,15rem);height:auto}
 /* Logo border-draw load ke 80-90% ke andar complete (Aman
@@ -50,3 +50,9 @@ body:has(.preloader){overflow:hidden}
  .pl-num{animation-duration:.01s}
  .preloader{transition-duration:.2s}
 }
+
+/* Fast-feel: inline script classes (style rewrite ki jagah) */
+.preloader.pl-live .pl-path,.preloader.pl-live .pl-num{animation:none}
+.preloader.pl-word-in .pl-word span{animation:pl-rise .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}
+.preloader.pl-exit{transform:translateY(-102%);animation:none}
+@media (prefers-reduced-motion:reduce){.preloader.pl-word-in .pl-word span{animation-duration:.01s;animation-delay:0s}}
